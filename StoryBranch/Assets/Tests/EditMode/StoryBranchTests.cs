@@ -256,6 +256,27 @@ namespace StoryBranch.Tests
     public class SaveTests
     {
         [Test]
+        public void ResumeKeepsVisitedScenesAndRepeatedChoicesInOrder()
+        {
+            var store = new RouteSimulator.MemoryStore();
+            var episode = Mini.Episode();
+            var first = Mini.Session(episode, store);
+            first.StartEpisode("t");
+            Mini.AnswerCurrent(first.Engine, true);
+            first.Engine.Continue();
+            var loop = first.Engine.GetAvailableChoices().First(c => c.id == "loop");
+            first.Engine.Choose(loop);
+            first.Engine.Choose(loop);
+            var expected = first.Route.Select(step => step.nodeId + ":" + step.choiceId).ToList();
+
+            var resumed = Mini.Session(episode, store);
+            resumed.ContinueSaved();
+
+            Assert.That(expected, Is.EqualTo(new[] { "n1:", "n1:loop", "n1:loop" }));
+            Assert.That(resumed.Route.Select(step => step.nodeId + ":" + step.choiceId), Is.EqualTo(expected));
+        }
+
+        [Test]
         public void ResumeKeepsAttemptsSoARereadCannotBecomeFirstTry()
         {
             var store = new RouteSimulator.MemoryStore();

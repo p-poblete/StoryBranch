@@ -19,12 +19,12 @@ namespace StoryBranch
     /// Una sola plantilla de pantalla: cabecera, cuerpo desplazable y columna de botones.</summary>
     public partial class StoryBranchApp : MonoBehaviour
     {
-        static readonly Color Background = new(.06f, .105f, .09f);
-        static readonly Color PanelColor = new(.055f, .125f, .105f, .86f);
-        static readonly Color ButtonColor = new(.12f, .24f, .195f, .90f);
-        static readonly Color ButtonSelected = new(.23f, .37f, .30f, .95f);
+        static readonly Color Background = new(.10f, .07f, .12f);
+        static readonly Color PanelColor = new(.13f, .105f, .16f, .86f);
+        static readonly Color ButtonColor = new(.19f, .145f, .22f, .82f);
+        static readonly Color ButtonSelected = new(.31f, .22f, .34f, .94f);
         const string Accent = "#F2B494";
-        const string Muted = "#DAE3CF";
+        const string Muted = "#E4D4E1";
         const string Good = "#BCE8B2";
         const string Bad = "#FFC0AB";
         const string MarkFragment = "#F2B49440";
@@ -59,20 +59,32 @@ namespace StoryBranch
         void Awake()
         {
             string captureDir = CaptureDirFromArgs();
-            ISaveStore store = captureDir != null
-                ? new JsonFileSaveStore(System.IO.Path.Combine(captureDir, "test-save.json"))
-                : new JsonFileSaveStore(System.IO.Path.Combine(Application.persistentDataPath, "background-preview-save.json"));
+            ISaveStore store = OpenSaveStore(captureDir);
             session = new GameSession(StoryRepository.LoadAll(), store);
+            if (classroomDemo)
+            {
+                persistDisplay = false;
+                Debug.Log($"[Classroom demo] Loaded profile: continue={session.CanContinue}, endings={session.Endings.Unlocked.Count}, achievements={session.Achievements.Unlocked.Count}, signals={session.Signals.Found.Count}.");
+            }
             speech = SpeechFactory.Create();
             session.Events.StateChanged += _ => { if (inStory) RenderStory(); };
             session.Events.AchievementUnlocked += id => Toast($"Achievement unlocked: {session.Achievements.Get(id)?.Title}");
             session.Signals.SignalFound += _ => Toast($"You noticed something in the background ({session.Signals.Found.Count}/{SignalTracker.TotalSignals}).");
+            if (captureDir == null) RestoreDisplaySettings();
             BuildLayout();
             ShowMainMenu();
+            if (demoProfileMissing) Toast("Demo profile missing. Keep the Demo profiles folder next to StoryBranch.exe.");
             if (captureDir != null) StartCoroutine(CaptureTour(captureDir));
         }
 
-        void OnDestroy() => speech?.Stop();
+        void OnDestroy()
+        {
+            speech?.Stop();
+            if (sliderKnob != null) Destroy(sliderKnob);
+            if (sliderKnobTexture != null) Destroy(sliderKnobTexture);
+            if (titleGradient != null) Destroy(titleGradient);
+            if (titleFontAsset != null) Destroy(titleFontAsset);
+        }
 
         // ───────────────────────── Menús ─────────────────────────
 
@@ -84,30 +96,12 @@ namespace StoryBranch
             if (session.CanContinue) buttons.Add(("Continue", () => { ResetInterfaceRun(); session.ContinueSaved(); EnterStory(); }));
             buttons.Add(("Choose a story", ShowEpisodeSelect));
             buttons.Add(("Endings gallery", ShowGallery));
-            buttons.Add(("Achievements & CEFR progress", ShowAchievements));
+            buttons.Add(("Achievements", ShowAchievements));
             buttons.Add(("Options", ShowOptions));
             buttons.Add(("Quit", () => Application.Quit()));
 
-            Render("<size=140%><b>StoryBranch</b></size>  ·  <color=" + Accent + ">REFLECTIONS</color>",
-                "Three stories in Los Angeles, 2030–2032. What you understand when you read changes what you can decide.\n\n" +
-                $"<color={Muted}>Keyboard: arrows or Tab + Enter · Esc opens the menu · PgUp/PgDn to scroll\n" +
-                "Gamepad: D-pad/stick + A · Menu opens the menu · B goes back · right stick to scroll\n" +
-                "Mouse: select the menu icon or click a glossary word to open its entry.</color>",
-                buttons, null);
-        }
-
-        void ShowEpisodeSelect()
-        {
-            LeaveStory();
-            var buttons = session.Episodes
-                .Select(ep => ($"{ep.title}  <size=70%><color={Muted}>{ep.subtitle}</color></size>",
-                    (Action)(() => ConfirmNewStory(ep))))
-                .ToList();
-            buttons.Add(("Back", ShowMainMenu));
-            string body = session.Episodes.Count == 0
-                ? "No stories found in Resources/Historias."
-                : "Choose an episode. Each one stands alone and has three endings.";
-            Render("Choose a story", body, buttons, ShowMainMenu);
+            Render("<size=160%>StoryBranch</size>\n<size=55%><color=" + Accent + (classroomDemo ? ">D E M O N S T R A T I O N</color></size>" : ">R E F L E C T I O N S</color></size>"),
+                "", buttons, null, layout: ScreenLayout.Title);
         }
 
         void ConfirmNewStory(EpisodeData ep)
@@ -124,73 +118,7 @@ namespace StoryBranch
                 Begin();
                 return;
             }
-            Render("Start a new story?", "You have a story in progress. Starting a new one will replace it.",
-                new() { ("No, go back", ShowEpisodeSelect), ("Yes, start", Begin) }, ShowEpisodeSelect);
-        }
-
-        void ShowGallery()
-        {
-            LeaveStory();
-            var sb = new StringBuilder();
-            foreach (var ep in session.Episodes)
-            {
-                sb.AppendLine($"<b>{ep.title}</b>");
-                foreach (var end in ep.endings)
-                {
-                    string tone = AchievementTracker.ToneName(end.tone);
-                    sb.AppendLine(session.Endings.Unlocked.Contains(end.id)
-                        ? $"  <color={Accent}>[unlocked]</color> “{end.title}” <color={Muted}>({tone})</color>\n    {end.summary}"
-                        : $"  <color={Muted}>[locked] ??? ({tone})</color>");
-                }
-                if (session.Score.Best.TryGetValue(ep.id, out var best))
-                    sb.AppendLine($"  <color={Muted}>Best balance: {best:0.##}</color>");
-                sb.AppendLine();
-            }
-            Render("Endings gallery", sb.ToString(), new() { ("Back", ShowMainMenu) }, ShowMainMenu);
-        }
-
-        void ShowAchievements()
-        {
-            LeaveStory();
-            var m = session.Comprehension.Data;
-            var sb = new StringBuilder();
-            sb.AppendLine("<b>CEFR reading comprehension</b>");
-            sb.AppendLine($"B1  {Bar(m.b1)}  {m.b1:P0}  <color={Muted}>({m.answeredB1} questions)</color>");
-            sb.AppendLine($"B2  {Bar(m.b2)}  {m.b2:P0}  <color={Muted}>({m.answeredB2} questions)</color>");
-            sb.AppendLine($"Current text level: <color={Accent}>{m.textLevel}</color> · Reading points: {session.Glossary.Points}" +
-                          $" · Hidden signals: {session.Signals.Found.Count}/{SignalTracker.TotalSignals}");
-            sb.AppendLine();
-            sb.AppendLine("<b>Achievements</b>");
-            foreach (var a in session.Achievements.Definitions)
-                sb.AppendLine(session.Achievements.Unlocked.Contains(a.Id)
-                    ? $"<color={Accent}>[done]</color> {a.Title} <color={Muted}>— {a.Description}</color>"
-                    : $"<color={Muted}>[    ] {a.Title} — {a.Description}</color>");
-            Render("Achievements", sb.ToString(), new() { ("Back", ShowMainMenu) }, ShowMainMenu);
-        }
-
-        void ShowOptions()
-        {
-            LeaveStory();
-            var o = session.Data.options;
-            var buttons = new List<(string, Action)>
-            {
-                ($"Read aloud: {(o.readAloud ? "on" : "off")}", () => { o.readAloud = !o.readAloud; SaveAndShowOptions(); }),
-                ($"Reading speed: {o.speechRate:0.00}×", () => { o.speechRate = o.speechRate >= 1.5f ? 0.75f : o.speechRate + 0.25f; SaveAndShowOptions(); }),
-                ($"Text size: {o.textSize:0}", () => { o.textSize = o.textSize >= 38 ? 24 : o.textSize + 4; ApplyTextSize(); SaveAndShowOptions(); }),
-                ("Erase all progress", ConfirmReset),
-                ("Back", ShowMainMenu)
-            };
-            Render("Options",
-                $"Voice: {speech.Name}.\nThe highlight follows an estimated reading pace.\n\n<color={Muted}>Save file: {Application.persistentDataPath}</color>",
-                buttons, ShowMainMenu);
-        }
-
-        void SaveAndShowOptions()
-        {
-            session.Save();
-            int selected = SelectedButtonIndex();
-            ShowOptions();
-            SelectButton(selected);
+            ShowNewStoryConfirmation(ep, Begin);
         }
 
         void ConfirmReset()
@@ -244,11 +172,16 @@ namespace StoryBranch
             {
                 case StoryStateId.Reading:
                 {
-                    var buttons = new List<(string, Action)>
-                    {
-                        (e.HasPendingQuestion ? "Continue to the question" : "Continue", e.Continue)
-                    };
+                    var buttons = ScriptPending
+                        ? new List<(string, Action)> { ("Next  ›", NextScriptLine), ("Skip dialogue", ShowWholeScript) }
+                        : new List<(string, Action)> { (e.HasPendingQuestion ? "Continue to the question" : "Continue", e.Continue) };
                     Render("", StoryBody(), buttons, PauseMenu, cinematic: true, sceneNode: e.CurrentNode.id);
+                    if (ScriptPending)
+                    {
+                        // La línea nueva queda a la vista, al final del guion.
+                        Canvas.ForceUpdateCanvases();
+                        bodyScroll.verticalNormalizedPosition = 0f;
+                    }
                     break;
                 }
 
@@ -272,12 +205,14 @@ namespace StoryBranch
                     var available = e.GetAvailableChoices();
                     var buttons = available.Select(c =>
                     {
-                        string label = c.maxUses > 1 ? $"{c.text} <color={Muted}>({e.UsesOf(c)}/{c.maxUses})</color>" : c.text;
+                        int remaining = c.maxUses - e.UsesOf(c);
+                        string label = c.maxUses > 1
+                            ? $"{c.text}  <color={Muted}>· {remaining} {(remaining == 1 ? "use" : "uses")} left</color>"
+                            : c.text;
                         return (label, (Action)(() =>
                         {
-                            lastChoiceNode = e.CurrentNode.id;
-                            lastChoiceIndex = available.IndexOf(c);
-                            e.Choose(c);
+                            markedChoice = available.IndexOf(c);
+                            RefreshDecisionButtons();
                         }));
                     }).ToList();
                     Render("", $"<size=76%><color={Accent}>YOUR DECISION</color></size>\n{StoryBody()}", buttons, PauseMenu, cinematic: true, sceneNode: e.CurrentNode.id);
@@ -290,6 +225,7 @@ namespace StoryBranch
                     RenderEnding();
                     break;
             }
+            ApplyScriptStaging();
         }
 
         string Header() => $"<b>{session.Engine.Episode.title}</b>";
@@ -300,6 +236,7 @@ namespace StoryBranch
             var e = session.Engine;
             string body = e.CurrentText;
             bool rereading = e.State == StoryStateId.Reading && e.HasPendingQuestion && e.AttemptsOnCurrentQuestion > 0;
+            if (!rereading && CurrentScript().Count > 0) body = ScriptTranscript();
             if (rereading)
             {
                 if (session.Comprehension.NeedsSupport)
@@ -372,17 +309,16 @@ namespace StoryBranch
                 pausedButton = EventSystem.current.currentSelectedGameObject == confirmAnswer.gameObject ? -1 : SelectedButtonIndex();
             }
             LeaveStory();
-            Render("StoryBranch <size=55%><color=" + Accent + "> /  REFLECTIONS</color></size>",
-                $"<size=130%><b>{session.Engine.Episode.title}</b></size>\n" +
-                $"<color={Muted}>{session.Engine.CurrentNode.heading}</color>\n\nYour progress is saved automatically.",
+            Render("Paused", "",
                 new()
                 {
-                    ("Resume", ResumeFromMenu),
+                    ("Resume game", ResumeFromMenu),
                     ("Episode status", ShowEpisodeStatus),
                     ("Glossary", ShowGlossary),
                     ("Decision log", () => ShowLog(PauseMenu)),
+                    ("Display", () => ShowDisplay(PauseMenu)),
                     ("Main menu", ShowMainMenu)
-                }, ResumeFromMenu);
+                }, ResumeFromMenu, layout: ScreenLayout.Pause);
         }
 
         void ResumeFromMenu()
@@ -396,48 +332,6 @@ namespace StoryBranch
                 EventSystem.current.SetSelectedGameObject(confirmAnswer.gameObject);
             else
                 SelectButton(pausedButton);
-        }
-
-        void ShowLog(Action back)
-        {
-            LeaveStory();
-            var sb = new StringBuilder();
-            if (session.Log.Entries.Count == 0) sb.AppendLine("No decisions yet.");
-            foreach (var entry in session.Log.Entries)
-            {
-                string icon = entry.isQuestion ? "Reading:" : "→";
-                sb.AppendLine($"<color={Muted}>{entry.nodeId} {entry.heading}</color>\n{icon} {entry.text}\n<size=85%><color={Accent}>{entry.detail}</color></size>\n");
-            }
-            Render("Decision log", sb.ToString(), new() { ("Back", back) }, back);
-        }
-
-        void ShowGlossary()
-        {
-            LeaveStory();
-            wordPopup = pendingPopup;
-            pendingPopup = null;
-            var entries = session.Glossary.EntriesInCurrentText();
-            var buttons = entries.Select(g => ($"{g.word}  <color={Muted}>({session.Glossary.CostOf(g)} pts)</color>",
-                (Action)(() => LookUp(g, ShowGlossary)))).ToList();
-            Action back = pauseScene != null ? PauseMenu : EnterStory;
-            buttons.Add((pauseScene != null ? "Back to menu" : "Back to the story", back));
-            string body = entries.Count == 0
-                ? "There are no glossary words in this scene."
-                : $"Looking up a word costs reading points. You have {session.Glossary.Points}." +
-                  (session.Comprehension.NeedsSupport ? $"\n<color={Muted}>Extra support is on: lookups cost half.</color>" : "") +
-                  (string.IsNullOrEmpty(wordPopup) ? "" : $"\n\n<color={Accent}>{wordPopup}</color>");
-            Render("Glossary", body, buttons, back);
-        }
-
-        void LookUp(GlossaryEntry g, Action rerender)
-        {
-            int selected = SelectedButtonIndex();
-            pendingPopup = session.Glossary.TryLookUp(g, out int cost)
-                ? $"<b>{g.word}</b> ({g.level}): {g.definition}  <color={Muted}>ES: {g.translation}</color>  <size=80%>−{cost} pts</size>"
-                : $"You don't have enough points to look up “{g.word}” ({cost} pts).";
-            session.Save();
-            rerender();
-            SelectButton(selected);
         }
 
         // ───────────────────────── Lectura en voz alta (R9) ─────────────────────────
@@ -473,11 +367,14 @@ namespace StoryBranch
 
         // ───────────────────────── Plantilla de pantalla ─────────────────────────
 
-        void Render(string header, string body, List<(string label, Action action)> buttons, Action back, bool cinematic = false, string sceneNode = null)
+        void Render(string header, string body, List<(string label, Action action)> buttons, Action back, bool cinematic = false, string sceneNode = null, ScreenLayout layout = ScreenLayout.Standard)
         {
+            CloseSecondary();
             bool question = cinematic && session.Engine.State == StoryStateId.Question;
             SetSceneNode(sceneNode ?? pauseScene, cinematic);
-            LayoutScreen(cinematic, question, buttons.Count);
+            LayoutScreen(cinematic, question, buttons.Count, layout);
+            buttonColumn.GetComponent<VerticalLayoutGroup>().enabled = layout != ScreenLayout.Title;
+            buttonColumn.GetComponent<ContentSizeFitter>().enabled = layout != ScreenLayout.Title;
             bodyScroll.StopMovement();
             choicesScroll.StopMovement();
             headerText.text = header;
@@ -493,12 +390,19 @@ namespace StoryBranch
                 Destroy(child.gameObject);
             }
             foreach (var (label, action) in buttons) CreateButton(buttonColumn, label, action);
-            if (cinematic && !question && buttons.Count == 1)
-                StylePrimary(buttonColumn.GetChild(0).GetComponent<Button>());
+            bool decision = cinematic && session.Engine.State == StoryStateId.Choice;
+            if (buttons.Count > 0 && (layout == ScreenLayout.Title || layout == ScreenLayout.Pause || cinematic && !question && !decision))
+                    StylePrimary(buttonColumn.GetChild(0).GetComponent<Button>());
+            if (layout == ScreenLayout.Title)
+            {
+                ArrangeTitleButtons();
+                buttonColumn.GetChild(0).GetComponentInChildren<TextMeshProUGUI>().alignment = TextAlignmentOptions.Left;
+            }
             Canvas.ForceUpdateCanvases();
             choicesScroll.verticalNormalizedPosition = 1f;
             trackedChoice = null;
             if (question) RefreshAnswerButtons();
+            if (cinematic && session.Engine.State == StoryStateId.Choice) RefreshDecisionButtons();
             ConnectNavigation();
             SelectButton(0);
         }
@@ -542,6 +446,7 @@ namespace StoryBranch
             scaler.matchWidthOrHeight = 0.5f;
 
             var root = Panel(canvasGo.transform, "Background", Background);
+            secondaryRoot = root;
             Stretch(root, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
             BuildSceneFrame(root);
@@ -595,7 +500,7 @@ namespace StoryBranch
 
             BuildSceneActions(root);
 
-            var toast = Panel(root, "Toast", new Color(.08f, .17f, .14f, .87f));
+            var toast = Panel(root, "Toast", PanelColor);
             Stretch(toast, new Vector2(.66f, 0), new Vector2(1, 0), new Vector2(8, 125), new Vector2(-44, 208));
             toastPanel = toast.gameObject;
             toast.GetComponent<Image>().raycastTarget = false;
@@ -621,15 +526,16 @@ namespace StoryBranch
             var go = new GameObject("Button", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement), typeof(StoryFocusRing));
             go.transform.SetParent(parent, false);
             go.GetComponent<Image>().color = Color.white;
+            FrameBorder((RectTransform)go.transform, new Color(.68f, .57f, .70f, .75f));
             go.GetComponent<StoryFocusRing>().Build();
 
             var button = go.GetComponent<Button>();
             var colors = button.colors;
             colors.normalColor = ButtonColor;
-            colors.highlightedColor = Color.Lerp(ButtonColor, ButtonSelected, 0.45f);
+            colors.highlightedColor = Color.Lerp(ButtonColor, ButtonSelected, 0.65f);
             colors.selectedColor = ButtonSelected;
-            colors.pressedColor = new Color(.30f, .43f, .35f, .95f);
-            colors.disabledColor = new Color(.08f, .17f, .14f, .72f);
+            colors.pressedColor = new Color(.39f, .26f, .38f, .95f);
+            colors.disabledColor = new Color(.13f, .11f, .17f, .72f);
             button.colors = colors;
             button.onClick.AddListener(() => onClick());
 
@@ -686,22 +592,29 @@ namespace StoryBranch
         void Update()
         {
             if (toastPanel.activeSelf && Time.unscaledTime > toastUntil) toastPanel.SetActive(false);
+            TickSceneAnimation();
+            if (FullscreenShortcutPressed()) ToggleFullscreen();
 #if ENABLE_INPUT_SYSTEM
             if ((Keyboard.current?.vKey.wasPressedThisFrame ?? false) ||
                 (Gamepad.current?.rightShoulder.wasPressedThisFrame ?? false)) AdvanceSceneView();
 #else
             if (Input.GetKeyDown(KeyCode.V) || Input.GetKeyDown(KeyCode.JoystickButton5)) AdvanceSceneView();
 #endif
-            RevealSelectedChoice();
-            bool overflow = bodyText.rectTransform.rect.height > bodyViewport.rect.height + 4f;
+            if (secondaryScreen == null) RevealSelectedChoice();
+            bool overflow = storyBodyPanel.gameObject.activeSelf && bodyText.rectTransform.rect.height > bodyViewport.rect.height + 4f;
             scrollHint.gameObject.SetActive(overflow && bodyScroll.verticalNormalizedPosition > 0.02f);
             if (CancelPressed() || MenuPressed())
             {
-                backAction?.Invoke();
+                if (!CloseOptionsDropdown()) backAction?.Invoke();
                 return;
             }
 
             CycleKeyboardFocus();
+            if (secondaryScreen != null)
+            {
+                UpdateSecondaryFocus();
+                return;
+            }
             float scroll = ScrollInput();
             if (Mathf.Abs(scroll) > 0.1f)
                 bodyScroll.verticalNormalizedPosition = Mathf.Clamp01(bodyScroll.verticalNormalizedPosition + scroll * Time.unscaledDeltaTime);
@@ -730,7 +643,7 @@ namespace StoryBranch
                 return;
             }
             PauseMenu();
-            LookUp(entry, ShowGlossary);
+            OpenGlossary(entry, ResumeFromMenu);
         }
 
 #if ENABLE_INPUT_SYSTEM

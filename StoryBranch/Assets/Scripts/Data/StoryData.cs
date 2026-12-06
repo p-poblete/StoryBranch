@@ -92,6 +92,13 @@ namespace StoryBranch
         }
 
         public bool HasLevel(string level) => texts.Exists(t => t.level == level);
+
+        public List<ScriptLine> GetLines(string level)
+        {
+            if (texts.Count == 0) return new List<ScriptLine>();
+            var match = texts.Find(t => t.level == level) ?? texts[0];
+            return match.lines ?? new List<ScriptLine>();
+        }
     }
 
     [Serializable]
@@ -99,6 +106,28 @@ namespace StoryBranch
     {
         public string level = "B1";
         public string body;
+        /// <summary>Guion opcional: narración y diálogo línea a línea. Si existe, <see cref="body"/> es su composición
+        /// (lo usan las preguntas, el glosario, las señales y la lectura en voz alta) y la interfaz lo muestra por partes.</summary>
+        public List<ScriptLine> lines = new();
+
+        public static string Compose(List<ScriptLine> lines) =>
+            string.Join("\n\n", lines.ConvertAll(l => l.IsNarration ? l.text : $"{l.speaker}: “{l.text}”"));
+    }
+
+    /// <summary>Una línea del guion. Sin <see cref="speaker"/> es narración.</summary>
+    [Serializable]
+    public class ScriptLine
+    {
+        public string speaker;
+        /// <summary>Personaje en escena que habla (prefijo de sus sprites, p. ej. «marta»).</summary>
+        public string who;
+        /// <summary>Expresión que pone el personaje desde esta línea (nombre del sprite).</summary>
+        public string sprite;
+        public string text;
+        /// <summary>Plano del catálogo desde esta línea; −1 mantiene el anterior.</summary>
+        public int view = -1;
+
+        public bool IsNarration => string.IsNullOrEmpty(speaker);
     }
 
     public static class QuestionGates

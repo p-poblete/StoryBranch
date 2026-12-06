@@ -14,13 +14,23 @@ namespace StoryBranch
 {
     public partial class StoryBranchApp
     {
+        enum ScreenLayout { Standard, Title, Pause, Status }
+
         RectTransform glassFrame;
+        RawImage titleShade;
+        Texture2D titleGradient;
+        TMP_FontAsset titleFontAsset;
+        Button sceneStatus;
         RectTransform glassTrim;
         GameObject menuShade;
         Button sceneMenu;
         Button confirmAnswer;
         Button readAloudButton;
         int markedAnswer = -1;
+        int markedChoice = -1;
+        Button dialogueHistory;
+        Button dialogueGlossary;
+        bool showTranscript;
         string pauseScene;
         float pausedBodyScroll;
         float pausedChoiceScroll;
@@ -31,10 +41,28 @@ namespace StoryBranch
 
         void BuildGlassFrame(RectTransform root)
         {
-            var shade = Panel(root, "Menu shade", new Color(.045f, .09f, .08f, .62f));
+            var shade = Panel(root, "Menu shade", new Color(.095f, .065f, .12f, .43f));
             Stretch(shade, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             shade.GetComponent<Image>().raycastTarget = false;
             menuShade = shade.gameObject;
+            var titleShadeObject = new GameObject("Title gradient", typeof(RectTransform), typeof(RawImage));
+            titleShadeObject.transform.SetParent(root, false);
+            titleShade = titleShadeObject.GetComponent<RawImage>();
+            titleShade.raycastTarget = false;
+            Stretch(titleShade.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            titleGradient = new Texture2D(64, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int x = 0; x < titleGradient.width; x++)
+            {
+                float fraction = x / (titleGradient.width - 1f);
+                float opacity = fraction < .35f
+                    ? Mathf.Lerp(.93f, .84f, fraction / .35f)
+                    : .84f * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.35f, .83f, fraction)));
+                titleGradient.SetPixel(x, 0, new Color(.075f, .055f, .085f, opacity));
+            }
+            titleGradient.Apply(false, true);
+            titleShade.texture = titleGradient;
+            if (Array.Exists(Font.GetOSInstalledFontNames(), name => name == "Georgia"))
+                titleFontAsset = TMP_FontAsset.CreateFontAsset("Georgia", "Regular");
             glassFrame = Panel(root, "Reading glass", PanelColor);
             glassFrame.GetComponent<Image>().raycastTarget = false;
             glassTrim = Panel(glassFrame, "Terracotta rule", new Color(.92f, .62f, .47f, .90f));
@@ -56,28 +84,102 @@ namespace StoryBranch
                 float y = (i - 1) * 11;
                 Stretch(bar, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(-14, y - 1.5f), new Vector2(14, y + 1.5f));
             }
-            confirmAnswer = CreateButton(root, "Confirm answer", ConfirmMarkedAnswer, 360);
+            sceneStatus = CreateButton(root, "", OpenStoryStatus, 350);
+            Stretch((RectTransform)sceneStatus.transform, Vector2.one, Vector2.one,
+                new Vector2(-475, -96), new Vector2(-127, -36));
+            confirmAnswer = CreateButton(root, "Confirm answer", ConfirmSelection, 360);
             StylePrimary(confirmAnswer);
+            dialogueHistory = CreateButton(root, "History", ToggleTranscript, 132);
+            Stretch((RectTransform)dialogueHistory.transform, Vector2.zero, Vector2.zero,
+                new Vector2(73, 51), new Vector2(205, 111));
+            dialogueGlossary = CreateButton(root, "Glossary", ShowGlossary, 142);
+            Stretch((RectTransform)dialogueGlossary.transform, Vector2.zero, Vector2.zero,
+                new Vector2(215, 51), new Vector2(357, 111));
             readAloudButton = CreateButton(root, "Read aloud", () =>
             {
                 if (readAlong == null) StartReadAloud();
                 else { StopReadAloud(); bodyText.text = StoryBody(); }
-            }, 220);
+            }, 185);
             Stretch((RectTransform)readAloudButton.transform, Vector2.zero, Vector2.zero,
-                new Vector2(73, 51), new Vector2(280, 111));
+                new Vector2(367, 51), new Vector2(552, 111));
+            FitSceneButton(dialogueHistory);
+            FitSceneButton(dialogueGlossary);
+            FitSceneButton(readAloudButton);
         }
 
-        void LayoutScreen(bool cinematic, bool question, int actions)
+        static void FitSceneButton(Button button)
+        {
+            var label = button.GetComponentInChildren<TextMeshProUGUI>();
+            label.alignment = TextAlignmentOptions.Center;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 16;
+            label.fontSizeMax = 23;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.overflowMode = TextOverflowModes.Ellipsis;
+            Stretch(label.rectTransform, Vector2.zero, Vector2.one, new Vector2(9, 4), new Vector2(-9, -4));
+        }
+
+        void LayoutScreen(bool cinematic, bool question, int actions, ScreenLayout layout)
         {
             bool canOpenMenu = cinematic && inStory;
-            menuShade.SetActive(!cinematic);
-            glassFrame.gameObject.SetActive(cinematic);
+            bool titleScreen = layout == ScreenLayout.Title;
+            menuShade.SetActive(!cinematic && layout != ScreenLayout.Status && !titleScreen);
+            titleShade.gameObject.SetActive(titleScreen);
+            titleShade.color = Color.white;
+            glassFrame.gameObject.SetActive(cinematic || layout == ScreenLayout.Pause);
             headerText.gameObject.SetActive(!cinematic);
+            headerText.font = (titleScreen || layout == ScreenLayout.Pause) && titleFontAsset != null
+                ? titleFontAsset : TMP_Settings.defaultFontAsset;
+            headerText.enableAutoSizing = titleScreen;
+            headerText.fontSizeMin = 43;
+            headerText.fontSizeMax = 82;
+            headerText.fontSize = titleScreen ? 82 : 52;
+            sceneStatus.gameObject.SetActive(canOpenMenu);
+            if (canOpenMenu)
+                sceneStatus.GetComponentInChildren<TextMeshProUGUI>().text =
+                    $"{session.Engine.CurrentLevel} · {session.Glossary.Points} reading points";
             sceneMenu.gameObject.SetActive(canOpenMenu);
-            confirmAnswer.gameObject.SetActive(question);
+            bool decision = cinematic && session.Engine.State == StoryStateId.Choice && actions > 0;
+            confirmAnswer.gameObject.SetActive(question || decision);
+            dialogueHistory.gameObject.SetActive(cinematic && ScriptPending);
+            dialogueHistory.GetComponentInChildren<TextMeshProUGUI>().text = showTranscript ? "Hide history" : "History";
+            dialogueGlossary.gameObject.SetActive(cinematic && session.Engine.State == StoryStateId.Reading);
             readAloudButton.gameObject.SetActive(cinematic && session.Engine.State == StoryStateId.Reading && session.Data.options.readAloud);
             var bodyImage = storyBodyPanel.GetComponent<Image>();
             bodyImage.color = cinematic ? Color.clear : PanelColor;
+            storyBodyPanel.gameObject.SetActive(layout != ScreenLayout.Title && layout != ScreenLayout.Pause);
+
+            if (layout == ScreenLayout.Title || layout == ScreenLayout.Pause)
+            {
+                bool title = layout == ScreenLayout.Title;
+                float left = title ? .07f : .35f;
+                float rightEdge = title ? .46f : .65f;
+                float menuHeight = .071f * (title ? 1 + actions / 2 : actions);
+                float menuBottom = title ? .28f : .50f - (menuHeight + .085f) / 2f;
+                float menuTop = menuBottom + menuHeight;
+                Stretch(headerText.rectTransform, new Vector2(left, menuTop),
+                    new Vector2(rightEdge, menuTop + (title ? .23f : .085f)),
+                    new Vector2(0, 12), Vector2.zero);
+                Stretch(choicesViewport, new Vector2(left, menuBottom), new Vector2(rightEdge, menuTop),
+                    Vector2.zero, Vector2.zero);
+                if (!title)
+                    Stretch(glassFrame, new Vector2(left, menuBottom), new Vector2(rightEdge, menuTop + .085f),
+                        new Vector2(-18, -14), new Vector2(18, 10));
+                bodyImage.color = Color.clear;
+                Stretch(storyBodyPanel, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
+                return;
+            }
+
+            if (layout == ScreenLayout.Status)
+            {
+                Stretch(headerText.rectTransform, new Vector2(.72f, .83f), new Vector2(.965f, .95f),
+                    new Vector2(18, 0), Vector2.zero);
+                headerText.fontSize = 36;
+                Stretch(storyBodyPanel, new Vector2(.72f, .21f), new Vector2(.966f, .85f), Vector2.zero, Vector2.zero);
+                Stretch(bodyViewport, Vector2.zero, Vector2.one, new Vector2(18, 30), new Vector2(-16, -16));
+                Stretch(choicesViewport, new Vector2(.72f, .12f), new Vector2(.966f, .20f), Vector2.zero, Vector2.zero);
+                return;
+            }
 
             if (!cinematic)
             {
@@ -89,18 +191,18 @@ namespace StoryBranch
             }
 
             var state = session.Engine.State;
-            float top = question ? .53f : state == StoryStateId.Reading ? .46f : .53f;
+            float top = question ? .53f : state == StoryStateId.Reading ? .36f : .53f;
             bool compactActions = state == StoryStateId.Reading || state == StoryStateId.Feedback;
-            float choiceTop = question ? .365f : compactActions ? 0 : Mathf.Min(.33f, (.065f * actions) + .035f);
+            float choiceTop = question ? .365f : compactActions ? 0 : Mathf.Min(.33f, (.065f * actions) + (decision ? .115f : .035f));
             const float right = .58f;
             Stretch(glassFrame, Vector2.zero, new Vector2(right, top), new Vector2(44, 34), Vector2.zero);
             Stretch(storyBodyPanel, new Vector2(0, choiceTop), new Vector2(right, top), new Vector2(44, compactActions ? 66 + 67 * actions : 6), Vector2.zero);
             Stretch(bodyViewport, Vector2.zero, Vector2.one, new Vector2(30, 33), new Vector2(-29, -23));
 
             if (compactActions)
-                Stretch(choicesViewport, new Vector2(right, 0), new Vector2(right, 0), new Vector2(-450, 51), new Vector2(-29, 51 + 67 * actions));
+                Stretch(choicesViewport, new Vector2(right, 0), new Vector2(right, 0), new Vector2(-350, 51), new Vector2(-29, 51 + 67 * actions));
             else
-                Stretch(choicesViewport, Vector2.zero, new Vector2(right, choiceTop), new Vector2(73, question ? 118 : 50), new Vector2(-29, 0));
+                Stretch(choicesViewport, Vector2.zero, new Vector2(right, choiceTop), new Vector2(73, question || decision ? 118 : 50), new Vector2(-29, 0));
 
             Stretch((RectTransform)confirmAnswer.transform, new Vector2(right, 0), new Vector2(right, 0), new Vector2(-450, 50), new Vector2(-29, 110));
         }
@@ -113,10 +215,10 @@ namespace StoryBranch
         static void StylePrimary(Button button)
         {
             var colors = button.colors;
-            colors.normalColor = new Color(.90f, .83f, .66f, .94f);
-            colors.highlightedColor = new Color(.97f, .88f, .71f, .97f);
+            colors.normalColor = new Color(1f, .75f, .62f, .95f);
+            colors.highlightedColor = new Color(1f, .83f, .73f, .98f);
             colors.selectedColor = colors.highlightedColor;
-            colors.pressedColor = new Color(.83f, .71f, .55f, .98f);
+            colors.pressedColor = new Color(.89f, .62f, .50f, .98f);
             button.colors = colors;
             var label = button.GetComponentInChildren<TextMeshProUGUI>();
             label.color = button.interactable ? new Color(.07f, .15f, .12f) : new Color(.92f, .93f, .86f);
@@ -152,13 +254,55 @@ namespace StoryBranch
                 ? "Choose an answer" : $"Confirm answer  {(char)('A' + markedAnswer)}  ›";
         }
 
-        void ConfirmMarkedAnswer()
+        void ConfirmSelection()
         {
+            if (session.Engine.State == StoryStateId.Choice)
+            {
+                var choices = session.Engine.GetAvailableChoices();
+                if (markedChoice < 0 || markedChoice >= choices.Count) return;
+                lastChoiceNode = session.Engine.CurrentNode.id;
+                lastChoiceIndex = markedChoice;
+                var choice = choices[markedChoice];
+                markedChoice = -1;
+                session.Engine.Choose(choice);
+                return;
+            }
+
             if (markedAnswer >= 0 && session.Engine.State == StoryStateId.Question)
                 session.Engine.Answer(markedAnswer);
         }
 
-        readonly List<Button> focusOrder = new();
+        void RefreshDecisionButtons()
+        {
+            for (int i = 0; i < buttonColumn.childCount; i++)
+                buttonColumn.GetChild(i).GetComponent<Image>().color =
+                    i == markedChoice ? new Color(1f, .76f, .90f) : Color.white;
+
+            confirmAnswer.interactable = markedChoice >= 0 && markedChoice < buttonColumn.childCount;
+            StylePrimary(confirmAnswer);
+            confirmAnswer.GetComponentInChildren<TextMeshProUGUI>().text = "Confirm choice";
+            ConnectNavigation();
+        }
+
+        void ArrangeTitleButtons()
+        {
+            float rowHeight = 73;
+            int count = buttonColumn.childCount;
+            Stretch(buttonColumn, Vector2.up, Vector2.one, new Vector2(0, -rowHeight * (1 + count / 2)), Vector2.zero);
+            for (int i = 0; i < count; i++)
+            {
+                bool primary = i == 0;
+                int column = (i - 1) % 2;
+                int row = primary ? 0 : 1 + (i - 1) / 2;
+                float left = primary ? 0 : column * .5f;
+                float right = primary ? 1 : (column + 1) * .5f;
+                Stretch((RectTransform)buttonColumn.GetChild(i), new Vector2(left, 1), new Vector2(right, 1),
+                    new Vector2(column == 1 && !primary ? 5 : 0, -rowHeight * (row + 1) + 8),
+                    new Vector2(column == 0 && !primary ? -5 : 0, -rowHeight * row));
+            }
+        }
+
+        readonly List<Selectable> focusOrder = new();
 
         void ConnectNavigation()
         {
@@ -169,6 +313,9 @@ namespace StoryBranch
             if (readAloudButton.isActiveAndEnabled) focusOrder.Add(readAloudButton);
             if (nextSceneView.isActiveAndEnabled) focusOrder.Add(nextSceneView);
             if (sceneMenu.isActiveAndEnabled) focusOrder.Add(sceneMenu);
+            if (sceneStatus.isActiveAndEnabled) focusOrder.Add(sceneStatus);
+            if (dialogueHistory.isActiveAndEnabled) focusOrder.Add(dialogueHistory);
+            if (dialogueGlossary.isActiveAndEnabled) focusOrder.Add(dialogueGlossary);
 
             for (int i = 0; i < focusOrder.Count; i++)
             {
@@ -217,6 +364,7 @@ namespace StoryBranch
             pauseScene = null;
             markedAnswer = -1;
             lastChoiceNode = null;
+            markedChoice = -1;
             trackedEpisode = null;
             recentChanges.Clear();
             visibleValues.Clear();
@@ -250,35 +398,44 @@ namespace StoryBranch
         static string FormatMetric(float value, int decimals) =>
             value.ToString("F" + decimals, System.Globalization.CultureInfo.InvariantCulture);
 
-        void ShowEpisodeStatus()
+        void OpenStoryStatus()
+        {
+            PauseMenu();
+            ShowEpisodeStatus(ResumeFromMenu);
+        }
+
+        void ShowEpisodeStatus() => ShowEpisodeStatus(PauseMenu);
+
+        void ShowEpisodeStatus(Action back)
         {
             var e = session.Engine;
             var content = new StringBuilder();
             foreach (var def in e.Vars.Definitions)
             {
                 if (!def.visible) continue;
-                content.AppendLine($"<b>{def.label ?? def.name}</b>  <color={Accent}>{FormatMetric(e.Vars.Get(def.name), def.decimals)}</color>");
-                content.AppendLine($"<size=84%><color={Muted}>{MetricHint(def.name)}</color></size>\n");
+                float value = e.Vars.Get(def.name);
+                string label = def.label ?? def.name;
+                string number = FormatMetric(value, def.decimals);
+                content.AppendLine($"<size=82%><b>{label}</b></size>");
+                if (def.max > def.min && def.name != "cierres")
+                {
+                    const int segments = 5;
+                    int filled = Mathf.RoundToInt(Mathf.InverseLerp(def.min, def.max, value) * segments);
+                    var battery = new string('■', filled) + "</color><color=#8A748E>" +
+                        new string('□', segments - filled);
+                    content.AppendLine($"<size=63%><color={Accent}>{battery}</color></size>  <size=77%>{number}</size>\n");
+                }
+                else
+                    content.AppendLine($"<size=77%>{number}</size>\n");
             }
             content.AppendLine($"<b>Text {e.CurrentLevel}</b>  ·  {session.Glossary.Points} reading points");
             content.AppendLine($"<size=84%><color={Muted}>Reading points pay for glossary lookups. Text level adapts to reading comprehension.</color></size>");
             if (recentChanges.Count > 0)
                 content.AppendLine("\n<b>Recent changes</b>\n" + string.Join("\n\n", recentChanges.AsEnumerable().Reverse()));
-            Render("Episode status", content.ToString(), new() { ("Back to menu", PauseMenu) }, PauseMenu);
+            Render("Episode status", content.ToString(), new() { ("Back", back) }, back, layout: ScreenLayout.Status);
         }
 
-        static string MetricHint(string name) => name switch
-        {
-            "nostalgia" => "How strongly Yesterday draws you back to the past.",
-            "recuerdos_perdidos" => "Memories lost while using Yesterday.",
-            "confianza_elena" => "How much Elena trusts you.",
-            "soledad" => "How isolated you feel.",
-            "vinculo_sol" => "How close you have become to Sol.",
-            "vinculo_real" => "How connected you are to people in your life.",
-            "aval_score" => "Your rating in Aval. It can affect access to opportunities.",
-            "marta_score" => "Marta’s rating in Aval. It can change independently of yours.",
-            _ => ""
-        };
+
     }
 
     public sealed class StoryFocusRing : MonoBehaviour, ISelectHandler, IDeselectHandler

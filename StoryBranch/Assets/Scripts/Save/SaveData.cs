@@ -33,6 +33,7 @@ namespace StoryBranch
         public List<CounterEntry> attempts = new();
         public List<CounterEntry> choiceUses = new();
         public List<DecisionEntry> log = new();
+        public List<RouteStep> route = new();
         public int runLookups;
     }
 
@@ -74,6 +75,13 @@ namespace StoryBranch
         public float speechRate = 1f;
         public float textSize = 30f;
         public bool showHiddenVariables;
+    }
+
+    [Serializable]
+    public class RouteStep
+    {
+        public string nodeId;
+        public string choiceId;
     }
 
     [Serializable]

@@ -67,8 +67,57 @@ namespace StoryBranch
             yield return Shot("main_menu");
             ShowEpisodeSelect();
             yield return Shot("episode_select");
+            session.StartEpisode("e1");
+            ConfirmNewStory(session.GetEpisode("e2"));
+            yield return Shot("new_story_confirmation");
+            Require(EventSystem.current.currentSelectedGameObject == focusOrder[1].gameObject,
+                "The safer No action should be selected first.");
+            ((UnityEngine.UI.Button)focusOrder[1]).onClick.Invoke();
+            Require(e.Episode.id == "e1" && session.Data.hasCurrent, "No should keep the original story.");
+            ConfirmNewStory(session.GetEpisode("e2"));
+            ((UnityEngine.UI.Button)focusOrder[2]).onClick.Invoke();
+            Require(e.Episode.id == "e2", "Yes should start the requested episode.");
+            LeaveStory();
+            session.ResetProgress();
             ShowOptions();
             yield return Shot("options");
+            var sliders = secondaryScreen.GetComponentsInChildren<UnityEngine.UI.Slider>();
+            Require(sliders.Length == 2 && modeControl.options.Count == 2 && sizeControl.options.Count == 5,
+                "Options should use two sliders and two dropdowns.");
+            float originalSize = session.Data.options.textSize;
+            float originalSpeed = session.Data.options.speechRate;
+            sliders[0].value = 8;
+            sliders[1].value = 0;
+            Require(session.Data.options.textSize == 40 && session.Data.options.speechRate == .75f,
+                "Reading sliders did not apply their values.");
+            session.Data.options.textSize = originalSize;
+            session.Data.options.speechRate = originalSpeed;
+            ApplyTextSize();
+            ShowOptions();
+            yield return null; // TMP initializes its dropdown animation in Start.
+            sizeControl.Show();
+            yield return Shot("options_window_sizes");
+            Require(sizeControl.IsExpanded && sizeControl.GetComponentsInChildren<UnityEngine.UI.Toggle>().Length == 5,
+                "The window size dropdown did not open with all choices.");
+            sizeControl.Hide();
+            ShowDisplay(ShowOptions);
+            yield return Shot("display");
+#if UNITY_STANDALONE_WIN
+            persistDisplay = false;
+            int savedWidth = Screen.width;
+            int savedHeight = Screen.height;
+            ToggleFullscreen();
+            yield return new WaitForSecondsRealtime(.6f);
+            Require(Screen.fullScreenMode == FullScreenMode.FullScreenWindow, "Full screen mode was not applied.");
+            SetWindowSize(960, 540);
+            yield return new WaitForSecondsRealtime(.6f);
+            Require(Screen.fullScreenMode == FullScreenMode.Windowed && Screen.width <= 960 && Screen.height <= 540,
+                "The selected window size was not applied.");
+            SetWindowSize(savedWidth, savedHeight);
+            yield return new WaitForSecondsRealtime(.4f);
+            persistDisplay = true;
+#endif
+            CloseDisplay();
             ConfirmReset();
             yield return Shot("reset_confirmation");
             ShowGallery();
@@ -106,33 +155,33 @@ namespace StoryBranch
                 ApplyTextSize();
                 EnterStory();
                 yield return Shot(key + "_opening");
+                var glossaryLabel = dialogueGlossary.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+                glossaryLabel.ForceMeshUpdate();
+                Require(!glossaryLabel.isTextOverflowing, "Glossary label exceeds its button.");
+                if (key == "e3")
+                {
+                    // Guion de E3-01 a mitad de la conversación: habla Marta y luego la agente.
+                    for (int step = 0; step < 3; step++) NextScriptLine();
+                    yield return Shot("e3_script_marta");
+                    for (int step = 0; step < 3; step++) NextScriptLine();
+                    yield return Shot("e3_script_agent");
+                }
+                ShowWholeScript();   // las escenas con guion se revisan con todas sus líneas a la vista
                 Require(!headerText.gameObject.activeSelf && !menuShade.activeSelf, "The story header must stay hidden.");
                 if (key == "e3")
                 {
                     Require(bodyText.rectTransform.rect.height > bodyViewport.rect.height, "Large text should scroll.");
                     bodyScroll.verticalNormalizedPosition = .45f;
-#if ENABLE_INPUT_SYSTEM
-                    yield return PadPress(GamepadButton.RightShoulder);
-#else
-                    AdvanceSceneView();
-#endif
-                    Require(displayedView == 1, "The second view should be selected.");
-                    Require(Mathf.Abs(bodyScroll.verticalNormalizedPosition - .45f) < .08f, "Changing the shot moved the reading position.");
-                    yield return Shot("e3_second_view");
-#if ENABLE_INPUT_SYSTEM
-                    yield return KeyPress(Key.V);
-#else
-                    AdvanceSceneView();
-#endif
-                    Require(displayedView == 2, "The third view should be selected.");
+                    // E3-01 tiene guion: el plano pasa solo de la estación al apartamento, sin botón.
+                    Require(displayedView == 1 && !nextSceneView.gameObject.activeSelf, "The script should end in the apartment, with no view button.");
                     Require(characterImages.Count == 2 && characterImages.TrueForAll(image =>
                         image.gameObject.activeSelf && image.texture != null), "Apartment characters missing.");
-                    yield return Shot("e3_third_view");
+                    yield return Shot("e3_apartment_view");
                     PauseMenu();
                     ShowEpisodeStatus();
                     PauseMenu();
                     ResumeFromMenu();
-                    Require(displayedView == 2 && Mathf.Abs(bodyScroll.verticalNormalizedPosition - .45f) < .08f,
+                    Require(displayedView == 1 && Mathf.Abs(bodyScroll.verticalNormalizedPosition - .45f) < .08f,
                         "Returning from episode status lost the shot or reading position.");
                     session.Data.options.textSize = 28;
                     ApplyTextSize();
@@ -142,13 +191,6 @@ namespace StoryBranch
                     Require(bodyText.text.Contains("We need 4.9 per applicant."), "Agent dialogue missing.");
                     buttonColumn.GetChild(0).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
                     Require(e.State == StoryStateId.Question, "Continue did not open the apartment question.");
-                }
-
-                if (key == "e2")
-                {
-                    AdvanceSceneView();
-                    Require(displayedView == 1, "E2 second view unavailable.");
-                    yield return Shot("e2_second_view");
                 }
 
                 if (key == "e1")
@@ -174,7 +216,15 @@ namespace StoryBranch
                     ShowGlossary();
                     yield return Shot("glossary");
                     var entry = session.Glossary.Find("operating");
-                    if (entry != null) LookUp(entry, ShowGlossary);
+                    if (entry != null)
+                    {
+                        OpenGlossary(entry, PauseMenu);
+                        int before = session.Glossary.Points;
+                        int cost = session.Glossary.CostOf(entry);
+                        RevealGlossaryWord();
+                        Require(session.Glossary.Points == before - cost && revealedGlossary.Contains(entry),
+                            "The glossary reveal did not use the selected word's cost.");
+                    }
                     yield return Shot("glossary_definition");
                     PauseMenu();
                     ShowLog(PauseMenu);
@@ -192,7 +242,7 @@ namespace StoryBranch
                     Require(EventSystem.current.currentSelectedGameObject == confirmAnswer.gameObject, "Tab could not reach confirmation.");
                     yield return PadPress(GamepadButton.South);
 #else
-                    ConfirmMarkedAnswer();
+                    ConfirmSelection();
 #endif
                     Require(e.State == StoryStateId.Feedback && e.LastFeedback.Chosen == 1, "The answer was not confirmed.");
                     yield return Shot("answer_feedback");
@@ -218,7 +268,7 @@ namespace StoryBranch
                         {
                             var q = e.CurrentQuestion;
                             MarkAnswer(miss ? (q.correct + 1) % q.options.Count : q.correct);
-                            ConfirmMarkedAnswer();
+                            ConfirmSelection();
                             if (miss)
                             {
                                 yield return Shot(e.LastFeedback.MustReread ? "first_miss" : "second_miss");
@@ -236,9 +286,16 @@ namespace StoryBranch
                             repeat[id] = used + 1;
                             if (repeat.Count <= 2) yield return Shot(key + "_decision");
                             var choices = e.GetAvailableChoices();
+                            if (id == "E2-01" && used == 0)
+                            {
+                                var close = buttonColumn.GetChild(1).GetComponent<UnityEngine.UI.Button>();
+                                Require(close.interactable && close.GetComponentInChildren<TMPro.TextMeshProUGUI>().text.Contains("2 uses left"),
+                                    "Closing the ad should be available and display two remaining uses.");
+                            }
                             if (id == "E3-01")
                             {
                                 buttonColumn.GetChild(0).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                                confirmAnswer.onClick.Invoke();
                                 Require(e.CurrentNode.id == "E3-02" && characterImages.TrueForAll(image =>
                                     !image.gameObject.activeSelf), "Unable to advance cleanly to E3-02.");
                                 Debug.Log("[UI review] Apartment dialogue visible in E3-01; advanced to E3-02 and cleared its sprites.");
@@ -257,6 +314,11 @@ namespace StoryBranch
             }
             ShowGallery();
             yield return Shot("gallery_unlocked");
+            var galleryEpisode = session.GetEpisode("e2");
+            var galleryEnding = galleryEpisode.endings.Find(end => session.Endings.Unlocked.Contains(end.id));
+            Require(galleryEnding != null, "The completed ending should appear in the gallery.");
+            ShowEndingCard(galleryEpisode, galleryEnding, galleryEpisode.nodes.Find(node => node.endingId == galleryEnding.id)?.id);
+            yield return Shot("view_ending");
             ShowAchievements();
             yield return Shot("achievements");
 #if ENABLE_INPUT_SYSTEM
@@ -286,6 +348,20 @@ namespace StoryBranch
                     }
                     else EnterStory();
                     toastPanel.SetActive(false);
+                    if (CurrentScript().Count > 0)
+                    {
+                        // Escena con guion: el plano y las expresiones los decide el guion, no el botón de vistas.
+                        ShowWholeScript();
+                        toastPanel.SetActive(false);
+                        Require(!nextSceneView.gameObject.activeSelf, "Scripted scenes must not show the view button: " + node.id);
+                        var finalCast = views[displayedView].characters ?? Array.Empty<SceneCharacter>();
+                        Require(characterImages.FindAll(image => image.gameObject.activeSelf).Count == finalCast.Length,
+                            "Unexpected cast size in " + node.id);
+                        Canvas.ForceUpdateCanvases();
+                        yield return Shot($"cast_{node.id}_script");
+                        castViews++;
+                        continue;
+                    }
                     for (int i = 0; i < views.Length; i++)
                     {
                         Require(displayedView == i, "View selection failed in " + node.id);

@@ -54,6 +54,7 @@ namespace StoryBranch
         public SignalTracker Signals { get; } = new();
         public ScoreKeeper Score { get; }
         public DecisionLog Log { get; }
+        public List<RouteStep> Route { get; private set; } = new();
         public AchievementTracker Achievements { get; }
         public IReadOnlyList<EpisodeData> Episodes { get; }
         public SaveData Data { get; private set; }
@@ -74,6 +75,8 @@ namespace StoryBranch
             Endings.Bind(Events);
             Score.Bind(Events);
             Log.Bind(Events);
+            Events.NodeEntered += node => Route.Add(new RouteStep { nodeId = node.id });
+            Events.ChoiceMade += (node, choice) => Route.Add(new RouteStep { nodeId = node.id, choiceId = choice.id });
             Achievements = new AchievementTracker(Events, Endings, Glossary, Signals, episodes);
             Signals.SignalFound += _ => Save();
 
@@ -108,6 +111,7 @@ namespace StoryBranch
         {
             var episode = GetEpisode(episodeId) ?? throw new ArgumentException($"Unknown episode «{episodeId}»");
             Log.Entries = new List<DecisionEntry>();
+            Route = new List<RouteStep>();
             Glossary.RunLookups = 0;
             Achievements.ResetRun();
             Engine.StartEpisode(episode);
@@ -123,7 +127,19 @@ namespace StoryBranch
             Achievements.RestoreRun(
                 s.questions.Where(q => q.outcome == (int)AnswerOutcome.FirstTry).Select(q => q.id),
                 s.questions.Select(q => q.id));
-            Engine.Resume(GetEpisode(s.episodeId), s);
+            var episode = GetEpisode(s.episodeId);
+            Route = s.route ?? new List<RouteStep>();
+            if (Route.Count == 0)
+            {
+                foreach (var entry in Log.Entries)
+                {
+                    var node = entry.isQuestion ? null : episode.GetNode(entry.nodeId);
+                    var choice = node?.choices.Find(c => c.text == entry.text);
+                    if (choice != null) Route.Add(new RouteStep { nodeId = node.id, choiceId = choice.id });
+                }
+                Route.Add(new RouteStep { nodeId = s.nodeId });
+            }
+            Engine.Resume(episode, s);
         }
 
         public void Save(bool clearCurrent = false)
@@ -144,6 +160,7 @@ namespace StoryBranch
                 Data.hasCurrent = true;
                 Data.current = Engine.Capture();
                 Data.current.log = Log.Entries;
+                Data.current.route = Route;
                 Data.current.runLookups = Glossary.RunLookups;
             }
 

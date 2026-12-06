@@ -4,7 +4,7 @@
       "id": "E1-01",
       "views": [
         {
-          "image": "e1_hospital_espera_blender_v2",
+          "image": "e1_hospital_espera_lofi",
           "title": "Hospital waiting room"
         }
       ]
@@ -13,18 +13,14 @@
       "id": "E1-02",
       "views": [
         {
-          "image": "e1_sala_familiar_noche_blender",
-          "title": "Living room · night"
-        },
-        {
-          "image": "e1_sala_familiar_recuerdo_blender",
+          "image": "e1_sala_familiar_recuerdo_lofi",
           "title": "Living room · memory",
           "characters": [
             {
               "sprite": "elena_recuerdo_expectante",
-              "centerX": 1490,
-              "top": -65,
-              "scale": 1.3
+              "centerX": 1440,
+              "top": 101,
+              "scale": 1.114
             }
           ]
         }
@@ -34,14 +30,15 @@
       "id": "E1-03",
       "views": [
         {
-          "image": "e1_pasillo_vecino_blender_v2",
+          "image": "e1_pasillo_vecino_lofi",
           "title": "Apartment hallway",
           "characters": [
             {
               "sprite": "vecino_bogota_preocupado",
-              "centerX": 1150,
-              "top": -72,
-              "scale": 1.37
+              "centerX": 1440,
+              "top": 120,
+              "scale": 1.114,
+              "flipX": true
             }
           ]
         }
@@ -51,24 +48,8 @@
       "id": "E1-04",
       "views": [
         {
-          "image": "e1_videollamada_blender_v2",
-          "title": "Video call",
-          "characters": [
-            {
-              "sprite": "elena_cansada",
-              "centerX": 742,
-              "top": 145,
-              "scale": 0.72,
-              "clipBottom": 747
-            },
-            {
-              "sprite": "diego_saludo_alegre",
-              "centerX": 895,
-              "top": 66,
-              "scale": 0.69,
-              "clipBottom": 747
-            }
-          ]
+          "image": "e1_videollamada_lofi",
+          "title": "Video call"
         }
       ]
     },
@@ -76,18 +57,14 @@
       "id": "E1-05",
       "views": [
         {
-          "image": "e1_sala_familiar_noche_blender",
-          "title": "Living room · night"
-        },
-        {
-          "image": "e1_sala_familiar_recuerdo_blender",
+          "image": "e1_sala_familiar_recuerdo_lofi",
           "title": "Living room · memory",
           "characters": [
             {
               "sprite": "elena_recuerdo_expectante",
-              "centerX": 1490,
-              "top": -65,
-              "scale": 1.3
+              "centerX": 1440,
+              "top": 101,
+              "scale": 1.114
             }
           ]
         }
@@ -97,11 +74,7 @@
       "id": "E1-06",
       "views": [
         {
-          "image": "e1_sala_familiar_noche_blender",
-          "title": "Living room · night"
-        },
-        {
-          "image": "e1_telefono_blender_v2",
+          "image": "e1_telefono_lofi",
           "title": "Phone on table"
         }
       ]
@@ -110,7 +83,7 @@
       "id": "E1-07",
       "views": [
         {
-          "image": "e1_telefono_blender_v2",
+          "image": "e1_telefono_lofi",
           "title": "Phone on table"
         }
       ]
@@ -119,7 +92,7 @@
       "id": "E1-08",
       "views": [
         {
-          "image": "e1_sala_familiar_puerta_blender",
+          "image": "e1_sala_familiar_puerta_lofi",
           "title": "Front door"
         }
       ]
@@ -128,32 +101,21 @@
       "id": "E1-08a",
       "views": [
         {
-          "image": "e1_sala_familiar_puerta_blender",
+          "image": "e1_sala_familiar_puerta_lofi",
           "title": "Front door",
           "characters": [
             {
               "sprite": "elena_expectante",
-              "centerX": 994,
-              "top": -3,
-              "scale": 1.13
+              "centerX": 640,
+              "top": 224,
+              "scale": 0.941,
+              "flipX": true
             },
             {
               "sprite": "diego_neutral",
-              "centerX": 1265,
-              "top": -3,
-              "scale": 1.13
-            }
-          ]
-        },
-        {
-          "image": "e1_sala_familiar_recuerdo_blender",
-          "title": "Living room · memory",
-          "characters": [
-            {
-              "sprite": "elena_sonrisa_serena",
-              "centerX": 1490,
-              "top": -65,
-              "scale": 1.3
+              "centerX": 1300,
+              "top": 286,
+              "scale": 0.884
             }
           ]
         }
@@ -163,20 +125,21 @@
       "id": "E1-08b",
       "views": [
         {
-          "image": "e1_sala_familiar_puerta_blender",
+          "image": "e1_sala_familiar_puerta_lofi",
           "title": "Front door",
           "characters": [
             {
               "sprite": "elena_cansada",
-              "centerX": 994,
-              "top": -3,
-              "scale": 1.13
+              "centerX": 640,
+              "top": 224,
+              "scale": 0.941,
+              "flipX": true
             },
             {
               "sprite": "diego_llegada_cansada",
-              "centerX": 1265,
-              "top": -3,
-              "scale": 1.13
+              "centerX": 1300,
+              "top": 286,
+              "scale": 0.884
             }
           ]
         }
@@ -186,14 +149,14 @@
       "id": "E1-09",
       "views": [
         {
-          "image": "e1_sala_familiar_dia_blender",
+          "image": "e1_sala_familiar_dia_lofi",
           "title": "Living room · day",
           "characters": [
             {
               "sprite": "elena_tensa",
-              "centerX": 1360,
-              "top": -58,
-              "scale": 1.36
+              "centerX": 1440,
+              "top": 101,
+              "scale": 1.114
             }
           ]
         }
@@ -203,7 +166,7 @@
       "id": "E1-09c",
       "views": [
         {
-          "image": "e1_sala_familiar_dia_blender",
+          "image": "e1_sala_familiar_dia_lofi",
           "title": "Living room · day"
         }
       ]
@@ -212,14 +175,14 @@
       "id": "E1-10",
       "views": [
         {
-          "image": "e1_sala_familiar_dia_blender",
+          "image": "e1_sala_familiar_dia_lofi",
           "title": "Living room · day",
           "characters": [
             {
               "sprite": "elena_neutral",
-              "centerX": 1360,
-              "top": -58,
-              "scale": 1.36
+              "centerX": 1440,
+              "top": 101,
+              "scale": 1.114
             }
           ]
         }
@@ -229,11 +192,7 @@
       "id": "E1-11",
       "views": [
         {
-          "image": "e1_sala_familiar_noche_blender",
-          "title": "Living room · night"
-        },
-        {
-          "image": "e1_telefono_blender_v2",
+          "image": "e1_telefono_lofi",
           "title": "Phone on table"
         }
       ]
@@ -242,11 +201,7 @@
       "id": "E1-11b",
       "views": [
         {
-          "image": "e1_sala_familiar_noche_blender",
-          "title": "Living room · night"
-        },
-        {
-          "image": "e1_telefono_blender_v2",
+          "image": "e1_telefono_lofi",
           "title": "Phone on table"
         }
       ]
@@ -255,27 +210,14 @@
       "id": "E1-12",
       "views": [
         {
-          "image": "e1_hospital_recuperacion_blender_v2",
+          "image": "e1_hospital_recuperacion_lofi",
           "title": "Recovery room",
           "characters": [
             {
               "sprite": "madre_desconcertada",
-              "centerX": 935,
-              "top": 74,
-              "scale": 0.57,
-              "clipBottom": 695
-            }
-          ]
-        },
-        {
-          "image": "e1_sala_familiar_recuerdo_blender",
-          "title": "Living room · memory",
-          "characters": [
-            {
-              "sprite": "elena_sonrisa_serena",
-              "centerX": 1490,
-              "top": -65,
-              "scale": 1.3
+              "centerX": 1440,
+              "top": 94,
+              "scale": 1.157
             }
           ]
         }
@@ -285,11 +227,7 @@
       "id": "E2-01",
       "views": [
         {
-          "image": "e2_apartamento_madrugada_blender_v3",
-          "title": "Bedroom · 3 a.m."
-        },
-        {
-          "image": "e2_apartamento_mesa_madrugada_blender_v3",
+          "image": "e2_apartamento_mesa_madrugada_lofi",
           "title": "Desk · 3 a.m."
         }
       ]
@@ -298,7 +236,7 @@
       "id": "E2-01b",
       "views": [
         {
-          "image": "e2_apartamento_ordenado_blender_v3",
+          "image": "e2_apartamento_ordenado_lofi",
           "title": "Bedroom · morning"
         }
       ]
@@ -307,12 +245,8 @@
       "id": "E2-02",
       "views": [
         {
-          "image": "e2_apartamento_madrugada_blender_v3",
+          "image": "e2_apartamento_madrugada_lofi",
           "title": "Bedroom · 3 a.m."
-        },
-        {
-          "image": "e2_apartamento_mesa_madrugada_blender_v3",
-          "title": "Desk · 3 a.m."
         }
       ]
     },
@@ -320,18 +254,14 @@
       "id": "E2-03",
       "views": [
         {
-          "image": "e2_lavanderia_autobus_blender_v4",
-          "title": "Meridiano bus"
-        },
-        {
-          "image": "e2_lavanderia_blender_v3",
+          "image": "e2_lavanderia_lofi",
           "title": "Laundromat",
           "characters": [
             {
               "sprite": "lucia_ceja_alzada",
-              "centerX": 1210,
-              "top": -68,
-              "scale": 1.38
+              "centerX": 1440,
+              "top": 79,
+              "scale": 1.139
             }
           ]
         }
@@ -341,7 +271,7 @@
       "id": "E2-04",
       "views": [
         {
-          "image": "e2_apartamento_ordenado_blender_v3",
+          "image": "e2_apartamento_ordenado_lofi",
           "title": "Bedroom · morning"
         }
       ]
@@ -350,7 +280,7 @@
       "id": "E2-05",
       "views": [
         {
-          "image": "e2_apartamento_mesa_madrugada_blender_v3",
+          "image": "e2_apartamento_mesa_madrugada_lofi",
           "title": "Desk · 3 a.m."
         }
       ]
@@ -359,7 +289,7 @@
       "id": "E2-06",
       "views": [
         {
-          "image": "e2_apartamento_ordenado_blender_v3",
+          "image": "e2_apartamento_ordenado_lofi",
           "title": "Bedroom · morning"
         }
       ]
@@ -368,14 +298,14 @@
       "id": "E2-07",
       "views": [
         {
-          "image": "e2_lavanderia_blender_v3",
+          "image": "e2_lavanderia_lofi",
           "title": "Laundromat",
           "characters": [
             {
               "sprite": "lucia_preocupacion_franca",
-              "centerX": 1190,
-              "top": -72,
-              "scale": 1.46
+              "centerX": 1440,
+              "top": 79,
+              "scale": 1.139
             }
           ]
         }
@@ -385,7 +315,7 @@
       "id": "E2-08",
       "views": [
         {
-          "image": "e2_apartamento_mesa_manana_blender_v3",
+          "image": "e2_apartamento_mesa_manana_lofi",
           "title": "Desk · morning"
         }
       ]
@@ -394,7 +324,7 @@
       "id": "E2-09",
       "views": [
         {
-          "image": "e2_cafe_parada_blender_v3",
+          "image": "e2_cafe_parada_lofi",
           "title": "Café and bus stop"
         }
       ]
@@ -403,7 +333,7 @@
       "id": "E2-10",
       "views": [
         {
-          "image": "e2_apartamento_vacio_blender_v3",
+          "image": "e2_apartamento_vacio_lofi",
           "title": "Bedroom · later"
         }
       ]
@@ -412,7 +342,7 @@
       "id": "E2-10d",
       "views": [
         {
-          "image": "e2_apartamento_vacio_blender_v3",
+          "image": "e2_apartamento_vacio_lofi",
           "title": "Bedroom · later"
         }
       ]
@@ -421,7 +351,7 @@
       "id": "E2-10t",
       "views": [
         {
-          "image": "e2_apartamento_vacio_blender_v3",
+          "image": "e2_apartamento_vacio_lofi",
           "title": "Bedroom · later"
         }
       ]
@@ -430,7 +360,7 @@
       "id": "E2-10u",
       "views": [
         {
-          "image": "e2_apartamento_vacio_blender_v3",
+          "image": "e2_apartamento_vacio_lofi",
           "title": "Bedroom · later"
         }
       ]
@@ -439,19 +369,14 @@
       "id": "E2-11",
       "views": [
         {
-          "image": "e2_cafe_dos_tazas_blender_v2",
-          "title": "Two cups"
-        },
-        {
-          "image": "e2_cafe_parada_blender_v3",
+          "image": "e2_cafe_parada_lofi",
           "title": "Coffee with Lucia",
           "characters": [
             {
               "sprite": "lucia_sonrisa_timida",
-              "centerX": 1168,
-              "top": 245,
-              "scale": 0.75,
-              "clipBottom": 674
+              "centerX": 1440,
+              "top": 79,
+              "scale": 1.139
             }
           ]
         }
@@ -461,12 +386,8 @@
       "id": "E2-12",
       "views": [
         {
-          "image": "e2_apartamento_vacio_blender_v3",
+          "image": "e2_apartamento_vacio_lofi",
           "title": "Bedroom · later"
-        },
-        {
-          "image": "e2_apartamento_mesa_manana_blender_v3",
-          "title": "Desk · morning"
         }
       ]
     },
@@ -474,12 +395,8 @@
       "id": "E2-12b",
       "views": [
         {
-          "image": "e2_apartamento_vacio_blender_v3",
+          "image": "e2_apartamento_vacio_lofi",
           "title": "Bedroom · later"
-        },
-        {
-          "image": "e2_apartamento_mesa_manana_blender_v3",
-          "title": "Desk · morning"
         }
       ]
     },
@@ -487,11 +404,7 @@
       "id": "E2-13",
       "views": [
         {
-          "image": "e2_apartamento_vacio_blender_v3",
-          "title": "Bedroom · later"
-        },
-        {
-          "image": "e2_apartamento_mesa_manana_blender_v3",
+          "image": "e2_apartamento_mesa_manana_lofi",
           "title": "Desk · morning"
         }
       ]
@@ -500,28 +413,24 @@
       "id": "E3-01",
       "views": [
         {
-          "image": "e3_centro_estacion_blender_v3",
+          "image": "e3_centro_estacion_lofi",
           "title": "Metro platform"
         },
         {
-          "image": "e3_centro_calle_blender_v2",
-          "title": "Downtown street"
-        },
-        {
-          "image": "e3_apartamento_ofertado_dia_blender_v2",
+          "image": "e3_apartamento_ofertado_dia_lofi",
           "title": "Apartment viewing",
           "characters": [
             {
               "sprite": "agente_inmobiliaria_sonrisa_profesional",
-              "centerX": 670,
-              "top": -74,
-              "scale": 1.3
+              "centerX": 640,
+              "top": 263,
+              "scale": 0.977
             },
             {
               "sprite": "marta_ilusionada",
-              "centerX": 1360,
-              "top": -48,
-              "scale": 1.26
+              "centerX": 1300,
+              "top": 255,
+              "scale": 0.907
             }
           ]
         }
@@ -531,7 +440,7 @@
       "id": "E3-02",
       "views": [
         {
-          "image": "e3_aval_movil_blender_v2",
+          "image": "e3_aval_movil_lofi",
           "title": "Aval phone"
         }
       ]
@@ -540,20 +449,16 @@
       "id": "E3-03",
       "views": [
         {
-          "image": "e3_libreria_gloria_dia_blender_v2",
+          "image": "e3_libreria_gloria_dia_lofi",
           "title": "Bookshop · day",
           "characters": [
             {
               "sprite": "gloria_cordial",
-              "centerX": 1300,
-              "top": -80,
-              "scale": 1.41
+              "centerX": 1440,
+              "top": 67,
+              "scale": 1.203
             }
           ]
-        },
-        {
-          "image": "e3_libreria_gloria_fachada_blender_v3",
-          "title": "Bookshop storefront"
         }
       ]
     },
@@ -561,26 +466,14 @@
       "id": "E3-04",
       "views": [
         {
-          "image": "e3_supermercado_general_blender_v3",
-          "title": "Supermarket queues",
-          "characters": [
-            {
-              "sprite": "senor_fila_concentrado",
-              "centerX": 1255,
-              "top": -45,
-              "scale": 1.18
-            }
-          ]
-        },
-        {
-          "image": "e3_supermercado_fila_blender_v3",
+          "image": "e3_supermercado_fila_lofi",
           "title": "Regular checkout",
           "characters": [
             {
               "sprite": "senor_fila_incomodo",
-              "centerX": 990,
-              "top": -60,
-              "scale": 1.34
+              "centerX": 1440,
+              "top": 112,
+              "scale": 1.157
             }
           ]
         }
@@ -590,26 +483,14 @@
       "id": "E3-05",
       "views": [
         {
-          "image": "e3_libreria_gloria_dia_blender_v2",
-          "title": "Bookshop · day",
-          "characters": [
-            {
-              "sprite": "gloria_atenta",
-              "centerX": 1300,
-              "top": -80,
-              "scale": 1.41
-            }
-          ]
-        },
-        {
-          "image": "e3_libreria_gloria_fachada_blender_v3",
+          "image": "e3_libreria_gloria_fachada_lofi",
           "title": "Bookshop storefront",
           "characters": [
             {
               "sprite": "marta_curiosa",
-              "centerX": 1290,
-              "top": -65,
-              "scale": 1.27
+              "centerX": 1440,
+              "top": 103,
+              "scale": 1.074
             }
           ]
         }
@@ -619,7 +500,7 @@
       "id": "E3-06",
       "views": [
         {
-          "image": "e3_aval_movil_blender_v2",
+          "image": "e3_aval_movil_lofi",
           "title": "Aval phone"
         }
       ]
@@ -628,7 +509,7 @@
       "id": "E3-07",
       "views": [
         {
-          "image": "e3_aval_movil_blender_v2",
+          "image": "e3_aval_movil_lofi",
           "title": "Aval phone"
         }
       ]
@@ -637,15 +518,14 @@
       "id": "E3-08",
       "views": [
         {
-          "image": "e3_comedor_marta_blender_v2",
+          "image": "e3_comedor_marta_lofi",
           "title": "Dinner with Marta",
           "characters": [
             {
               "sprite": "marta_preocupada",
-              "centerX": 1140,
-              "top": 229,
-              "scale": 0.8,
-              "clipBottom": 703
+              "centerX": 1440,
+              "top": 103,
+              "scale": 1.074
             }
           ]
         }
@@ -655,23 +535,14 @@
       "id": "E3-09",
       "views": [
         {
-          "image": "e3_prestamo_bloqueado_telefono_blender_v2",
-          "title": "Loan message"
-        },
-        {
-          "image": "e3_aval_movil_blender_v2",
-          "title": "Aval phone"
-        },
-        {
-          "image": "e3_comedor_marta_blender_v2",
+          "image": "e3_comedor_marta_lofi",
           "title": "Marta asks for help",
           "characters": [
             {
               "sprite": "marta_preocupada",
-              "centerX": 1140,
-              "top": 209,
-              "scale": 0.84,
-              "clipBottom": 703
+              "centerX": 1440,
+              "top": 103,
+              "scale": 1.074
             }
           ]
         }
@@ -681,12 +552,8 @@
       "id": "E3-10",
       "views": [
         {
-          "image": "e3_aval_contrato_blender_v2",
+          "image": "e3_aval_contrato_lofi",
           "title": "Contract on table"
-        },
-        {
-          "image": "e3_aval_firma_blender_v2",
-          "title": "Signature detail"
         }
       ]
     },
@@ -694,7 +561,7 @@
       "id": "E3-10b",
       "views": [
         {
-          "image": "e3_libreria_gloria_noche_blender_v2",
+          "image": "e3_libreria_gloria_noche_lofi",
           "title": "Bookshop · night"
         }
       ]
@@ -703,15 +570,7 @@
       "id": "E3-10c",
       "views": [
         {
-          "image": "e3_aval_contrato_blender_v2",
-          "title": "Contract on table"
-        },
-        {
-          "image": "e3_aval_firma_blender_v2",
-          "title": "Signature detail"
-        },
-        {
-          "image": "e3_libreria_gloria_noche_blender_v2",
+          "image": "e3_libreria_gloria_noche_lofi",
           "title": "Bookshop · night"
         }
       ]
@@ -720,12 +579,8 @@
       "id": "E3-10f",
       "views": [
         {
-          "image": "e3_aval_contrato_blender_v2",
+          "image": "e3_aval_contrato_lofi",
           "title": "Contract on table"
-        },
-        {
-          "image": "e3_aval_firma_blender_v2",
-          "title": "Signature detail"
         }
       ]
     },
@@ -733,12 +588,8 @@
       "id": "E3-10m",
       "views": [
         {
-          "image": "e3_aval_contrato_blender_v2",
+          "image": "e3_aval_contrato_lofi",
           "title": "Contract on table"
-        },
-        {
-          "image": "e3_aval_firma_blender_v2",
-          "title": "Signature detail"
         }
       ]
     },
@@ -746,12 +597,8 @@
       "id": "E3-10n",
       "views": [
         {
-          "image": "e3_aval_contrato_blender_v2",
+          "image": "e3_aval_contrato_lofi",
           "title": "Contract on table"
-        },
-        {
-          "image": "e3_aval_firma_blender_v2",
-          "title": "Signature detail"
         }
       ]
     },
@@ -759,32 +606,20 @@
       "id": "E3-11",
       "views": [
         {
-          "image": "e3_taller_prestado_blender_v3",
+          "image": "e3_taller_prestado_lofi",
           "title": "Borrowed workshop",
           "characters": [
             {
               "sprite": "comunidad_fuera_de_red_01_neutral",
-              "centerX": 670,
-              "top": -14,
-              "scale": 1.06
+              "centerX": 640,
+              "top": 255,
+              "scale": 0.907
             },
             {
               "sprite": "comunidad_fuera_de_red_02_neutral",
-              "centerX": 1470,
-              "top": 22,
-              "scale": 1.01
-            }
-          ]
-        },
-        {
-          "image": "e3_libreria_gloria_noche_blender_v2",
-          "title": "Bookshop · night",
-          "characters": [
-            {
-              "sprite": "gloria_neutral",
-              "centerX": 1310,
-              "top": -62,
-              "scale": 1.31
+              "centerX": 1300,
+              "top": 361,
+              "scale": 0.941
             }
           ]
         }
@@ -794,26 +629,26 @@
       "id": "E3-11b",
       "views": [
         {
-          "image": "e3_taller_prestado_blender_v3",
+          "image": "e3_taller_prestado_lofi",
           "title": "Borrowed workshop",
           "characters": [
             {
-              "sprite": "comunidad_fuera_de_red_02_neutral",
-              "centerX": 1530,
-              "top": 20,
-              "scale": 1.02
-            },
-            {
               "sprite": "comunidad_fuera_de_red_01_neutral",
-              "centerX": 585,
-              "top": 6,
-              "scale": 1.02
+              "centerX": 440,
+              "top": 342,
+              "scale": 0.812
             },
             {
               "sprite": "gloria_atenta",
-              "centerX": 1115,
-              "top": -22,
-              "scale": 1.16
+              "centerX": 960,
+              "top": 421,
+              "scale": 0.909
+            },
+            {
+              "sprite": "comunidad_fuera_de_red_02_neutral",
+              "centerX": 1480,
+              "top": 437,
+              "scale": 0.842
             }
           ]
         }
@@ -823,15 +658,14 @@
       "id": "E3-12",
       "views": [
         {
-          "image": "e3_apartamento_ofertado_noche_blender_v2",
+          "image": "e3_apartamento_ofertado_noche_lofi",
           "title": "Apartment · dinner",
           "characters": [
             {
               "sprite": "marta_distante",
-              "centerX": 1180,
-              "top": 205,
-              "scale": 0.82,
-              "clipBottom": 674
+              "centerX": 1440,
+              "top": 103,
+              "scale": 1.074
             }
           ]
         }
@@ -841,15 +675,14 @@
       "id": "E3-12b",
       "views": [
         {
-          "image": "e3_apartamento_ofertado_noche_blender_v2",
+          "image": "e3_apartamento_ofertado_noche_lofi",
           "title": "Apartment · dinner",
           "characters": [
             {
               "sprite": "marta_distante",
-              "centerX": 1180,
-              "top": 205,
-              "scale": 0.82,
-              "clipBottom": 674
+              "centerX": 1440,
+              "top": 103,
+              "scale": 1.074
             }
           ]
         }
@@ -859,12 +692,8 @@
       "id": "E3-13",
       "views": [
         {
-          "image": "e3_centro_final_blender_v2",
+          "image": "e3_centro_final_lofi",
           "title": "Downtown · ending"
-        },
-        {
-          "image": "e3_aval_movil_blender_v2",
-          "title": "Aval phone"
         }
       ]
     }

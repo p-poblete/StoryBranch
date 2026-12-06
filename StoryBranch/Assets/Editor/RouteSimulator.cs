@@ -260,9 +260,11 @@ namespace StoryBranch.EditorTools
         }
 
         /// <summary>Devuelve null si la ruta cumple lo esperado; si no, la descripción del fallo.</summary>
-        public static string Play(Route route, List<EpisodeData> episodes)
+        public static string Play(Route route, List<EpisodeData> episodes) => Play(route, episodes, new MemoryStore());
+
+        public static string Play(Route route, List<EpisodeData> episodes, ISaveStore store,
+            Func<GameSession, bool> stop = null, Action<GameSession> observe = null)
         {
-            var store = new MemoryStore();
             var session = new GameSession(episodes, store);
             session.StartEpisode(route.Episode);
             var cursor = new Dictionary<string, int>();
@@ -272,6 +274,8 @@ namespace StoryBranch.EditorTools
             for (int step = 0; step < 500; step++)
             {
                 var e = session.Engine;
+                observe?.Invoke(session);
+                if (stop?.Invoke(session) == true) return null;
                 switch (e.State)
                 {
                     case StoryStateId.Reading:

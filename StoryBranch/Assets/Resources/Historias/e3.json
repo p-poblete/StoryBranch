@@ -60,11 +60,169 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Your phone lights up. The number is not in your contacts: “Your score has changed. Do you want to see why?”\n\nAt the train station, a Meridiano sign explains the rules: “Your score opens doors. Below 3.2: social quarantine.” On a big corporate screen there is a list called “Discontinued services: Yesterday, Pulse, Nest+.” The Yesterday logo is faded.\n\nThen you visit the apartment with Marta. It is beautiful. The agent says it out loud: “We need 4.9 per applicant.” Your score is 4.5. Marta looks at you, full of hope."
+          "body": "Your phone lights up. The number is not in your contacts: “Your score has changed. Do you want to see why?”\n\nAt the train station, a Meridiano sign explains the rules: “Your score opens doors. Below 3.2: social quarantine.” On a big corporate screen there is a list called “Discontinued services: Yesterday, Pulse, Nest+.” The Yesterday logo is faded.\n\nThen you visit the apartment with Marta. It is beautiful: big windows and a lot of light.\n\nMarta: “Look at this light! Our table can go here, by the window.”\n\nAgent: “It is a very popular apartment. Let me check your profiles first.”\n\nThe agent looks at her tablet and says it out loud, in front of Marta:\n\nAgent: “We need 4.9 per applicant. Your score is 4.5.”\n\nYou: “4.5… Is that a problem?”\n\nAgent: “The signing is in seven days. If your score goes up, the apartment is yours.”\n\nMarta looks at you, full of hope.\n\nMarta: “Seven days is enough. We can do it together, right?”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your phone lights up. The number is not in your contacts: “Your score has changed. Do you want to see why?”",
+              "view": 0
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At the train station, a Meridiano sign explains the rules: “Your score opens doors. Below 3.2: social quarantine.” On a big corporate screen there is a list called “Discontinued services: Yesterday, Pulse, Nest+.” The Yesterday logo is faded.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Then you visit the apartment with Marta. It is beautiful: big windows and a lot of light.",
+              "view": 1
+            },
+            {
+              "speaker": "Marta",
+              "who": "marta",
+              "sprite": "marta_ilusionada",
+              "text": "Look at this light! Our table can go here, by the window.",
+              "view": -1
+            },
+            {
+              "speaker": "Agent",
+              "who": "agente_inmobiliaria",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
+              "text": "It is a very popular apartment. Let me check your profiles first.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "agente_inmobiliaria",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
+              "text": "The agent looks at her tablet and says it out loud, in front of Marta:",
+              "view": -1
+            },
+            {
+              "speaker": "Agent",
+              "who": "agente_inmobiliaria",
+              "sprite": "",
+              "text": "We need 4.9 per applicant. Your score is 4.5.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "4.5… Is that a problem?",
+              "view": -1
+            },
+            {
+              "speaker": "Agent",
+              "who": "agente_inmobiliaria",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
+              "text": "The signing is in seven days. If your score goes up, the apartment is yours.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_ilusionada",
+              "text": "Marta looks at you, full of hope.",
+              "view": -1
+            },
+            {
+              "speaker": "Marta",
+              "who": "marta",
+              "sprite": "marta_ilusionada",
+              "text": "Seven days is enough. We can do it together, right?",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Your phone lights up with a message from a number you don’t have saved: “Your score has changed. Do you want to see why?”\n\nAt the train station, a Meridiano sign spells out the border: “Your score opens doors. Below 3.2: social quarantine.” On a giant corporate screen downtown, a list scrolls past under the title “Discontinued services: Yesterday, Pulse, Nest+.” The Yesterday logo has already faded to gray.\n\nThen you tour the apartment with Marta. It is full of light. The agent says it out loud, smiling: “We need 4.9 per applicant.” Your score is 4.5. Marta is already choosing where the table will go."
+          "body": "Your phone lights up with a message from a number you don’t have saved: “Your score has changed. Do you want to see why?”\n\nAt the train station, a Meridiano sign spells out the border: “Your score opens doors. Below 3.2: social quarantine.” On a giant corporate screen downtown, a list scrolls past under the title “Discontinued services: Yesterday, Pulse, Nest+.” The Yesterday logo has already faded to gray.\n\nThen you tour the apartment with Marta. It is full of light, and the wooden floor still smells new.\n\nMarta: “Can you imagine breakfast here? The table goes by the window, obviously.”\n\nAgent: “It’s one of our most requested units. Let me just pull up your profiles before we go any further.”\n\nShe glances at her tablet and says it out loud, smiling, right in front of Marta:\n\nAgent: “We need 4.9 per applicant. Your score is 4.5.”\n\nYou: “Is 4.5 going to be a problem?”\n\nAgent: “Not if it goes up. The signing is in seven days; until then, the unit stays on hold for you.”\n\nMarta is already choosing where the table will go. Then she looks at you, full of hope.\n\nMarta: “Seven days. We can do that, can’t we?”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your phone lights up with a message from a number you don’t have saved: “Your score has changed. Do you want to see why?”",
+              "view": 0
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At the train station, a Meridiano sign spells out the border: “Your score opens doors. Below 3.2: social quarantine.” On a giant corporate screen downtown, a list scrolls past under the title “Discontinued services: Yesterday, Pulse, Nest+.” The Yesterday logo has already faded to gray.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Then you tour the apartment with Marta. It is full of light, and the wooden floor still smells new.",
+              "view": 1
+            },
+            {
+              "speaker": "Marta",
+              "who": "marta",
+              "sprite": "marta_ilusionada",
+              "text": "Can you imagine breakfast here? The table goes by the window, obviously.",
+              "view": -1
+            },
+            {
+              "speaker": "Agent",
+              "who": "agente_inmobiliaria",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
+              "text": "It’s one of our most requested units. Let me just pull up your profiles before we go any further.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "agente_inmobiliaria",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
+              "text": "She glances at her tablet and says it out loud, smiling, right in front of Marta:",
+              "view": -1
+            },
+            {
+              "speaker": "Agent",
+              "who": "agente_inmobiliaria",
+              "sprite": "",
+              "text": "We need 4.9 per applicant. Your score is 4.5.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "Is 4.5 going to be a problem?",
+              "view": -1
+            },
+            {
+              "speaker": "Agent",
+              "who": "agente_inmobiliaria",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
+              "text": "Not if it goes up. The signing is in seven days; until then, the unit stays on hold for you.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_ilusionada",
+              "text": "Marta is already choosing where the table will go. Then she looks at you, full of hope.",
+              "view": -1
+            },
+            {
+              "speaker": "Marta",
+              "who": "marta",
+              "sprite": "marta_ilusionada",
+              "text": "Seven days. We can do that, can’t we?",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-01",
@@ -113,11 +271,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "That evening, a Meridiano advisor calls you. He is very polite.\n\n“Good evening. Your profile has great opportunities,” he says. “We only need to adjust your network. Some of your contacts are lowering your value. We recommend reducing your exposure to them.”\n\nHe talks about you as if you were an investment."
+          "body": "That evening, a Meridiano advisor calls you. He is very polite.\n\nAdvisor: “Good evening. Your profile has great opportunities.”\n\nAdvisor: “We only need to adjust your network. Some of your contacts are lowering your value. We recommend reducing your exposure to them.”\n\nHe talks about you as if you were an investment.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "That evening, a Meridiano advisor calls you. He is very polite.",
+              "view": -1
+            },
+            {
+              "speaker": "Advisor",
+              "who": "",
+              "sprite": "",
+              "text": "Good evening. Your profile has great opportunities.",
+              "view": -1
+            },
+            {
+              "speaker": "Advisor",
+              "who": "",
+              "sprite": "",
+              "text": "We only need to adjust your network. Some of your contacts are lowering your value. We recommend reducing your exposure to them.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "He talks about you as if you were an investment.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "That evening, a Meridiano advisor calls. His voice is warm and perfectly professional.\n\n“Good evening, and thank you for taking my call. Your profile has significant growth opportunities,” he says. “It is simply a matter of adjusting your network. Certain contacts are reducing your value, and we would recommend limiting your exposure to them.”\n\nHe speaks about you the way a banker speaks about a portfolio."
+          "body": "That evening, a Meridiano advisor calls. His voice is warm and perfectly professional.\n\nAdvisor: “Good evening, and thank you for taking my call. Your profile has significant growth opportunities.”\n\nAdvisor: “It is simply a matter of adjusting your network. Certain contacts are reducing your value, and we would recommend limiting your exposure to them.”\n\nHe speaks about you the way a banker speaks about a portfolio.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "That evening, a Meridiano advisor calls. His voice is warm and perfectly professional.",
+              "view": -1
+            },
+            {
+              "speaker": "Advisor",
+              "who": "",
+              "sprite": "",
+              "text": "Good evening, and thank you for taking my call. Your profile has significant growth opportunities.",
+              "view": -1
+            },
+            {
+              "speaker": "Advisor",
+              "who": "",
+              "sprite": "",
+              "text": "It is simply a matter of adjusting your network. Certain contacts are reducing your value, and we would recommend limiting your exposure to them.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "He speaks about you the way a banker speaks about a portfolio.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-02",
@@ -166,11 +384,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "In Highland Park there is a small bookstore. Gloria, the owner, is sixty-seven. Her bookstore is off-grid: she doesn’t sell books, she lends them.\n\nShe gives you a novel “in exchange for a conversation.” Above her head, her score floats, small and red: 2.1.\n\nWhen you leave, the Aval app asks you to review the bookstore. It suggests a review for you: “Disorganized. Not recommended.”"
+          "body": "In Highland Park there is a small bookstore. Gloria, the owner, is sixty-seven. Her bookstore is off-grid: she doesn’t sell books, she lends them.\n\nGloria: “Take this novel, in exchange for a conversation.”\n\nAbove her head, her score floats, small and red: 2.1.\n\nWhen you leave, the Aval app asks you to review the bookstore. It suggests a review for you: “Disorganized. Not recommended.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "gloria",
+              "sprite": "gloria_cordial",
+              "text": "In Highland Park there is a small bookstore. Gloria, the owner, is sixty-seven. Her bookstore is off-grid: she doesn’t sell books, she lends them.",
+              "view": -1
+            },
+            {
+              "speaker": "Gloria",
+              "who": "gloria",
+              "sprite": "gloria_cordial",
+              "text": "Take this novel, in exchange for a conversation.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "gloria",
+              "sprite": "gloria_atenta",
+              "text": "Above her head, her score floats, small and red: 2.1.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "When you leave, the Aval app asks you to review the bookstore. It suggests a review for you: “Disorganized. Not recommended.”",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "In Highland Park there is a narrow bookstore that smells of dust and coffee. Gloria, who runs it, is sixty-seven and off-grid by choice: she doesn’t sell books, she lends them.\n\nShe hands you a novel “on account of a conversation.” Above her head, her score floats, small and slightly embarrassing: 2.1.\n\nAs you step outside, the Aval app asks you to rate the bookstore and helpfully drafts a review for you: “Disorganized. Not recommended.”"
+          "body": "In Highland Park there is a narrow bookstore that smells of dust and coffee. Gloria, who runs it, is sixty-seven and off-grid by choice: she doesn’t sell books, she lends them.\n\nGloria: “Take this novel, on account of a conversation.”\n\nAbove her head, her score floats, small and slightly embarrassing: 2.1.\n\nAs you step outside, the Aval app asks you to rate the bookstore and helpfully drafts a review for you: “Disorganized. Not recommended.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "gloria",
+              "sprite": "gloria_cordial",
+              "text": "In Highland Park there is a narrow bookstore that smells of dust and coffee. Gloria, who runs it, is sixty-seven and off-grid by choice: she doesn’t sell books, she lends them.",
+              "view": -1
+            },
+            {
+              "speaker": "Gloria",
+              "who": "gloria",
+              "sprite": "gloria_cordial",
+              "text": "Take this novel, on account of a conversation.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "gloria",
+              "sprite": "gloria_atenta",
+              "text": "Above her head, her score floats, small and slightly embarrassing: 2.1.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "As you step outside, the Aval app asks you to rate the bookstore and helpfully drafts a review for you: “Disorganized. Not recommended.”",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-03",
@@ -240,11 +518,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "At the supermarket there are two lines. The Aval line is fast, for people with 4.0 or more. The other line is long.\n\nIn front of you, in the long line, an older man from the Dominican Republic is paying with coins. His score is 2.9. He is slow, and he apologizes to everyone."
+          "body": "At the supermarket there are two lines. The Aval line is fast, for people with 4.0 or more. The other line is long.\n\nIn front of you, in the long line, an older man from the Dominican Republic is paying with coins. His score is 2.9.\n\nHe is slow, and he apologizes to everyone.\n\nMan: “Sorry, sorry. Just one moment.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At the supermarket there are two lines. The Aval line is fast, for people with 4.0 or more. The other line is long.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "senor_fila",
+              "sprite": "senor_fila_concentrado",
+              "text": "In front of you, in the long line, an older man from the Dominican Republic is paying with coins. His score is 2.9.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "senor_fila",
+              "sprite": "senor_fila_incomodo",
+              "text": "He is slow, and he apologizes to everyone.",
+              "view": -1
+            },
+            {
+              "speaker": "Man",
+              "who": "senor_fila",
+              "sprite": "",
+              "text": "Sorry, sorry. Just one moment.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "At the supermarket there are two lines: the Aval express lane for scores of 4.0 and above, and the long one for everyone else.\n\nIn front of you in the long line, an older man from the Dominican Republic is counting coins onto the counter. His score is 2.9. He takes his time, and he keeps apologizing to the people behind him."
+          "body": "At the supermarket there are two lines: the Aval express lane for scores of 4.0 and above, and the long one for everyone else.\n\nIn front of you in the long line, an older man from the Dominican Republic is counting coins onto the counter. His score is 2.9.\n\nHe takes his time, and he keeps apologizing to the people behind him.\n\nMan: “Sorry, sorry. Just one moment.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At the supermarket there are two lines: the Aval express lane for scores of 4.0 and above, and the long one for everyone else.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "senor_fila",
+              "sprite": "senor_fila_concentrado",
+              "text": "In front of you in the long line, an older man from the Dominican Republic is counting coins onto the counter. His score is 2.9.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "senor_fila",
+              "sprite": "senor_fila_incomodo",
+              "text": "He takes his time, and he keeps apologizing to the people behind him.",
+              "view": -1
+            },
+            {
+              "speaker": "Man",
+              "who": "senor_fila",
+              "sprite": "",
+              "text": "Sorry, sorry. Just one moment.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-04",
@@ -314,11 +652,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You go back to the bookstore to return the novel. This time Marta comes with you.\n\nThere is a camera on the corner. A sign by the door says: “Aval notice: every customer who enters an off-grid business is recorded. People who stay outside are not recorded.”\n\nMarta wants to see the bookstore. Her score is 4.4, and she needs it."
+          "body": "You go back to the bookstore to return the novel. This time Marta comes with you.\n\nThere is a camera on the corner. A sign by the door says: “Aval notice: every customer who enters an off-grid business is recorded. People who stay outside are not recorded.”\n\nMarta: “I want to see the bookstore.”\n\nHer score is 4.4, and she needs it.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_curiosa",
+              "text": "You go back to the bookstore to return the novel. This time Marta comes with you.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "There is a camera on the corner. A sign by the door says: “Aval notice: every customer who enters an off-grid business is recorded. People who stay outside are not recorded.”",
+              "view": -1
+            },
+            {
+              "speaker": "Marta",
+              "who": "marta",
+              "sprite": "marta_curiosa",
+              "text": "I want to see the bookstore.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "Her score is 4.4, and she needs it.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You go back to return the novel, and this time Marta comes along.\n\nThere is a camera on the corner, pointed at the door. A small sign by the door, half hidden by a plant, reads: “Aval notice: every customer who enters an off-grid business is recorded. People who stay outside are not recorded.”\n\nMarta is curious about the place. Her score is 4.4, and she cannot afford to lose much of it."
+          "body": "You go back to return the novel, and this time Marta comes along.\n\nThere is a camera on the corner, pointed at the door. A small sign by the door, half hidden by a plant, reads: “Aval notice: every customer who enters an off-grid business is recorded. People who stay outside are not recorded.”\n\nMarta: “I’m curious about this place.”\n\nHer score is 4.4, and she cannot afford to lose much of it.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_curiosa",
+              "text": "You go back to return the novel, and this time Marta comes along.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "There is a camera on the corner, pointed at the door. A small sign by the door, half hidden by a plant, reads: “Aval notice: every customer who enters an off-grid business is recorded. People who stay outside are not recorded.”",
+              "view": -1
+            },
+            {
+              "speaker": "Marta",
+              "who": "marta",
+              "sprite": "marta_curiosa",
+              "text": "I’m curious about this place.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "Her score is 4.4, and she cannot afford to lose much of it.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-05",
@@ -386,11 +784,57 @@
       "texts": [
         {
           "level": "B1",
-          "body": "A friendly notification arrives: “Good news! Your score is going up. Your contact Marta has changed: 4.4 → 4.2. Reason: recent associations.”\n\nThe same screen celebrates your score and announces her fall. Marta hasn’t said anything yet."
+          "body": "A friendly notification arrives:\n\nAval: “Good news! Your score is going up. Your contact Marta has changed: 4.4 → 4.2. Reason: recent associations.”\n\nThe same screen celebrates your score and announces her fall. Marta hasn’t said anything yet.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "A friendly notification arrives:",
+              "view": -1
+            },
+            {
+              "speaker": "Aval",
+              "who": "",
+              "sprite": "",
+              "text": "Good news! Your score is going up. Your contact Marta has changed: 4.4 → 4.2. Reason: recent associations.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The same screen celebrates your score and announces her fall. Marta hasn’t said anything yet.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "A cheerful notification arrives: “Good news! Your score is trending up. Your contact Marta has changed: 4.4 → 4.2. Reason: recent associations.”\n\nThe same screen that celebrates your rise announces her fall, in the same friendly font. Marta hasn’t mentioned it."
+          "body": "A cheerful notification arrives:\n\nAval: “Good news! Your score is trending up. Your contact Marta has changed: 4.4 → 4.2. Reason: recent associations.”\n\nThe same screen that celebrates your rise announces her fall, in the same friendly font. Marta hasn’t mentioned it.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "A cheerful notification arrives:",
+              "view": -1
+            },
+            {
+              "speaker": "Aval",
+              "who": "",
+              "sprite": "",
+              "text": "Good news! Your score is trending up. Your contact Marta has changed: 4.4 → 4.2. Reason: recent associations.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The same screen that celebrates your rise announces her fall, in the same friendly font. Marta hasn’t mentioned it.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-06",
@@ -444,11 +888,57 @@
       "texts": [
         {
           "level": "B1",
-          "body": "For three days, the app offers you twenty “growth opportunities.” Each one asks you to move away a little from someone with a low score. The first one has a name: “Reduce contact with Gloria.”\n\nEach click raises your score by 0.02. The app doesn’t say what happens to the people you move away from. That will be calculated on day seven."
+          "body": "For three days, the app offers you twenty “growth opportunities.” Each one asks you to move away a little from someone with a low score. The first one has a name:\n\nAval: “Reduce contact with Gloria.”\n\nEach click raises your score by 0.02. The app doesn’t say what happens to the people you move away from. That will be calculated on day seven.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "For three days, the app offers you twenty “growth opportunities.” Each one asks you to move away a little from someone with a low score. The first one has a name:",
+              "view": -1
+            },
+            {
+              "speaker": "Aval",
+              "who": "",
+              "sprite": "",
+              "text": "Reduce contact with Gloria.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Each click raises your score by 0.02. The app doesn’t say what happens to the people you move away from. That will be calculated on day seven.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "For three days, the app offers you twenty “growth opportunities.” Each one invites you to distance yourself, just a little, from someone with a low score. The first one even has a name: “Reduce contact with Gloria.”\n\nEvery accepted click adds 0.02 to your score, instantly. What happens to the people you distance yourself from is not shown: that will be settled on day seven."
+          "body": "For three days, the app offers you twenty “growth opportunities.” Each one invites you to distance yourself, just a little, from someone with a low score. The first one even has a name:\n\nAval: “Reduce contact with Gloria.”\n\nEvery accepted click adds 0.02 to your score, instantly. What happens to the people you distance yourself from is not shown: that will be settled on day seven.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "For three days, the app offers you twenty “growth opportunities.” Each one invites you to distance yourself, just a little, from someone with a low score. The first one even has a name:",
+              "view": -1
+            },
+            {
+              "speaker": "Aval",
+              "who": "",
+              "sprite": "",
+              "text": "Reduce contact with Gloria.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Every accepted click adds 0.02 to your score, instantly. What happens to the people you distance yourself from is not shown: that will be settled on day seven.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-07",
@@ -542,11 +1032,64 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You have dinner with Marta. Your score floats above the table. She looks at it and says nothing for a long time.\n\nThen she says: “My score went down again. It can’t be a coincidence.”\n\nYou suspect how the system works. She suspects your silence."
+          "body": "You have dinner with Marta. Your score floats above the table.\n\nShe looks at it and says nothing for a long time.\n\nThen she says: “My score went down again. It can’t be a coincidence.”\n\nYou suspect how the system works. She suspects your silence.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "You have dinner with Marta. Your score floats above the table.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_distante",
+              "text": "She looks at it and says nothing for a long time.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "Then she says: “My score went down again. It can’t be a coincidence.”",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You suspect how the system works. She suspects your silence.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Dinner with Marta. Your score hovers above the table like a third guest. She looks at it and doesn’t say anything for a long time.\n\nFinally: “My score went down again. It can’t be a coincidence.”\n\nYou suspect how the mechanism works. She suspects your silence."
+          "body": "Dinner with Marta. Your score hovers above the table like a third guest.\n\nShe looks at it and doesn’t say anything for a long time.\n\nMarta: “My score went down again. It can’t be a coincidence.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "Dinner with Marta. Your score hovers above the table like a third guest.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_distante",
+              "text": "She looks at it and doesn’t say anything for a long time.",
+              "view": -1
+            },
+            {
+              "speaker": "Marta",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "My score went down again. It can’t be a coincidence.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-08",
@@ -600,11 +1143,106 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Marta’s score falls to 3.4. She needs money for the deposit on the apartment, and she asks the bank for a loan. The bank app blocks the loan in front of you: “Applicant at risk.”\n\nShe turns to you. “Can you lend me the money?” Aval warns you: “Transfers to at-risk accounts affect your score.”"
+          "body": "Marta’s score falls to 3.4. She needs money for the deposit on the apartment, and she asks the bank for a loan.\n\nThe bank app blocks the loan in front of you:\n\nBank: “Applicant at risk.”\n\nShe turns to you.\n\nMarta: “Can you lend me the money?”\n\nAval: “Transfers to at-risk accounts affect your score.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "Marta’s score falls to 3.4. She needs money for the deposit on the apartment, and she asks the bank for a loan.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The bank app blocks the loan in front of you:",
+              "view": -1
+            },
+            {
+              "speaker": "Bank",
+              "who": "",
+              "sprite": "",
+              "text": "Applicant at risk.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "She turns to you.",
+              "view": -1
+            },
+            {
+              "speaker": "Marta",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "Can you lend me the money?",
+              "view": -1
+            },
+            {
+              "speaker": "Aval",
+              "who": "",
+              "sprite": "",
+              "text": "Transfers to at-risk accounts affect your score.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Marta’s score drops to 3.4. She needs money for the apartment deposit and applies for a loan from her phone. The bank blocks it live, right in front of you: “Applicant at risk.”\n\nShe turns to you. “Can you lend me the money?” Before you can answer, Aval adds a gentle warning: “Transfers to at-risk accounts affect your score.”"
+          "body": "Marta’s score drops to 3.4. She needs money for the apartment deposit and applies for a loan from her phone.\n\nThe bank blocks it live, right in front of you:\n\nBank: “Applicant at risk.”\n\nShe turns to you.\n\nMarta: “Can you lend me the money?”\n\nBefore you can answer, Aval adds a gentle warning:\n\nAval: “Transfers to at-risk accounts affect your score.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "Marta’s score drops to 3.4. She needs money for the apartment deposit and applies for a loan from her phone.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The bank blocks it live, right in front of you:",
+              "view": -1
+            },
+            {
+              "speaker": "Bank",
+              "who": "",
+              "sprite": "",
+              "text": "Applicant at risk.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "She turns to you.",
+              "view": -1
+            },
+            {
+              "speaker": "Marta",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "Can you lend me the money?",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Before you can answer, Aval adds a gentle warning:",
+              "view": -1
+            },
+            {
+              "speaker": "Aval",
+              "who": "",
+              "sprite": "",
+              "text": "Transfers to at-risk accounts affect your score.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-09",
@@ -742,11 +1380,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour score is 4.9. You didn’t need the last push: the system signs for you. A small message says: “Network adjustment completed.” Marta’s score changes too."
+          "body": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour score is 4.9. You didn’t need the last push: the system signs for you. A small message says:\n\nMeridiano: “Network adjustment completed.”\n\nMarta’s score changes too.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your score is 4.9. You didn’t need the last push: the system signs for you. A small message says:",
+              "view": -1
+            },
+            {
+              "speaker": "Meridiano",
+              "who": "",
+              "sprite": "",
+              "text": "Network adjustment completed.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Marta’s score changes too.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour score reads 4.9. There is no last push to accept: the system signs on your behalf. A discreet line appears at the bottom of the contract: “Network adjustment completed.” Somewhere, Marta’s score changes as well."
+          "body": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour score reads 4.9. There is no last push to accept: the system signs on your behalf. A discreet line appears at the bottom of the contract:\n\nMeridiano: “Network adjustment completed.”\n\nSomewhere, Marta’s score changes as well.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your score reads 4.9. There is no last push to accept: the system signs on your behalf. A discreet line appears at the bottom of the contract:",
+              "view": -1
+            },
+            {
+              "speaker": "Meridiano",
+              "who": "",
+              "sprite": "",
+              "text": "Network adjustment completed.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Somewhere, Marta’s score changes as well.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-10",
@@ -765,11 +1463,85 @@
       "texts": [
         {
           "level": "B1",
-          "body": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nThe advisor calls one last time. “You are very close. I can offer you a final push to 4.9. It only requires one last distance.” He doesn’t say from whom. You both know he means Marta.\n\nIf you say no, Meridiano will charge a fee for leaving the program."
+          "body": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nThe advisor calls one last time.\n\nAdvisor: “You are very close. I can offer you a final push to 4.9. It only requires one last distance.”\n\nHe doesn’t say from whom. You both know he means Marta.\n\nIf you say no, Meridiano will charge a fee for leaving the program.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The advisor calls one last time.",
+              "view": -1
+            },
+            {
+              "speaker": "Advisor",
+              "who": "",
+              "sprite": "",
+              "text": "You are very close. I can offer you a final push to 4.9. It only requires one last distance.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "He doesn’t say from whom. You both know he means Marta.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "If you say no, Meridiano will charge a fee for leaving the program.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nThe advisor calls one last time. “You are remarkably close. I can offer you a final push to 4.9. It requires only one last adjustment of distance.” He doesn’t say from whom. He doesn’t need to.\n\nIf you decline, Meridiano will apply a fee for leaving the program early."
+          "body": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nThe advisor calls one last time.\n\nAdvisor: “You are remarkably close. I can offer you a final push to 4.9. It requires only one last adjustment of distance.”\n\nHe doesn’t say from whom. He doesn’t need to.\n\nIf you decline, Meridiano will apply a fee for leaving the program early.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The advisor calls one last time.",
+              "view": -1
+            },
+            {
+              "speaker": "Advisor",
+              "who": "",
+              "sprite": "",
+              "text": "You are remarkably close. I can offer you a final push to 4.9. It requires only one last adjustment of distance.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "He doesn’t say from whom. He doesn’t need to.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "If you decline, Meridiano will apply a fee for leaving the program early.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-10",
@@ -824,11 +1596,57 @@
       "texts": [
         {
           "level": "B1",
-          "body": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour application is denied: you are far from 4.9. Nobody offers you a last push. That night, you go to Gloria’s bookstore and sign the form to leave the system."
+          "body": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour application is denied: you are far from 4.9. Nobody offers you a last push.\n\nThat night, you go to Gloria’s bookstore and sign the form to leave the system.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your application is denied: you are far from 4.9. Nobody offers you a last push.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "That night, you go to Gloria’s bookstore and sign the form to leave the system.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour application is denied: you are nowhere near 4.9, and nobody offers you a last push. That night you walk to Gloria’s bookstore and sign the form to leave the system."
+          "body": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour application is denied: you are nowhere near 4.9, and nobody offers you a last push.\n\nThat night you walk to Gloria’s bookstore and sign the form to leave the system.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your application is denied: you are nowhere near 4.9, and nobody offers you a last push.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "That night you walk to Gloria’s bookstore and sign the form to leave the system.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-10",
@@ -897,11 +1715,57 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You live off the grid now. You share a borrowed workshop and a small table with people who have low scores. You share what little you have. Gloria’s bookstore opens at night.\n\nYou lost the apartment. Marta doesn’t come: she can’t afford to be free."
+          "body": "You live off the grid now. You share a borrowed workshop and a small table with people who have low scores.\n\nYou share what little you have. Gloria’s bookstore opens at night.\n\nYou lost the apartment. Marta doesn’t come: she can’t afford to be free.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "comunidad_fuera_de_red_01",
+              "sprite": "comunidad_fuera_de_red_01_neutral",
+              "text": "You live off the grid now. You share a borrowed workshop and a small table with people who have low scores.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "comunidad_fuera_de_red_02",
+              "sprite": "comunidad_fuera_de_red_02_neutral",
+              "text": "You share what little you have. Gloria’s bookstore opens at night.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You lost the apartment. Marta doesn’t come: she can’t afford to be free.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You live off the grid now: a borrowed workshop, a small table, people with low scores sharing what little there is. Gloria’s bookstore opens at night.\n\nYou lost the apartment. Marta doesn’t come: she can’t afford to be free."
+          "body": "You live off the grid now: a borrowed workshop, a small table, people with low scores sharing what little there is.\n\nGloria’s bookstore opens at night.\n\nYou lost the apartment. Marta doesn’t come: she can’t afford to be free.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "comunidad_fuera_de_red_01",
+              "sprite": "comunidad_fuera_de_red_01_neutral",
+              "text": "You live off the grid now: a borrowed workshop, a small table, people with low scores sharing what little there is.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "comunidad_fuera_de_red_02",
+              "sprite": "comunidad_fuera_de_red_02_neutral",
+              "text": "Gloria’s bookstore opens at night.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You lost the apartment. Marta doesn’t come: she can’t afford to be free.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-11",
@@ -920,11 +1784,57 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You live off the grid now, with Gloria and a few people who share what little they have.\n\nMarta’s score fell below 3.2 on day seven. She is in social quarantine: no lines, no loans, no visits. You left the system, but the system kept her. Marta doesn’t come: she can’t afford to be free."
+          "body": "You live off the grid now, with Gloria and a few people who share what little they have.\n\nMarta’s score fell below 3.2 on day seven. She is in social quarantine: no lines, no loans, no visits.\n\nYou left the system, but the system kept her. Marta doesn’t come: she can’t afford to be free.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "gloria",
+              "sprite": "gloria_cordial",
+              "text": "You live off the grid now, with Gloria and a few people who share what little they have.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Marta’s score fell below 3.2 on day seven. She is in social quarantine: no lines, no loans, no visits.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "gloria",
+              "sprite": "gloria_atenta",
+              "text": "You left the system, but the system kept her. Marta doesn’t come: she can’t afford to be free.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You live off the grid now, with Gloria and a handful of people who share what little there is.\n\nOn day seven, Marta’s score fell below 3.2. She is in social quarantine: no express lines, no loans, no visitors. You left the system; the system kept her. Marta doesn’t come: she can’t afford to be free."
+          "body": "You live off the grid now, with Gloria and a handful of people who share what little there is.\n\nOn day seven, Marta’s score fell below 3.2. She is in social quarantine: no express lines, no loans, no visitors.\n\nYou left the system; the system kept her. Marta doesn’t come: she can’t afford to be free.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "gloria",
+              "sprite": "gloria_cordial",
+              "text": "You live off the grid now, with Gloria and a handful of people who share what little there is.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "On day seven, Marta’s score fell below 3.2. She is in social quarantine: no express lines, no loans, no visitors.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "gloria",
+              "sprite": "gloria_atenta",
+              "text": "You left the system; the system kept her. Marta doesn’t come: she can’t afford to be free.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-11",
@@ -943,11 +1853,57 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You sign. The apartment is beautiful, full of light, exactly as Marta imagined it.\n\nYou have dinner every night in silence, each of you with your own phone. You don’t know anymore if you choose each other or just rate each other well."
+          "body": "You sign. The apartment is beautiful, full of light, exactly as Marta imagined it.\n\nYou have dinner every night in silence, each of you with your own phone.\n\nYou don’t know anymore if you choose each other or just rate each other well.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_ilusionada",
+              "text": "You sign. The apartment is beautiful, full of light, exactly as Marta imagined it.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_distante",
+              "text": "You have dinner every night in silence, each of you with your own phone.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You don’t know anymore if you choose each other or just rate each other well.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You sign. The apartment is beautiful, full of light, exactly as Marta imagined it on the first day.\n\nDinners happen in silence now, each of you lit by your own phone. You don’t know anymore if you choose each other or just rate each other well."
+          "body": "You sign. The apartment is beautiful, full of light, exactly as Marta imagined it on the first day.\n\nDinners happen in silence now, each of you lit by your own phone.\n\nYou don’t know anymore if you choose each other or just rate each other well.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_ilusionada",
+              "text": "You sign. The apartment is beautiful, full of light, exactly as Marta imagined it on the first day.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_distante",
+              "text": "Dinners happen in silence now, each of you lit by your own phone.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You don’t know anymore if you choose each other or just rate each other well.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-12",
@@ -966,11 +1922,57 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You sign. The apartment is beautiful, but Marta signs with a damaged score: the system remembers the visit to the bookstore.\n\nYou have dinner every night in silence. Neither of you mentions the numbers. You don’t know anymore if you choose each other or just rate each other well."
+          "body": "You sign. The apartment is beautiful, but Marta signs with a damaged score: the system remembers the visit to the bookstore.\n\nYou have dinner every night in silence. Neither of you mentions the numbers.\n\nYou don’t know anymore if you choose each other or just rate each other well.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "You sign. The apartment is beautiful, but Marta signs with a damaged score: the system remembers the visit to the bookstore.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_distante",
+              "text": "You have dinner every night in silence. Neither of you mentions the numbers.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You don’t know anymore if you choose each other or just rate each other well.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You sign. The apartment is beautiful, but Marta signs with a bruised score: the system has not forgotten the visit to the bookstore.\n\nDinners happen in silence. Neither of you mentions the numbers anymore. You don’t know anymore if you choose each other or just rate each other well."
+          "body": "You sign. The apartment is beautiful, but Marta signs with a bruised score: the system has not forgotten the visit to the bookstore.\n\nDinners happen in silence. Neither of you mentions the numbers anymore.\n\nYou don’t know anymore if you choose each other or just rate each other well.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_preocupada",
+              "text": "You sign. The apartment is beautiful, but Marta signs with a bruised score: the system has not forgotten the visit to the bookstore.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "marta",
+              "sprite": "marta_distante",
+              "text": "Dinners happen in silence. Neither of you mentions the numbers anymore.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You don’t know anymore if you choose each other or just rate each other well.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-12",
@@ -989,11 +1991,78 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Marta’s score falls to 3.1. She enters social quarantine.\n\nThen you understand: every opportunity you accepted was a report about her. Her last message says: “I don’t know you.”\n\nThe city smiles at you. The unknown number writes: “We have updated your reflection. Thank you for participating.”"
+          "body": "Marta’s score falls to 3.1. She enters social quarantine.\n\nThen you understand: every opportunity you accepted was a report about her. Her last message says:\n\nMarta: “I don’t know you.”\n\nThe city smiles at you. The unknown number writes: “We have updated your reflection. Thank you for participating.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Marta’s score falls to 3.1. She enters social quarantine.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Then you understand: every opportunity you accepted was a report about her. Her last message says:",
+              "view": -1
+            },
+            {
+              "speaker": "Marta",
+              "who": "",
+              "sprite": "",
+              "text": "I don’t know you.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The city smiles at you. The unknown number writes: “We have updated your reflection. Thank you for participating.”",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Marta’s score falls to 3.1, and she enters social quarantine.\n\nOnly then do you understand the mechanism: every opportunity you accepted was, quietly, a report about her. Her last message reads: “I don’t know you.”\n\nThe city smiles at you now. The unknown number writes one last time: “We have updated your reflection. Thank you for participating.”"
+          "body": "Marta’s score falls to 3.1, and she enters social quarantine.\n\nOnly then do you understand the mechanism: every opportunity you accepted was, quietly, a report about her. Her last message reads:\n\nMarta: “I don’t know you.”\n\nThe city smiles at you now. The unknown number writes one last time:\n\nUnknown number: “We have updated your reflection. Thank you for participating.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Marta’s score falls to 3.1, and she enters social quarantine.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Only then do you understand the mechanism: every opportunity you accepted was, quietly, a report about her. Her last message reads:",
+              "view": -1
+            },
+            {
+              "speaker": "Marta",
+              "who": "",
+              "sprite": "",
+              "text": "I don’t know you.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The city smiles at you now. The unknown number writes one last time:",
+              "view": -1
+            },
+            {
+              "speaker": "Unknown number",
+              "who": "",
+              "sprite": "",
+              "text": "We have updated your reflection. Thank you for participating.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E3-13",
@@ -1023,11 +2092,11 @@
       "fragments": [
         {
           "level": "B1",
-          "body": "“We need 4.9 per applicant.” Your score is 4.5."
+          "body": "We need 4.9 per applicant. Your score is 4.5."
         },
         {
           "level": "B2",
-          "body": "“We need 4.9 per applicant.” Your score is 4.5."
+          "body": "We need 4.9 per applicant. Your score is 4.5."
         }
       ]
     },

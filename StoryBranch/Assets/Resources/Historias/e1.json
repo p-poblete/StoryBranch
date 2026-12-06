@@ -69,11 +69,113 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You get a notification.\n\n“Five years ago today. Shall we go back to that room?”\n\nYou don’t know the number. You are in the hospital waiting room: your mother has just gone into the operating room. It is her third heart surgery. On the TV, Channel 7 News says: “The county is studying a pilot program for citizen ratings.” Your sister Elena lives in Chicago. Her flight lands on Thursday.\n\nThere is a new app on your phone: Yesterday, by Kairos Labs. It offers you a free demo."
+          "body": "You get a notification.\n\nMessage: “Five years ago today. Shall we go back to that room?”\n\nYou don’t know the number. You are in the hospital waiting room: your mother has just gone into the operating room. It is her third heart surgery.\n\nOn the TV, Channel 7 News speaks.\n\nChannel 7 News: “The county is studying a pilot program for citizen ratings.”\n\nYour sister Elena lives in Chicago. Her flight lands on Thursday.\n\nThere is a new app on your phone: Yesterday, by Kairos Labs. It offers you a free demo.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You get a notification.",
+              "view": -1
+            },
+            {
+              "speaker": "Message",
+              "who": "",
+              "sprite": "",
+              "text": "Five years ago today. Shall we go back to that room?",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You don’t know the number. You are in the hospital waiting room: your mother has just gone into the operating room. It is her third heart surgery.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "On the TV, Channel 7 News speaks.",
+              "view": -1
+            },
+            {
+              "speaker": "Channel 7 News",
+              "who": "",
+              "sprite": "",
+              "text": "The county is studying a pilot program for citizen ratings.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your sister Elena lives in Chicago. Her flight lands on Thursday.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "There is a new app on your phone: Yesterday, by Kairos Labs. It offers you a free demo.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You get a notification.\n\n“Five years ago today. Shall we go back to that room?”\n\nThe sender isn’t in your contacts. You have been in the waiting room for an hour, holding a coffee that went cold before you tasted it: your mother has just gone into the operating room for her third heart surgery. On the TV, Channel 7 News murmurs that the county is studying a pilot program for citizen ratings. Elena, who has spent five years in Chicago, lands on Thursday.\n\nYesterday, an app by Kairos Labs that you don’t remember installing, offers you a free demo."
+          "body": "You get a notification.\n\nMessage: “Five years ago today. Shall we go back to that room?”\n\nThe sender isn’t in your contacts. You have been in the waiting room for an hour, holding a coffee that went cold before you tasted it: your mother has just gone into the operating room for her third heart surgery.\n\nOn the TV, Channel 7 News murmurs:\n\nChannel 7 News: “The county is studying a pilot program for citizen ratings.”\n\nElena, who has spent five years in Chicago, lands on Thursday.\n\nYesterday, an app by Kairos Labs that you don’t remember installing, offers you a free demo.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You get a notification.",
+              "view": -1
+            },
+            {
+              "speaker": "Message",
+              "who": "",
+              "sprite": "",
+              "text": "Five years ago today. Shall we go back to that room?",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The sender isn’t in your contacts. You have been in the waiting room for an hour, holding a coffee that went cold before you tasted it: your mother has just gone into the operating room for her third heart surgery.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "On the TV, Channel 7 News murmurs:",
+              "view": -1
+            },
+            {
+              "speaker": "Channel 7 News",
+              "who": "",
+              "sprite": "",
+              "text": "The county is studying a pilot program for citizen ratings.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Elena, who has spent five years in Chicago, lands on Thursday.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Yesterday, an app by Kairos Labs that you don’t remember installing, offers you a free demo.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-01",
@@ -129,11 +231,92 @@
       "texts": [
         {
           "level": "B1",
-          "body": "That night, in the living room of the family house, the notification comes back. You open Yesterday.\n\nThe home screen shows an ad for Candela: “Real company. Real feeling.” Then everything turns yellow, like an old movie. You are back in that afternoon. Elena’s suitcases were by the door. You were shouting.\n\nA warm voice says: “You can live it again exactly as it was. Or you can adjust one detail: your tone of voice, for example.”"
+          "body": "That night, in the living room of the family house, the notification comes back. You open Yesterday.\n\nThe home screen shows an ad for Candela:\n\nCandela: “Real company. Real feeling.”\n\nThen everything turns yellow, like an old movie. You are back in that afternoon. Elena’s suitcases were by the door. You were shouting.\n\nA warm voice says:\n\nVoice: “You can live it again exactly as it was. Or you can adjust one detail: your tone of voice, for example.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "That night, in the living room of the family house, the notification comes back. You open Yesterday.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The home screen shows an ad for Candela:",
+              "view": -1
+            },
+            {
+              "speaker": "Candela",
+              "who": "",
+              "sprite": "",
+              "text": "Real company. Real feeling.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_recuerdo_expectante",
+              "text": "Then everything turns yellow, like an old movie. You are back in that afternoon. Elena’s suitcases were by the door. You were shouting.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "A warm voice says:",
+              "view": -1
+            },
+            {
+              "speaker": "Voice",
+              "who": "",
+              "sprite": "",
+              "text": "You can live it again exactly as it was. Or you can adjust one detail: your tone of voice, for example.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "That night, in the living room that is now only yours, the notification insists and you end up opening Yesterday.\n\nBefore it starts, the home screen shows you an ad for Candela —“Real company. Real feeling.”— and then the picture takes on the grainy yellow of a Super 8 film. You are back in that afternoon: Elena’s suitcases by the door, your voice far too loud, the sentence you should never have said.\n\n“You can relive it just as it happened,” a patient voice whispers, “or adjust one detail. Your tone of voice, for example.”"
+          "body": "That night, in the living room that is now only yours, the notification insists and you end up opening Yesterday.\n\nBefore it starts, the home screen shows you an ad for Candela:\n\nCandela: “Real company. Real feeling.”\n\nThen the picture takes on the grainy yellow of a Super 8 film. You are back in that afternoon: Elena’s suitcases by the door, your voice far too loud, the sentence you should never have said.\n\n“You can relive it just as it happened,” a patient voice whispers, “or adjust one detail. Your tone of voice, for example.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "That night, in the living room that is now only yours, the notification insists and you end up opening Yesterday.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Before it starts, the home screen shows you an ad for Candela:",
+              "view": -1
+            },
+            {
+              "speaker": "Candela",
+              "who": "",
+              "sprite": "",
+              "text": "Real company. Real feeling.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_recuerdo_expectante",
+              "text": "Then the picture takes on the grainy yellow of a Super 8 film. You are back in that afternoon: Elena’s suitcases by the door, your voice far too loud, the sentence you should never have said.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "“You can relive it just as it happened,” a patient voice whispers, “or adjust one detail. Your tone of voice, for example.”",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-02",
@@ -195,11 +378,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "On Tuesday morning you take out the trash. Your new neighbor, a man from Bogotá, is in the hallway. He says hello and asks how your mother is doing.\n\nThe app is in your pocket. Today everything makes you a little more tired."
+          "body": "On Tuesday morning you take out the trash. Your new neighbor, a man from Bogotá, is in the hallway.\n\nHe says hello and asks how your mother is doing.\n\nYou: “She’s in surgery. We’re waiting.”\n\nThe app is in your pocket. Today everything makes you a little more tired.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "vecino_bogota",
+              "sprite": "vecino_bogota_preocupado",
+              "text": "On Tuesday morning you take out the trash. Your new neighbor, a man from Bogotá, is in the hallway.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "He says hello and asks how your mother is doing.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "She’s in surgery. We’re waiting.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The app is in your pocket. Today everything makes you a little more tired.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "On Tuesday morning you take out the trash and run into your new neighbor in the hallway, a man from Bogotá who always seems to have time. He says good morning and asks, carefully, how your mother is doing.\n\nYou can feel the app in your pocket. Lately every conversation costs you a little more than the one before."
+          "body": "On Tuesday morning you take out the trash and run into your new neighbor in the hallway, a man from Bogotá who always seems to have time.\n\nHe says good morning and asks, carefully, how your mother is doing.\n\nYou: “She’s hanging in there, thanks.”\n\nYou can feel the app in your pocket. Lately every conversation costs you a little more than the one before.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "vecino_bogota",
+              "sprite": "vecino_bogota_preocupado",
+              "text": "On Tuesday morning you take out the trash and run into your new neighbor in the hallway, a man from Bogotá who always seems to have time.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "He says good morning and asks, carefully, how your mother is doing.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "She’s hanging in there, thanks.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You can feel the app in your pocket. Lately every conversation costs you a little more than the one before.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-03",
@@ -248,11 +491,85 @@
       "texts": [
         {
           "level": "B1",
-          "body": "At noon, Elena calls you on a video call from Chicago. She looks tired.\n\n“I’m landing on Thursday at ten,” she says. “How are you, really?”\n\nBehind her, Diego appears. He is your four-year-old nephew. You only know him through a screen. He waves at you."
+          "body": "At noon, Elena calls you on a video call from Chicago. She looks tired.\n\n“I’m landing on Thursday at ten,” she says.\n\nElena: “How are you, really?”\n\nBehind her, Diego appears. He is your four-year-old nephew. You only know him through a screen. He waves at you.\n\nDiego: “Hi!”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At noon, Elena calls you on a video call from Chicago. She looks tired.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "“I’m landing on Thursday at ten,” she says.",
+              "view": -1
+            },
+            {
+              "speaker": "Elena",
+              "who": "",
+              "sprite": "",
+              "text": "How are you, really?",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Behind her, Diego appears. He is your four-year-old nephew. You only know him through a screen. He waves at you.",
+              "view": -1
+            },
+            {
+              "speaker": "Diego",
+              "who": "",
+              "sprite": "",
+              "text": "Hi!",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "At noon Elena video-calls you from Chicago. There are dark circles under her eyes that the camera doesn’t hide.\n\n“I’m landing on Thursday at ten,” she says. “How are you, really?”\n\nDiego, your four-year-old nephew, squeezes into the frame behind her. You have only ever known him through a screen. He waves as if you had always been there."
+          "body": "At noon Elena video-calls you from Chicago. There are dark circles under her eyes that the camera doesn’t hide.\n\n“I’m landing on Thursday at ten,” she says.\n\nElena: “How are you, really?”\n\nDiego, your four-year-old nephew, squeezes into the frame behind her. You have only ever known him through a screen. He waves as if you had always been there.\n\nDiego: “Hi!”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At noon Elena video-calls you from Chicago. There are dark circles under her eyes that the camera doesn’t hide.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "“I’m landing on Thursday at ten,” she says.",
+              "view": -1
+            },
+            {
+              "speaker": "Elena",
+              "who": "",
+              "sprite": "",
+              "text": "How are you, really?",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Diego, your four-year-old nephew, squeezes into the frame behind her. You have only ever known him through a screen. He waves as if you had always been there.",
+              "view": -1
+            },
+            {
+              "speaker": "Diego",
+              "who": "",
+              "sprite": "",
+              "text": "Hi!",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-04",
@@ -306,11 +623,85 @@
       "texts": [
         {
           "level": "B1",
-          "body": "That night the app offers you a “deep session.” This time you can change the sentence that hurt the most.\n\nYou think: “If I could go back to that afternoon, I would say something different.” The Elena in the memory looks at you and waits. For a moment you can’t remember the name of your mother’s cardiologist. It probably doesn’t matter."
+          "body": "That night the app offers you a “deep session.”\n\nYesterday: “This time you can change the sentence that hurt the most.”\n\nYou: “If I could go back to that afternoon, I would say something different.”\n\nThe Elena in the memory looks at you and waits.\n\nFor a moment you can’t remember the name of your mother’s cardiologist. It probably doesn’t matter.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "That night the app offers you a “deep session.”",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "This time you can change the sentence that hurt the most.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "If I could go back to that afternoon, I would say something different.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_expectante",
+              "text": "The Elena in the memory looks at you and waits.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "For a moment you can’t remember the name of your mother’s cardiologist. It probably doesn’t matter.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "That night the app suggests a “deep session.” This time, it promises, you will be able to change the sentence that hurt the most.\n\nYou catch yourself thinking: “If I could go back to that afternoon, I would say something different.” The Elena of the memory looks at you, waiting. For a second, the name of your mother’s cardiologist slips away from you. Surely it doesn’t matter."
+          "body": "That night the app suggests a “deep session.”\n\nYesterday: “This time you will be able to change the sentence that hurt the most.”\n\nYou catch yourself thinking: “If I could go back to that afternoon, I would say something different.”\n\nThe Elena of the memory looks at you, waiting.\n\nFor a second, the name of your mother’s cardiologist slips away from you. Surely it doesn’t matter.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "That night the app suggests a “deep session.”",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "This time you will be able to change the sentence that hurt the most.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You catch yourself thinking: “If I could go back to that afternoon, I would say something different.”",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_expectante",
+              "text": "The Elena of the memory looks at you, waiting.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "For a second, the name of your mother’s cardiologist slips away from you. Surely it doesn’t matter.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-05",
@@ -377,11 +768,99 @@
       "texts": [
         {
           "level": "B1",
-          "body": "On Wednesday you notice small gaps. You can’t remember the nurse’s face or the sound of the elevator. The app calls it “optimization”: it deletes what you need least, according to its data. Your real week is disappearing at the edges.\n\nThere is a voice message from Elena on your phone. You haven’t listened to it yet. And Yesterday offers you another session."
+          "body": "On Wednesday you notice small gaps. You can’t remember the nurse’s face or the sound of the elevator.\n\nThe app calls it “optimization.”\n\nYesterday: “We delete what you need least, according to our data.”\n\nYour real week is disappearing at the edges.\n\nThere is a voice message from Elena on your phone. You haven’t listened to it yet.\n\nYesterday: “Would you like another session?”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "On Wednesday you notice small gaps. You can’t remember the nurse’s face or the sound of the elevator.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The app calls it “optimization.”",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "We delete what you need least, according to our data.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your real week is disappearing at the edges.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "There is a voice message from Elena on your phone. You haven’t listened to it yet.",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "Would you like another session?",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "On Wednesday you start to notice the gaps: the face of the night-shift nurse, the chime of the elevator, your neighbor’s name. Yesterday calls it “optimization” and explains it with flawless kindness: it removes what you need least, according to our data. Your real week is quietly disappearing at the edges.\n\nA voice message from Elena is waiting on your phone, still unheard. Yesterday, for its part, offers you another session."
+          "body": "On Wednesday you start to notice the gaps: the face of the night-shift nurse, the chime of the elevator, your neighbor’s name.\n\nYesterday calls it “optimization” and explains it with flawless kindness:\n\nYesterday: “We remove what you need least, according to our data.”\n\nYour real week is quietly disappearing at the edges.\n\nA voice message from Elena is waiting on your phone, still unheard.\n\nYesterday: “Would you like another session?”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "On Wednesday you start to notice the gaps: the face of the night-shift nurse, the chime of the elevator, your neighbor’s name.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Yesterday calls it “optimization” and explains it with flawless kindness:",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "We remove what you need least, according to our data.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your real week is quietly disappearing at the edges.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "A voice message from Elena is waiting on your phone, still unheard.",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "Would you like another session?",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-06",
@@ -467,11 +946,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Thursday, 6:40 a.m. Elena texts you from the airport:\n\n“Landing at 10. Are you still at the house?”\n\nThe message shows as read. Yesterday offers to let you “relive” a conversation with her."
+          "body": "Thursday, 6:40 a.m. Elena texts you from the airport:\n\nElena: “Landing at 10. Are you still at the house?”\n\nThe message shows as read. Yesterday offers to let you “relive” a conversation with her.\n\nYesterday: “Would you like to relive a conversation with Elena?”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Thursday, 6:40 a.m. Elena texts you from the airport:",
+              "view": -1
+            },
+            {
+              "speaker": "Elena",
+              "who": "",
+              "sprite": "",
+              "text": "Landing at 10. Are you still at the house?",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The message shows as read. Yesterday offers to let you “relive” a conversation with her.",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "Would you like to relive a conversation with Elena?",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Thursday, 6:40 a.m. Elena texts you from the gate:\n\n“Landing at 10. Are you still at the house?”\n\nThe message is marked as read the moment you open it. Almost at once, Yesterday offers to let you “relive” a conversation with her instead."
+          "body": "Thursday, 6:40 a.m. Elena texts you from the gate:\n\nElena: “Landing at 10. Are you still at the house?”\n\nThe message is marked as read the moment you open it. Almost at once, Yesterday offers to let you “relive” a conversation with her instead.\n\nYesterday: “Would you like to relive a conversation with Elena?”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Thursday, 6:40 a.m. Elena texts you from the gate:",
+              "view": -1
+            },
+            {
+              "speaker": "Elena",
+              "who": "",
+              "sprite": "",
+              "text": "Landing at 10. Are you still at the house?",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The message is marked as read the moment you open it. Almost at once, Yesterday offers to let you “relive” a conversation with her instead.",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "Would you like to relive a conversation with Elena?",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-07",
@@ -555,11 +1094,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Someone knocks on the door. Before you open it, Yesterday moves first: “the best version” appears on the screen, an Elena who has already forgiven you and smiles.\n\nYou open the door. Elena is there, holding a little boy’s hand. You don’t know who the boy is.\n\nA notice appears on your phone: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be linked to your profile.”"
+          "body": "Someone knocks on the door. Before you open it, Yesterday moves first: “the best version” appears on the screen, an Elena who has already forgiven you and smiles.\n\nYou open the door. Elena is there, holding a little boy’s hand. You don’t know who the boy is.\n\nA notice appears on your phone:\n\nYesterday: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be linked to your profile.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Someone knocks on the door. Before you open it, Yesterday moves first: “the best version” appears on the screen, an Elena who has already forgiven you and smiles.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_expectante",
+              "text": "You open the door. Elena is there, holding a little boy’s hand. You don’t know who the boy is.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "A notice appears on your phone:",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be linked to your profile.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Someone knocks. Before you reach the door, Yesterday gets there first: “the best version” fills the screen, an Elena who has already forgiven you and smiles without effort.\n\nYou open the door. Elena is standing there, holding the hand of a little boy you cannot place.\n\nYour phone lights up with a notice: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be permanently linked to your profile.”"
+          "body": "Someone knocks. Before you reach the door, Yesterday gets there first: “the best version” fills the screen, an Elena who has already forgiven you and smiles without effort.\n\nYou open the door. Elena is standing there, holding the hand of a little boy you cannot place.\n\nYour phone lights up with a notice:\n\nYesterday: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be permanently linked to your profile.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Someone knocks. Before you reach the door, Yesterday gets there first: “the best version” fills the screen, an Elena who has already forgiven you and smiles without effort.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_expectante",
+              "text": "You open the door. Elena is standing there, holding the hand of a little boy you cannot place.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your phone lights up with a notice:",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be permanently linked to your profile.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-08",
@@ -584,11 +1183,99 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Someone knocks on the door. You open it. Elena is there, holding Diego’s hand. They are both tired from the flight. Nobody knows what to say. It is a normal, ugly arrival.\n\nA notice appears on your phone: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be linked to your profile.”"
+          "body": "Someone knocks on the door. You open it. Elena is there, holding Diego’s hand. They are both tired from the flight.\n\nElena: “Hi.”\n\nYou: “Hi. Come in.”\n\nNobody knows what to say. It is a normal, ugly arrival.\n\nA notice appears on your phone:\n\nYesterday: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be linked to your profile.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_cansada",
+              "text": "Someone knocks on the door. You open it. Elena is there, holding Diego’s hand. They are both tired from the flight.",
+              "view": -1
+            },
+            {
+              "speaker": "Elena",
+              "who": "elena",
+              "sprite": "elena_neutral",
+              "text": "Hi.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "Hi. Come in.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Nobody knows what to say. It is a normal, ugly arrival.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "A notice appears on your phone:",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be linked to your profile.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Someone knocks. You open the door. Elena is there with Diego, both of them crumpled from the flight. Nobody knows what to say first. It is an ordinary, awkward, ugly arrival.\n\nYour phone lights up with a notice: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be permanently linked to your profile.”"
+          "body": "Someone knocks. You open the door. Elena is there with Diego, both of them crumpled from the flight.\n\nElena: “Hi.”\n\nYou: “Hi. Come in.”\n\nNobody knows what to say first. It is an ordinary, awkward, ugly arrival.\n\nYour phone lights up with a notice:\n\nYesterday: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be permanently linked to your profile.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_cansada",
+              "text": "Someone knocks. You open the door. Elena is there with Diego, both of them crumpled from the flight.",
+              "view": -1
+            },
+            {
+              "speaker": "Elena",
+              "who": "elena",
+              "sprite": "elena_neutral",
+              "text": "Hi.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "Hi. Come in.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Nobody knows what to say first. It is an ordinary, awkward, ugly arrival.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your phone lights up with a notice:",
+              "view": -1
+            },
+            {
+              "speaker": "Yesterday",
+              "who": "",
+              "sprite": "",
+              "text": "Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be permanently linked to your profile.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-08",
@@ -607,11 +1294,85 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You sit down in the living room. You talk about the surgery, the flight, the cold in Chicago. Then, about the day of the suitcases.\n\nElena confesses something: she also kept a false version of you. For five years she remembered someone worse than you really were.\n\nThe phone vibrates on the table. It’s Yesterday."
+          "body": "You sit down in the living room. You talk about the surgery, the flight, the cold in Chicago.\n\nElena: “We have to talk about the day of the suitcases.”\n\nYou: “I know.”\n\nElena confesses something: she also kept a false version of you. For five years she remembered someone worse than you really were.\n\nThe phone vibrates on the table. It’s Yesterday.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_tensa",
+              "text": "You sit down in the living room. You talk about the surgery, the flight, the cold in Chicago.",
+              "view": -1
+            },
+            {
+              "speaker": "Elena",
+              "who": "elena",
+              "sprite": "",
+              "text": "We have to talk about the day of the suitcases.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "I know.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_cansada",
+              "text": "Elena confesses something: she also kept a false version of you. For five years she remembered someone worse than you really were.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The phone vibrates on the table. It’s Yesterday.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You sit in the living room and talk around the edges first: the surgery, the flight, the Chicago cold. Then, finally, about the day of the suitcases.\n\nElena admits something you didn’t expect: she also kept a false version of you. For five years she remembered someone worse than you actually were.\n\nThe phone buzzes on the table. It’s Yesterday."
+          "body": "You sit in the living room and talk around the edges first: the surgery, the flight, the Chicago cold.\n\nElena: “We have to talk about the day of the suitcases.”\n\nYou: “I know.”\n\nElena admits something you didn’t expect: she also kept a false version of you. For five years she remembered someone worse than you actually were.\n\nThe phone buzzes on the table. It’s Yesterday.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_tensa",
+              "text": "You sit in the living room and talk around the edges first: the surgery, the flight, the Chicago cold.",
+              "view": -1
+            },
+            {
+              "speaker": "Elena",
+              "who": "elena",
+              "sprite": "",
+              "text": "We have to talk about the day of the suitcases.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "I know.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_cansada",
+              "text": "Elena admits something you didn’t expect: she also kept a false version of you. For five years she remembered someone worse than you actually were.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The phone buzzes on the table. It’s Yesterday.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-09",
@@ -742,11 +1503,99 @@
       "texts": [
         {
           "level": "B1",
-          "body": "The conversation is clumsy: there is shouting, silence and an apology that doesn’t come out complete. There is no full forgiveness. There is a real phone number and a promise with no guarantees.\n\nOn Sunday you try to remember the week and you find gaps. The deleted memories don’t come back. But this time, what is left is yours."
+          "body": "The conversation is clumsy: there is shouting, silence and an apology that doesn’t come out complete.\n\nThere is no full forgiveness.\n\nElena: “This is my real number. Call me.”\n\nYou: “I will.”\n\nIt is a promise with no guarantees.\n\nOn Sunday you try to remember the week and you find gaps. The deleted memories don’t come back. But this time, what is left is yours.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_tensa",
+              "text": "The conversation is clumsy: there is shouting, silence and an apology that doesn’t come out complete.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "There is no full forgiveness.",
+              "view": -1
+            },
+            {
+              "speaker": "Elena",
+              "who": "elena",
+              "sprite": "elena_sonrisa_serena",
+              "text": "This is my real number. Call me.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "I will.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "It is a promise with no guarantees.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "On Sunday you try to remember the week and you find gaps. The deleted memories don’t come back. But this time, what is left is yours.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "The conversation is clumsy: raised voices, long silences and an apology that never quite comes out whole. There is no complete forgiveness. There is a real phone number and a promise that guarantees nothing.\n\nOn Sunday you try to piece the week together and keep falling into gaps. The deleted memories will not come back. But this time, whatever is left belongs to you."
+          "body": "The conversation is clumsy: raised voices, long silences and an apology that never quite comes out whole.\n\nThere is no complete forgiveness.\n\nElena: “This is my real number. Call me.”\n\nYou: “I will.”\n\nIt is a promise that guarantees nothing.\n\nOn Sunday you try to piece the week together and keep falling into gaps. The deleted memories will not come back. But this time, whatever is left belongs to you.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "elena",
+              "sprite": "elena_tensa",
+              "text": "The conversation is clumsy: raised voices, long silences and an apology that never quite comes out whole.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "There is no complete forgiveness.",
+              "view": -1
+            },
+            {
+              "speaker": "Elena",
+              "who": "elena",
+              "sprite": "elena_sonrisa_serena",
+              "text": "This is my real number. Call me.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "I will.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "It is a promise that guarantees nothing.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "On Sunday you try to piece the week together and keep falling into gaps. The deleted memories will not come back. But this time, whatever is left belongs to you.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-10",
@@ -765,11 +1614,43 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You kept Yesterday “only for difficult moments.”\n\nThree months later, the difficult moments are every Tuesday afternoon. You have two missed calls from Elena. The counter kept going up in silence."
+          "body": "You kept Yesterday “only for difficult moments.”\n\nThree months later, the difficult moments are every Tuesday afternoon. You have two missed calls from Elena. The counter kept going up in silence.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You kept Yesterday “only for difficult moments.”",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Three months later, the difficult moments are every Tuesday afternoon. You have two missed calls from Elena. The counter kept going up in silence.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You kept Yesterday “only for difficult moments.”\n\nThree months later, difficult moments happen every Tuesday afternoon. Two calls from Elena sit unanswered. The counter has kept climbing, silently, the whole time."
+          "body": "You kept Yesterday “only for difficult moments.”\n\nThree months later, difficult moments happen every Tuesday afternoon. Two calls from Elena sit unanswered. The counter has kept climbing, silently, the whole time.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You kept Yesterday “only for difficult moments.”",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Three months later, difficult moments happen every Tuesday afternoon. Two calls from Elena sit unanswered. The counter has kept climbing, silently, the whole time.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-11",
@@ -788,11 +1669,43 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You deleted Yesterday on Thursday, but it wasn’t enough: the conversation with Elena fell apart, and she flew back to Chicago without saying goodbye.\n\nThree months later, the app is on your phone again. You don’t remember installing it. Nobody blames you: your phone simply knew that Thursday was difficult. Now the difficult moments are every Tuesday afternoon."
+          "body": "You deleted Yesterday on Thursday, but it wasn’t enough: the conversation with Elena fell apart, and she flew back to Chicago without saying goodbye.\n\nThree months later, the app is on your phone again. You don’t remember installing it. Nobody blames you: your phone simply knew that Thursday was difficult. Now the difficult moments are every Tuesday afternoon.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You deleted Yesterday on Thursday, but it wasn’t enough: the conversation with Elena fell apart, and she flew back to Chicago without saying goodbye.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Three months later, the app is on your phone again. You don’t remember installing it. Nobody blames you: your phone simply knew that Thursday was difficult. Now the difficult moments are every Tuesday afternoon.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You deleted Yesterday on Thursday, but deleting it wasn’t enough: the conversation with Elena came apart, and she flew back to Chicago without a real goodbye.\n\nThree months later, the app is back on your phone. You don’t remember reinstalling it. Nobody accuses you of anything: your phone simply knew that Thursday had been hard. These days, difficult moments happen every Tuesday afternoon."
+          "body": "You deleted Yesterday on Thursday, but deleting it wasn’t enough: the conversation with Elena came apart, and she flew back to Chicago without a real goodbye.\n\nThree months later, the app is back on your phone. You don’t remember reinstalling it. Nobody accuses you of anything: your phone simply knew that Thursday had been hard. These days, difficult moments happen every Tuesday afternoon.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You deleted Yesterday on Thursday, but deleting it wasn’t enough: the conversation with Elena came apart, and she flew back to Chicago without a real goodbye.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Three months later, the app is back on your phone. You don’t remember reinstalling it. Nobody accuses you of anything: your phone simply knew that Thursday had been hard. These days, difficult moments happen every Tuesday afternoon.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-11",
@@ -811,11 +1724,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You live inside Yesterday. There, Elena forgives you without effort.\n\nThe real Elena leaves that same night. When your mother wakes up after the surgery, she looks at you and asks who you are.\n\nLast screen: “Welcome home.”"
+          "body": "You live inside Yesterday. There, Elena forgives you without effort.\n\nThe real Elena leaves that same night.\n\nWhen your mother wakes up after the surgery, she looks at you and asks who you are.\n\nLast screen: “Welcome home.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You live inside Yesterday. There, Elena forgives you without effort.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The real Elena leaves that same night.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "madre",
+              "sprite": "madre_desconcertada",
+              "text": "When your mother wakes up after the surgery, she looks at you and asks who you are.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Last screen: “Welcome home.”",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You live inside Yesterday now. In there, Elena forgives you effortlessly, again and again.\n\nThe real Elena leaves that same night. When your mother wakes up from surgery, she looks at you for a long time and asks who you are.\n\nLast screen: “Welcome home.”"
+          "body": "You live inside Yesterday now. In there, Elena forgives you effortlessly, again and again.\n\nThe real Elena leaves that same night.\n\nWhen your mother wakes up from surgery, she looks at you for a long time and asks who you are.\n\nLast screen: “Welcome home.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You live inside Yesterday now. In there, Elena forgives you effortlessly, again and again.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The real Elena leaves that same night.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "madre",
+              "sprite": "madre_desconcertada",
+              "text": "When your mother wakes up from surgery, she looks at you for a long time and asks who you are.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Last screen: “Welcome home.”",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E1-12",

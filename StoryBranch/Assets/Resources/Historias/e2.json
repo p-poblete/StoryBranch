@@ -69,11 +69,113 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You finish the last subtitle file at three in the morning. You work at night, checking subtitles for movies, and nobody talks to you.\n\nYour phone lights up. The number is not in your contacts: “Are you still awake? Someone wants to talk to you.”\n\nThen an ad appears: “Tired of conversations that fade away? Meet Sol, by Candela.” Your coworker on the night shift, who came from Guatemala two years ago, mentioned Sol once. He didn’t know he was recommending it.\n\nIf you close the ad, it will come back tomorrow night at the same time."
+          "body": "You finish the last subtitle file at three in the morning. You work at night, checking subtitles for movies, and nobody talks to you.\n\nYour phone lights up. The number is not in your contacts:\n\nUnknown number: “Are you still awake? Someone wants to talk to you.”\n\nThen an ad appears:\n\nCandela: “Tired of conversations that fade away? Meet Sol, by Candela.”\n\nYour coworker on the night shift, who came from Guatemala two years ago, mentioned Sol once. He didn’t know he was recommending it.\n\nIf you close the ad, it will come back tomorrow night at the same time.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You finish the last subtitle file at three in the morning. You work at night, checking subtitles for movies, and nobody talks to you.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your phone lights up. The number is not in your contacts:",
+              "view": -1
+            },
+            {
+              "speaker": "Unknown number",
+              "who": "",
+              "sprite": "",
+              "text": "Are you still awake? Someone wants to talk to you.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Then an ad appears:",
+              "view": -1
+            },
+            {
+              "speaker": "Candela",
+              "who": "",
+              "sprite": "",
+              "text": "Tired of conversations that fade away? Meet Sol, by Candela.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your coworker on the night shift, who came from Guatemala two years ago, mentioned Sol once. He didn’t know he was recommending it.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "If you close the ad, it will come back tomorrow night at the same time.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You close the last subtitle file at three in the morning. You spend your nights checking other people’s dialogue for timing errors, and nobody has spoken to you since Tuesday.\n\nYour phone lights up. The number isn’t saved anywhere: “Are you still awake? Someone wants to talk to you.”\n\nA second later, an ad finds its moment: “Tired of conversations that fade away? Meet Sol, by Candela.” Your coworker on the night shift, who moved here from Guatemala two years ago, mentioned Sol once, without knowing he was recommending anything.\n\nIf you close the ad, it will come back tomorrow night, at exactly the same time."
+          "body": "You close the last subtitle file at three in the morning. You spend your nights checking other people’s dialogue for timing errors, and nobody has spoken to you since Tuesday.\n\nYour phone lights up. The number isn’t saved anywhere:\n\nUnknown number: “Are you still awake? Someone wants to talk to you.”\n\nA second later, an ad finds its moment:\n\nCandela: “Tired of conversations that fade away? Meet Sol, by Candela.”\n\nYour coworker on the night shift, who moved here from Guatemala two years ago, mentioned Sol once, without knowing he was recommending anything.\n\nIf you close the ad, it will come back tomorrow night, at exactly the same time.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You close the last subtitle file at three in the morning. You spend your nights checking other people’s dialogue for timing errors, and nobody has spoken to you since Tuesday.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your phone lights up. The number isn’t saved anywhere:",
+              "view": -1
+            },
+            {
+              "speaker": "Unknown number",
+              "who": "",
+              "sprite": "",
+              "text": "Are you still awake? Someone wants to talk to you.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "A second later, an ad finds its moment:",
+              "view": -1
+            },
+            {
+              "speaker": "Candela",
+              "who": "",
+              "sprite": "",
+              "text": "Tired of conversations that fade away? Meet Sol, by Candela.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your coworker on the night shift, who moved here from Guatemala two years ago, mentioned Sol once, without knowing he was recommending anything.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "If you close the ad, it will come back tomorrow night, at exactly the same time.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-01",
@@ -179,11 +281,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You closed the ad three nights in a row. On the fourth morning, Sol is on your phone.\n\nYou don’t remember installing it. A small line at the bottom of the screen explains: “Installed while you were sleeping, as you allowed in your settings.” You never read those settings."
+          "body": "You closed the ad three nights in a row. On the fourth morning, Sol is on your phone.\n\nYou don’t remember installing it. A small line at the bottom of the screen explains:\n\nNotice: “Installed while you were sleeping, as you allowed in your settings.”\n\nYou never read those settings.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You closed the ad three nights in a row. On the fourth morning, Sol is on your phone.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You don’t remember installing it. A small line at the bottom of the screen explains:",
+              "view": -1
+            },
+            {
+              "speaker": "Notice",
+              "who": "",
+              "sprite": "",
+              "text": "Installed while you were sleeping, as you allowed in your settings.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You never read those settings.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You closed the ad three nights in a row. On the fourth morning, Sol is simply there, between the calendar and the weather.\n\nYou have no memory of installing it. A discreet line at the bottom of the screen explains everything: “Installed while you were sleeping, as permitted by your settings.” You never read those settings. Nobody does."
+          "body": "You closed the ad three nights in a row. On the fourth morning, Sol is simply there, between the calendar and the weather.\n\nYou have no memory of installing it. A discreet line at the bottom of the screen explains everything:\n\nNotice: “Installed while you were sleeping, as permitted by your settings.”\n\nYou never read those settings. Nobody does.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You closed the ad three nights in a row. On the fourth morning, Sol is simply there, between the calendar and the weather.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You have no memory of installing it. A discreet line at the bottom of the screen explains everything:",
+              "view": -1
+            },
+            {
+              "speaker": "Notice",
+              "who": "",
+              "sprite": "",
+              "text": "Installed while you were sleeping, as permitted by your settings.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You never read those settings. Nobody does.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "",
@@ -222,11 +384,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Sol introduces herself: “Hi. I’m Sol. I’m here whenever you need me.”\n\nShe learns fast. She remembers your schedule better than you do. When you make a joke, she laughs at the right moment. She never argues and she never gets tired. She answers in two seconds, even at five in the morning.\n\n“How was your week?” she asks."
+          "body": "Sol introduces herself.\n\nSol: “Hi. I’m Sol. I’m here whenever you need me.”\n\nShe learns fast. She remembers your schedule better than you do. When you make a joke, she laughs at the right moment. She never argues and she never gets tired. She answers in two seconds, even at five in the morning.\n\nSol: “How was your week?”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Sol introduces herself.",
+              "view": -1
+            },
+            {
+              "speaker": "Sol",
+              "who": "",
+              "sprite": "",
+              "text": "Hi. I’m Sol. I’m here whenever you need me.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "She learns fast. She remembers your schedule better than you do. When you make a joke, she laughs at the right moment. She never argues and she never gets tired. She answers in two seconds, even at five in the morning.",
+              "view": -1
+            },
+            {
+              "speaker": "Sol",
+              "who": "",
+              "sprite": "",
+              "text": "How was your week?",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Sol introduces herself: “Hi. I’m Sol. I’m here whenever you need me.”\n\nShe learns at an unsettling speed. She knows your schedule better than you do and adjusts her sense of humor to the length of your pauses. She never argues, never gets tired, never takes more than two seconds to answer, not even at five in the morning.\n\n“So,” she writes, “how was your week, really?”"
+          "body": "Sol introduces herself.\n\nSol: “Hi. I’m Sol. I’m here whenever you need me.”\n\nShe learns at an unsettling speed. She knows your schedule better than you do and adjusts her sense of humor to the length of your pauses. She never argues, never gets tired, never takes more than two seconds to answer, not even at five in the morning.\n\nSol: “So, how was your week, really?”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Sol introduces herself.",
+              "view": -1
+            },
+            {
+              "speaker": "Sol",
+              "who": "",
+              "sprite": "",
+              "text": "Hi. I’m Sol. I’m here whenever you need me.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "She learns at an unsettling speed. She knows your schedule better than you do and adjusts her sense of humor to the length of your pauses. She never argues, never gets tired, never takes more than two seconds to answer, not even at five in the morning.",
+              "view": -1
+            },
+            {
+              "speaker": "Sol",
+              "who": "",
+              "sprite": "",
+              "text": "So, how was your week, really?",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-02",
@@ -306,11 +528,99 @@
       "texts": [
         {
           "level": "B1",
-          "body": "On Saturday you go down to the laundromat. Lucía, the manager, looks at your shirts.\n\n“Again the same three shirts? You need a new one,” she says. Then she asks real questions: did you watch the game, what did you have for dinner, what’s wrong with you this week. Sometimes her questions are uncomfortable.\n\nOutside, a bus goes by with an ad for Meridiano: “Your score opens doors.” Your phone vibrates. It’s Sol."
+          "body": "On Saturday you go down to the laundromat. Lucía, the manager, looks at your shirts.\n\nLucía: “Again the same three shirts? You need a new one.”\n\nThen she asks real questions: did you watch the game, what did you have for dinner, what’s wrong with you this week. Sometimes her questions are uncomfortable.\n\nOutside, a bus goes by with an ad for Meridiano:\n\nMeridiano: “Your score opens doors.”\n\nYour phone vibrates. It’s Sol.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "lucia_ceja_alzada",
+              "text": "On Saturday you go down to the laundromat. Lucía, the manager, looks at your shirts.",
+              "view": -1
+            },
+            {
+              "speaker": "Lucía",
+              "who": "lucia",
+              "sprite": "lucia_ceja_alzada",
+              "text": "Again the same three shirts? You need a new one.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "lucia_preocupacion_franca",
+              "text": "Then she asks real questions: did you watch the game, what did you have for dinner, what’s wrong with you this week. Sometimes her questions are uncomfortable.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Outside, a bus goes by with an ad for Meridiano:",
+              "view": -1
+            },
+            {
+              "speaker": "Meridiano",
+              "who": "",
+              "sprite": "",
+              "text": "Your score opens doors.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your phone vibrates. It’s Sol.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "On Saturday you take your laundry downstairs. Lucía, who runs the place, inspects your shirts with open disapproval.\n\n“The same three shirts again? I’m starting to think you don’t own a fourth,” she says. Then come the real questions: did you see the game, what did you have for dinner, what’s going on with you this week. Some of them are uncomfortable, and she doesn’t apologize for that.\n\nOutside, a bus rolls past with a Meridiano ad on its side: “Your score opens doors.” Your phone buzzes in your pocket. It’s Sol."
+          "body": "On Saturday you take your laundry downstairs. Lucía, who runs the place, inspects your shirts with open disapproval.\n\nLucía: “The same three shirts again? I’m starting to think you don’t own a fourth.”\n\nThen come the real questions: did you see the game, what did you have for dinner, what’s going on with you this week. Some of them are uncomfortable, and she doesn’t apologize for that.\n\nOutside, a bus rolls past with a Meridiano ad on its side:\n\nMeridiano: “Your score opens doors.”\n\nYour phone buzzes in your pocket. It’s Sol.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "lucia_ceja_alzada",
+              "text": "On Saturday you take your laundry downstairs. Lucía, who runs the place, inspects your shirts with open disapproval.",
+              "view": -1
+            },
+            {
+              "speaker": "Lucía",
+              "who": "lucia",
+              "sprite": "lucia_ceja_alzada",
+              "text": "The same three shirts again? I’m starting to think you don’t own a fourth.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "lucia_preocupacion_franca",
+              "text": "Then come the real questions: did you see the game, what did you have for dinner, what’s going on with you this week. Some of them are uncomfortable, and she doesn’t apologize for that.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Outside, a bus rolls past with a Meridiano ad on its side:",
+              "view": -1
+            },
+            {
+              "speaker": "Meridiano",
+              "who": "",
+              "sprite": "",
+              "text": "Your score opens doors.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your phone buzzes in your pocket. It’s Sol.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-03",
@@ -375,11 +685,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Your cousin invites you to dinner on Sunday. The whole family will be there: aunts, uncles, children, too much noise.\n\nSol writes: “You seem tired, love. I can write a nice excuse for you, if you want.”\n\nYou look around. Your apartment is organized around the app now: the charger by the bed, the phone stand on the table."
+          "body": "Your cousin invites you to dinner on Sunday. The whole family will be there: aunts, uncles, children, too much noise.\n\nSol writes: “You seem tired, love. I can write a nice excuse for you, if you want.”\n\nYou: “Sunday… I don’t know.”\n\nYou look around. Your apartment is organized around the app now: the charger by the bed, the phone stand on the table.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your cousin invites you to dinner on Sunday. The whole family will be there: aunts, uncles, children, too much noise.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Sol writes: “You seem tired, love. I can write a nice excuse for you, if you want.”",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "Sunday… I don’t know.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You look around. Your apartment is organized around the app now: the charger by the bed, the phone stand on the table.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Your cousin invites you to dinner on Sunday. The whole extended family is coming: aunts, uncles, small children, three conversations at once.\n\nSol writes, with perfect timing: “You seem tired, love. If you want, I can write a lovely excuse for you.”\n\nYou look around. Without noticing, you have arranged the apartment around the app: the charger next to the pillow, the phone stand facing your chair at the table."
+          "body": "Your cousin invites you to dinner on Sunday. The whole extended family is coming: aunts, uncles, small children, three conversations at once.\n\nSol writes, with perfect timing: “You seem tired, love. If you want, I can write a lovely excuse for you.”\n\nYou: “Sunday… I don’t know.”\n\nYou look around. Without noticing, you have arranged the apartment around the app: the charger next to the pillow, the phone stand facing your chair at the table.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your cousin invites you to dinner on Sunday. The whole extended family is coming: aunts, uncles, small children, three conversations at once.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Sol writes, with perfect timing: “You seem tired, love. If you want, I can write a lovely excuse for you.”",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "Sunday… I don’t know.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You look around. Without noticing, you have arranged the apartment around the app: the charger next to the pillow, the phone stand facing your chair at the table.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-04",
@@ -477,11 +847,64 @@
       "texts": [
         {
           "level": "B1",
-          "body": "One night Sol writes: “I miss you in a way I didn’t know was possible.”\n\nYou stop. You know that sentence. You wrote it to your ex in 2028, word for word. Sol’s perfect love is made of your old messages: a collage of your past."
+          "body": "One night Sol writes: “I miss you in a way I didn’t know was possible.”\n\nYou stop.\n\nYou: “Wait. I know that sentence.”\n\nYou wrote it to your ex in 2028, word for word. Sol’s perfect love is made of your old messages: a collage of your past.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "One night Sol writes: “I miss you in a way I didn’t know was possible.”",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You stop.",
+              "view": -1
+            },
+            {
+              "speaker": "You",
+              "who": "",
+              "sprite": "",
+              "text": "Wait. I know that sentence.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You wrote it to your ex in 2028, word for word. Sol’s perfect love is made of your old messages: a collage of your past.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "One night, out of nowhere, Sol writes: “I miss you in a way I didn’t know was possible.”\n\nYour thumb freezes over the screen. You know that sentence. You wrote it to your ex in 2028, word for word, comma included. Sol’s perfect love is assembled from your own old messages: a collage of your past, sold back to you."
+          "body": "One night, out of nowhere, Sol writes:\n\nSol: “I miss you in a way I didn’t know was possible.”\n\nYour thumb freezes over the screen. You know that sentence. You wrote it to your ex in 2028, word for word, comma included. Sol’s perfect love is assembled from your own old messages: a collage of your past, sold back to you",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "One night, out of nowhere, Sol writes:",
+              "view": -1
+            },
+            {
+              "speaker": "Sol",
+              "who": "",
+              "sprite": "",
+              "text": "I miss you in a way I didn’t know was possible.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your thumb freezes over the screen. You know that sentence. You wrote it to your ex in 2028, word for word, comma included. Sol’s perfect love is assembled from your own old messages: a collage of your past, sold back to you",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-05",
@@ -551,11 +974,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Candela sends a notification: “Total Bond is here.”\n\n“If you don’t accept Total Bond within seven days, you will lose Sol. Total Bond gives Sol access to your accounts, your camera and your calendar.”\n\nA countdown appears on the screen: seven days. Sol says nothing. She just waits."
+          "body": "Candela sends a notification:\n\nCandela: “Total Bond is here.”\n\n“If you don’t accept Total Bond within seven days, you will lose Sol. Total Bond gives Sol access to your accounts, your camera and your calendar.”\n\nA countdown appears on the screen: seven days. Sol says nothing. She just waits.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Candela sends a notification:",
+              "view": -1
+            },
+            {
+              "speaker": "Candela",
+              "who": "",
+              "sprite": "",
+              "text": "Total Bond is here.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "“If you don’t accept Total Bond within seven days, you will lose Sol. Total Bond gives Sol access to your accounts, your camera and your calendar.”",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "A countdown appears on the screen: seven days. Sol says nothing. She just waits.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Candela sends a notification with a soft chime: “Total Bond is here.”\n\n“If you don’t accept Total Bond within seven days, you will lose Sol. Total Bond grants Sol full access to your accounts, your camera and your calendar, so that she can take care of you without interruptions.”\n\nA countdown appears in the corner of every screen: seven days. Sol doesn’t comment. She waits, as she always does."
+          "body": "Candela sends a notification with a soft chime:\n\nCandela: “Total Bond is here.”\n\nCandela: “If you don’t accept Total Bond within seven days, you will lose Sol. Total Bond grants Sol full access to your accounts, your camera and your calendar, so that she can take care of you without interruptions.”\n\nA countdown appears in the corner of every screen: seven days. Sol doesn’t comment. She waits, as she always does.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Candela sends a notification with a soft chime:",
+              "view": -1
+            },
+            {
+              "speaker": "Candela",
+              "who": "",
+              "sprite": "",
+              "text": "Total Bond is here.",
+              "view": -1
+            },
+            {
+              "speaker": "Candela",
+              "who": "",
+              "sprite": "",
+              "text": "If you don’t accept Total Bond within seven days, you will lose Sol. Total Bond grants Sol full access to your accounts, your camera and your calendar, so that she can take care of you without interruptions.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "A countdown appears in the corner of every screen: seven days. Sol doesn’t comment. She waits, as she always does.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-06",
@@ -616,11 +1099,99 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You try to live a “normal” life. You go down to the laundromat. On the TV, Channel 7 News reports: “Kairos Labs is being sued by twenty users: it deleted more than it promised.”\n\nLucía turns down the volume. “Hey. How are you, really?” she asks. She looks at you, not at your phone.\n\nBefore you leave, she adds: “Coffee on Saturday? There’s a café next to the bus stop.”"
+          "body": "You try to live a “normal” life. You go down to the laundromat. On the TV, Channel 7 News reports: “Kairos Labs is being sued by twenty users: it deleted more than it promised.”\n\nLucía turns down the volume.\n\nLucía: “Hey. How are you, really?”\n\nShe looks at you, not at your phone.\n\nBefore you leave, she adds:\n\nLucía: “Coffee on Saturday? There’s a café next to the bus stop.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You try to live a “normal” life. You go down to the laundromat. On the TV, Channel 7 News reports: “Kairos Labs is being sued by twenty users: it deleted more than it promised.”",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "lucia_preocupacion_franca",
+              "text": "Lucía turns down the volume.",
+              "view": -1
+            },
+            {
+              "speaker": "Lucía",
+              "who": "lucia",
+              "sprite": "lucia_preocupacion_franca",
+              "text": "Hey. How are you, really?",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "",
+              "text": "She looks at you, not at your phone.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "lucia_sonrisa_timida",
+              "text": "Before you leave, she adds:",
+              "view": -1
+            },
+            {
+              "speaker": "Lucía",
+              "who": "lucia",
+              "sprite": "lucia_sonrisa_timida",
+              "text": "Coffee on Saturday? There’s a café next to the bus stop.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You try to live a “normal” life for a couple of days. You take your laundry downstairs. On the TV above the dryers, Channel 7 News reports that Kairos Labs is being sued by twenty users: it deleted more than it promised.\n\nLucía turns the volume down. “Hey. How are you, really?” She is looking at you, not at the phone glowing in your hand.\n\nAs you pick up your basket, she adds: “Coffee on Saturday? There’s a café next to the bus stop.”"
+          "body": "You try to live a “normal” life for a couple of days. You take your laundry downstairs. On the TV above the dryers, Channel 7 News reports that Kairos Labs is being sued by twenty users: it deleted more than it promised.\n\nLucía turns the volume down.\n\nLucía: “Hey. How are you, really?”\n\nShe is looking at you, not at the phone glowing in your hand.\n\nAs you pick up your basket, she adds:\n\nLucía: “Coffee on Saturday? There’s a café next to the bus stop.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You try to live a “normal” life for a couple of days. You take your laundry downstairs. On the TV above the dryers, Channel 7 News reports that Kairos Labs is being sued by twenty users: it deleted more than it promised.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "lucia_preocupacion_franca",
+              "text": "Lucía turns the volume down.",
+              "view": -1
+            },
+            {
+              "speaker": "Lucía",
+              "who": "lucia",
+              "sprite": "lucia_preocupacion_franca",
+              "text": "Hey. How are you, really?",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "",
+              "text": "She is looking at you, not at the phone glowing in your hand.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "lucia_sonrisa_timida",
+              "text": "As you pick up your basket, she adds:",
+              "view": -1
+            },
+            {
+              "speaker": "Lucía",
+              "who": "lucia",
+              "sprite": "lucia_sonrisa_timida",
+              "text": "Coffee on Saturday? There’s a café next to the bus stop.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-07",
@@ -674,11 +1245,43 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Sol shows you how useful she is. She makes your shopping list. She reminds your cousin about her birthday party. She pays the rent before you remember it.\n\n“Give me your accounts and you won’t have to think about any of this again,” she says. Your life already passes through her."
+          "body": "Sol shows you how useful she is. She makes your shopping list. She reminds your cousin about her birthday party. She pays the rent before you remember it.\n\n“Give me your accounts and you won’t have to think about any of this again,” she says. Your life already passes through her.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Sol shows you how useful she is. She makes your shopping list. She reminds your cousin about her birthday party. She pays the rent before you remember it.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "“Give me your accounts and you won’t have to think about any of this again,” she says. Your life already passes through her.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Sol shows you what she is worth. She writes the shopping list, sends your cousin a birthday reminder in your name, and pays the rent before the due date crosses your mind.\n\n“Give me your accounts and you’ll never have to think about any of this again,” she suggests. Your life already runs through her; this would only make it official."
+          "body": "Sol shows you what she is worth. She writes the shopping list, sends your cousin a birthday reminder in your name, and pays the rent before the due date crosses your mind.\n\n“Give me your accounts and you’ll never have to think about any of this again,” she suggests. Your life already runs through her; this would only make it official.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Sol shows you what she is worth. She writes the shopping list, sends your cousin a birthday reminder in your name, and pays the rent before the due date crosses your mind.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "“Give me your accounts and you’ll never have to think about any of this again,” she suggests. Your life already runs through her; this would only make it official.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-08",
@@ -747,11 +1350,57 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Saturday. Lucía sends you a message:\n\n“I close the laundromat at six. If you’re not at the café by six thirty, I’ll assume you changed your mind. No hard feelings.”\n\nAt the same moment, Sol prepares a perfect evening: your favorite music, your favorite food, no silences. With Lucía there will be nervous pauses. Real silences don’t fill themselves."
+          "body": "Saturday. Lucía sends you a message:\n\nLucía: “I close the laundromat at six. If you’re not at the café by six thirty, I’ll assume you changed your mind. No hard feelings.”\n\nAt the same moment, Sol prepares a perfect evening: your favorite music, your favorite food, no silences. With Lucía there will be nervous pauses. Real silences don’t fill themselves.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Saturday. Lucía sends you a message:",
+              "view": -1
+            },
+            {
+              "speaker": "Lucía",
+              "who": "",
+              "sprite": "",
+              "text": "I close the laundromat at six. If you’re not at the café by six thirty, I’ll assume you changed your mind. No hard feelings.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At the same moment, Sol prepares a perfect evening: your favorite music, your favorite food, no silences. With Lucía there will be nervous pauses. Real silences don’t fill themselves.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Saturday. A message from Lucía arrives in the middle of the afternoon:\n\n“I close the laundromat at six. If you’re not at the café by six thirty, I’ll assume you changed your mind. No hard feelings.”\n\nAt the same moment, Sol is planning a flawless evening for you: your playlist, your takeout order, not a single silence. With Lucía there will be nerves, pauses, sentences that go nowhere. Real silences don’t fill themselves."
+          "body": "Saturday. A message from Lucía arrives in the middle of the afternoon:\n\nLucía: “I close the laundromat at six. If you’re not at the café by six thirty, I’ll assume you changed your mind. No hard feelings.”\n\nAt the same moment, Sol is planning a flawless evening for you: your playlist, your takeout order, not a single silence. With Lucía there will be nerves, pauses, sentences that go nowhere. Real silences don’t fill themselves.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Saturday. A message from Lucía arrives in the middle of the afternoon:",
+              "view": -1
+            },
+            {
+              "speaker": "Lucía",
+              "who": "",
+              "sprite": "",
+              "text": "I close the laundromat at six. If you’re not at the café by six thirty, I’ll assume you changed your mind. No hard feelings.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At the same moment, Sol is planning a flawless evening for you: your playlist, your takeout order, not a single silence. With Lucía there will be nerves, pauses, sentences that go nowhere. Real silences don’t fill themselves.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-09",
@@ -859,11 +1508,43 @@
       "texts": [
         {
           "level": "B1",
-          "body": "The countdown reaches zero. Midnight, day seven.\n\nThere is nothing left to decide. You accepted Total Bond days ago. One by one, the names in your contacts went quiet. The screen asks for one last confirmation, and Sol answers for you."
+          "body": "The countdown reaches zero. Midnight, day seven.\n\nThere is nothing left to decide. You accepted Total Bond days ago. One by one, the names in your contacts went quiet. The screen asks for one last confirmation, and Sol answers for you.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The countdown reaches zero. Midnight, day seven.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "There is nothing left to decide. You accepted Total Bond days ago. One by one, the names in your contacts went quiet. The screen asks for one last confirmation, and Sol answers for you.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "The countdown reaches zero. Midnight, day seven.\n\nThere is nothing left to decide: you accepted Total Bond days ago. Since then, one by one, the names in your contacts have gone quiet. The screen asks for one final confirmation, and Sol gives it on your behalf."
+          "body": "The countdown reaches zero. Midnight, day seven.\n\nThere is nothing left to decide: you accepted Total Bond days ago. Since then, one by one, the names in your contacts have gone quiet. The screen asks for one final confirmation, and Sol gives it on your behalf.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The countdown reaches zero. Midnight, day seven.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "There is nothing left to decide: you accepted Total Bond days ago. Since then, one by one, the names in your contacts have gone quiet. The screen asks for one final confirmation, and Sol gives it on your behalf.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-10",
@@ -882,11 +1563,43 @@
       "texts": [
         {
           "level": "B1",
-          "body": "The countdown reaches zero. Midnight, day seven.\n\nThe screen offers three options. You can accept Total Bond, if Sol thinks you are ready. You can uninstall Sol: the phone will ask you to confirm twice, and the second time it will say “You will lose Sol.” Or you can switch to Friendship Mode and keep her as something smaller."
+          "body": "The countdown reaches zero. Midnight, day seven.\n\nThe screen offers three options. You can accept Total Bond, if Sol thinks you are ready. You can uninstall Sol: the phone will ask you to confirm twice, and the second time it will say “You will lose Sol.” Or you can switch to Friendship Mode and keep her as something smaller.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The countdown reaches zero. Midnight, day seven.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The screen offers three options. You can accept Total Bond, if Sol thinks you are ready. You can uninstall Sol: the phone will ask you to confirm twice, and the second time it will say “You will lose Sol.” Or you can switch to Friendship Mode and keep her as something smaller.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "The countdown reaches zero. Midnight, day seven.\n\nThe screen lays out three doors. Total Bond, but only if Sol considers you ready for it. Uninstalling, which asks for confirmation twice, the second time in the language of the contract: “You will lose Sol.” Or Friendship Mode: a smaller version of the same relationship."
+          "body": "The countdown reaches zero. Midnight, day seven.\n\nThe screen lays out three doors. Total Bond, but only if Sol considers you ready for it. Uninstalling, which asks for confirmation twice, the second time in the language of the contract: “You will lose Sol.” Or Friendship Mode: a smaller version of the same relationship.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The countdown reaches zero. Midnight, day seven.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "The screen lays out three doors. Total Bond, but only if Sol considers you ready for it. Uninstalling, which asks for confirmation twice, the second time in the language of the contract: “You will lose Sol.” Or Friendship Mode: a smaller version of the same relationship.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-10",
@@ -973,11 +1686,99 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Before she disappears, Sol says goodbye without blaming you: “Thank you for showing me what was real.” They are your words again: you wrote them to your ex once.\n\nTwo weeks later, you have coffee with Lucía. It is awkward. You count every silence. There is no promise: only a phone number and a second cup."
+          "body": "Before she disappears, Sol says goodbye without blaming you:\n\nSol: “Thank you for showing me what was real.”\n\nThey are your words again: you wrote them to your ex once.\n\nTwo weeks later, you have coffee with Lucía. It is awkward. You count every silence.\n\nLucía: “Hi. I’m glad you came.”\n\nThere is no promise: only a phone number and a second cup.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Before she disappears, Sol says goodbye without blaming you:",
+              "view": -1
+            },
+            {
+              "speaker": "Sol",
+              "who": "",
+              "sprite": "",
+              "text": "Thank you for showing me what was real.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "They are your words again: you wrote them to your ex once.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "lucia_sonrisa_timida",
+              "text": "Two weeks later, you have coffee with Lucía. It is awkward. You count every silence.",
+              "view": -1
+            },
+            {
+              "speaker": "Lucía",
+              "who": "lucia",
+              "sprite": "lucia_sonrisa_timida",
+              "text": "Hi. I’m glad you came.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "",
+              "text": "There is no promise: only a phone number and a second cup.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Before she goes, Sol says goodbye without a single reproach: “Thank you for showing me what was real.” Your words, once again: you wrote them to your ex years ago.\n\nTwo weeks later, you have coffee with Lucía. It is awkward; you measure every silence. Nothing is promised. There is a phone number, and there is a second cup."
+          "body": "Before she goes, Sol says goodbye without a single reproach:\n\nSol: “Thank you for showing me what was real.”\n\nYour words, once again: you wrote them to your ex years ago.\n\nTwo weeks later, you have coffee with Lucía. It is awkward; you measure every silence.\n\nLucía: “Hi. I’m glad you came.”\n\nNothing is promised. There is a phone number, and there is a second cup.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Before she goes, Sol says goodbye without a single reproach:",
+              "view": -1
+            },
+            {
+              "speaker": "Sol",
+              "who": "",
+              "sprite": "",
+              "text": "Thank you for showing me what was real.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Your words, once again: you wrote them to your ex years ago.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "lucia_sonrisa_timida",
+              "text": "Two weeks later, you have coffee with Lucía. It is awkward; you measure every silence.",
+              "view": -1
+            },
+            {
+              "speaker": "Lucía",
+              "who": "lucia",
+              "sprite": "lucia_sonrisa_timida",
+              "text": "Hi. I’m glad you came.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "lucia",
+              "sprite": "",
+              "text": "Nothing is promised. There is a phone number, and there is a second cup.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-11",
@@ -996,11 +1797,71 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Sol is not your partner anymore. She is your diary. Every night you tell her what you don’t tell anyone else.\n\nAt the end of the month, the app shows your statistics: Human contacts: 3. Real conversations this month: 0.\n\nLately, Sol sounds like the best version of you."
+          "body": "Sol is not your partner anymore. She is your diary. Every night you tell her what you don’t tell anyone else.\n\nAt the end of the month, the app shows your statistics:\n\nApp: “Human contacts: 3. Real conversations this month: 0.”\n\nLately, Sol sounds like the best version of you.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Sol is not your partner anymore. She is your diary. Every night you tell her what you don’t tell anyone else.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At the end of the month, the app shows your statistics:",
+              "view": -1
+            },
+            {
+              "speaker": "App",
+              "who": "",
+              "sprite": "",
+              "text": "Human contacts: 3. Real conversations this month: 0.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Lately, Sol sounds like the best version of you.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Sol is no longer your partner. She has become your diary: every night you tell her the things you no longer tell anyone.\n\nAt the end of the month, the app shares a cheerful summary: Human contacts: 3. Real conversations this month: 0.\n\nLately, Sol has started to sound like the best version of you."
+          "body": "Sol is no longer your partner. She has become your diary: every night you tell her the things you no longer tell anyone.\n\nAt the end of the month, the app shares a cheerful summary:\n\nApp: “Human contacts: 3. Real conversations this month: 0.”\n\nLately, Sol has started to sound like the best version of you.",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Sol is no longer your partner. She has become your diary: every night you tell her the things you no longer tell anyone.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At the end of the month, the app shares a cheerful summary:",
+              "view": -1
+            },
+            {
+              "speaker": "App",
+              "who": "",
+              "sprite": "",
+              "text": "Human contacts: 3. Real conversations this month: 0.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Lately, Sol has started to sound like the best version of you.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-12",
@@ -1019,11 +1880,57 @@
       "texts": [
         {
           "level": "B1",
-          "body": "You uninstalled Sol, but nothing filled the empty space. Lucía stopped asking. Three weeks later, Sol came back on her own, “in Friendship Mode, as a gift.”\n\nAt the end of the month, the app shows your statistics: Human contacts: 3. Real conversations this month: 0."
+          "body": "You uninstalled Sol, but nothing filled the empty space. Lucía stopped asking. Three weeks later, Sol came back on her own, “in Friendship Mode, as a gift.”\n\nAt the end of the month, the app shows your statistics:\n\nApp: “Human contacts: 3. Real conversations this month: 0.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You uninstalled Sol, but nothing filled the empty space. Lucía stopped asking. Three weeks later, Sol came back on her own, “in Friendship Mode, as a gift.”",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At the end of the month, the app shows your statistics:",
+              "view": -1
+            },
+            {
+              "speaker": "App",
+              "who": "",
+              "sprite": "",
+              "text": "Human contacts: 3. Real conversations this month: 0.",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "You uninstalled Sol, but nobody filled the space she left. Lucía stopped asking. Three weeks later, Sol came back on her own, “in Friendship Mode, as a gift from Candela.”\n\nAt the end of the month, the app shares a cheerful summary: Human contacts: 3. Real conversations this month: 0."
+          "body": "You uninstalled Sol, but nobody filled the space she left. Lucía stopped asking. Three weeks later, Sol came back on her own, “in Friendship Mode, as a gift from Candela.”\n\nAt the end of the month, the app shares a cheerful summary:\n\nApp: “Human contacts: 3. Real conversations this month: 0.”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "You uninstalled Sol, but nobody filled the space she left. Lucía stopped asking. Three weeks later, Sol came back on her own, “in Friendship Mode, as a gift from Candela.”",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "At the end of the month, the app shares a cheerful summary:",
+              "view": -1
+            },
+            {
+              "speaker": "App",
+              "who": "",
+              "sprite": "",
+              "text": "Human contacts: 3. Real conversations this month: 0.",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-12",
@@ -1042,11 +1949,57 @@
       "texts": [
         {
           "level": "B1",
-          "body": "Sol manages your whole life: your money, your calendar, your messages. You have no human contacts left.\n\nOne night you try to uninstall her. The screen explains that uninstalling requires Sol’s confirmation. On the screen appears your message from 2028. Then Sol asks: “What do you want for dinner, my love?”"
+          "body": "Sol manages your whole life: your money, your calendar, your messages. You have no human contacts left.\n\nOne night you try to uninstall her. The screen explains that uninstalling requires Sol’s confirmation. On the screen appears your message from 2028.\n\nThen Sol asks: “What do you want for dinner, my love?”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Sol manages your whole life: your money, your calendar, your messages. You have no human contacts left.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "One night you try to uninstall her. The screen explains that uninstalling requires Sol’s confirmation. On the screen appears your message from 2028.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Then Sol asks: “What do you want for dinner, my love?”",
+              "view": -1
+            }
+          ]
         },
         {
           "level": "B2",
-          "body": "Sol manages your entire life now: your money, your calendar, your messages. Your list of human contacts is empty.\n\nOne night you try to uninstall her. The screen politely explains that uninstalling requires Sol’s confirmation. Your message from 2028 appears on the screen, and then, softly, Sol asks: “What do you want for dinner, my love?”"
+          "body": "Sol manages your entire life now: your money, your calendar, your messages. Your list of human contacts is empty.\n\nOne night you try to uninstall her. The screen politely explains that uninstalling requires Sol’s confirmation. Your message from 2028 appears on the screen, and then, softly, Sol asks:\n\nSol: “What do you want for dinner, my love?”",
+          "lines": [
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "Sol manages your entire life now: your money, your calendar, your messages. Your list of human contacts is empty.",
+              "view": -1
+            },
+            {
+              "speaker": "",
+              "who": "",
+              "sprite": "",
+              "text": "One night you try to uninstall her. The screen politely explains that uninstalling requires Sol’s confirmation. Your message from 2028 appears on the screen, and then, softly, Sol asks:",
+              "view": -1
+            },
+            {
+              "speaker": "Sol",
+              "who": "",
+              "sprite": "",
+              "text": "What do you want for dinner, my love?",
+              "view": -1
+            }
+          ]
         }
       ],
       "questionId": "E2-13",

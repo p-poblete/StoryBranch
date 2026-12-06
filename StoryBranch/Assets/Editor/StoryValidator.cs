@@ -163,6 +163,13 @@ namespace StoryBranch.EditorTools
                 if (string.IsNullOrWhiteSpace(t.body)) r.Error($"{n.id}: texto {t.level} vacío");
                 if (t.body != null && (t.body.Contains('<') || t.body.Contains('>')))
                     r.Error($"{n.id}: el texto {t.level} contiene < o >, que se interpretarían como etiquetas");
+                if (t.lines != null && t.lines.Count > 0)
+                {
+                    if (t.body != TextVariant.Compose(t.lines))
+                        r.Error($"{n.id}: el body {t.level} no coincide con su guion (lines)");
+                    foreach (var line in t.lines)
+                        if (string.IsNullOrWhiteSpace(line.text)) r.Error($"{n.id}: línea vacía en el guion {t.level}");
+                }
             }
             if (n.texts.Count != n.texts.Select(t => t.level).Distinct().Count()) r.Error($"{n.id}: nivel de texto repetido");
             if (n.type != NodeTypes.Cut)
