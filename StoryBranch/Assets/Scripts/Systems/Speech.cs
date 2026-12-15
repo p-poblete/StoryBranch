@@ -1,292 +1,105 @@
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 using System.Text.RegularExpressions;
-using Debug = UnityEngine.Debug;
+using UnityEngine;
 
 namespace StoryBranch
 {
-    /// <summary>Lectura en voz alta (R9). Cada plataforma usa la voz del sistema; si no hay ninguna,
-    /// el juego hace igualmente la lectura guiada con resaltado, sin audio.
-    /// Cuando la plataforma lo permite (<see cref="HasWordEvents"/>), el resaltado sigue el progreso
-    /// real que reporta la propia voz palabra por palabra, en vez de un ritmo estimado.</summary>
-    public interface ITextToSpeech
+    /// <summary>Narración pregrabada de una escena, con el segundo en que empieza cada palabra del texto.</summary>
+    [Serializable]
+    public class NarrationClip
     {
-        bool HasAudio { get; }
-        string Name { get; }
-        /// <summary>True si <see cref="TryDequeueEvent"/> entrega el progreso real de la voz (sin estimar).</summary>
-        bool HasWordEvents { get; }
-        void Speak(string text, float rate, float volume);
-        void Stop();
-        /// <summary>Saca el próximo evento de progreso encolado desde la voz, si hay alguno.
-        /// <paramref name="charIndex"/> &lt; 0 señala que la narración terminó.</summary>
-        bool TryDequeueEvent(out int charIndex, out int charLength);
+        /// <summary>Nodo y nivel, p. ej. «E1-01_B1»: también es el nombre del archivo de audio.</summary>
+        public string id;
+        /// <summary>Texto que se grabó. Si la escena cambia, la grabación deja de usarse.</summary>
+        public string text;
+        public float[] starts;
     }
 
-    public static class SpeechFactory
+    /// <summary>Lectura en voz alta (R9). Una sola voz neuronal para todo el juego, igual en cualquier
+    /// plataforma y sin voces instaladas. El audio lo genera <c>tools/generar_voz.py</c>.</summary>
+    public static class Narration
     {
-        public static ITextToSpeech Create()
+        [Serializable]
+        class Catalog { public List<NarrationClip> clips = new(); }
+
+        static Dictionary<string, NarrationClip> clips;
+
+        /// <summary>La grabación de la escena, o null si no existe o se hizo con otro texto.</summary>
+        public static NarrationClip Find(string nodeId, string level, string text)
         {
-#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
-            return new WindowsSapiSpeech();
-#elif UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
-            return new CommandSpeech("say", "macOS say",
-                (text, rate, volume) => $"-r {Math.Round(180 * rate)} {CommandSpeech.Quote(text)}", null);
-#elif UNITY_STANDALONE_LINUX || UNITY_EDITOR_LINUX
-            if (CommandSpeech.InPath("spd-say"))
-                return new CommandSpeech("spd-say", "Speech Dispatcher",
-                    (text, rate, volume) =>
-                        $"-l en -r {Math.Round(Math.Clamp((rate - 1f) * 100f, -100f, 100f))} " +
-                        $"-o {Math.Round(Math.Clamp((volume - 1f) * 100f, -100f, 100f))} {CommandSpeech.Quote(text)}", "-C");
-            return new SilentSpeech();
-#else
-            return new SilentSpeech();
-#endif
-        }
-    }
-
-    public class SilentSpeech : ITextToSpeech
-    {
-        public bool HasAudio => false;
-        public string Name => "read-along only (no voice installed)";
-        public bool HasWordEvents => false;
-        public void Speak(string text, float rate, float volume) { }
-        public void Stop() { }
-        public bool TryDequeueEvent(out int charIndex, out int charLength) { charIndex = charLength = 0; return false; }
-    }
-
-    /// <summary>Voz mediante un comando del sistema (spd-say en Linux, say en macOS). Ninguno de los dos
-    /// informa el progreso por palabra desde un proceso externo, así que el resaltado sigue siendo estimado
-    /// (<see cref="ReadAlong"/>) para estas plataformas.</summary>
-    public class CommandSpeech : ITextToSpeech
-    {
-        readonly string command;
-        readonly Func<string, float, float, string> buildArgs;
-        readonly string cancelArgs;
-        Process current;
-
-        public CommandSpeech(string command, string name, Func<string, float, float, string> buildArgs, string cancelArgs)
-        {
-            this.command = command;
-            Name = name;
-            this.buildArgs = buildArgs;
-            this.cancelArgs = cancelArgs;
-        }
-
-        public bool HasAudio => true;
-        public string Name { get; }
-        public bool HasWordEvents => false;
-
-        public void Speak(string text, float rate, float volume)
-        {
-            Stop();
-            current = Run(buildArgs(text, rate, volume));
-        }
-
-        public bool TryDequeueEvent(out int charIndex, out int charLength) { charIndex = charLength = 0; return false; }
-
-        public void Stop()
-        {
-            try
+            if (clips == null)
             {
-                if (current != null && !current.HasExited) current.Kill();
+                clips = new Dictionary<string, NarrationClip>();
+                var json = Resources.Load<TextAsset>("Narration/timings");
+                if (json != null)
+                    foreach (var c in JsonUtility.FromJson<Catalog>(json.text).clips) clips[c.id] = c;
             }
-            catch (Exception) { /* el proceso ya terminó */ }
-            current = null;
-            if (cancelArgs != null) Run(cancelArgs);
+            return clips.TryGetValue($"{nodeId}_{level}", out var clip) && clip.text == text ? clip : null;
         }
 
-        Process Run(string args)
+        public static AudioClip LoadAudio(NarrationClip clip) => Resources.Load<AudioClip>("Narration/" + clip.id);
+
+        /// <summary>Cambia la velocidad sin cambiar el tono: solapa fragmentos de la onda eligiendo, para
+        /// cada uno, el desplazamiento que mejor continúa el anterior (WSOLA). Audio mono.</summary>
+        public static float[] Stretch(float[] input, int sampleRate, float rate)
         {
-            try
+            int half = sampleRate / 50, seek = sampleRate / 100; // ventanas de 40 ms, búsqueda de ±10 ms
+            if (Mathf.Approximately(rate, 1f) || input.Length < 4 * half) return input;
+
+            var output = new float[(int)(input.Length / rate)];
+            Array.Copy(input, output, half);
+            int previous = 0;
+            for (int at = half; at + half <= output.Length; at += half)
             {
-                return Process.Start(new ProcessStartInfo(command, args)
+                int natural = previous + half; // continuación exacta del fragmento anterior
+                int target = (int)(at * rate);
+                if (natural + half > input.Length || target + half > input.Length) break;
+
+                int best = target;
+                float bestScore = float.NegativeInfinity;
+                int last = Math.Min(target + seek, input.Length - half);
+                for (int candidate = Math.Max(0, target - seek); candidate <= last; candidate += 2)
                 {
-                    UseShellExecute = false,
-                    CreateNoWindow = true,
-                    RedirectStandardOutput = true,
-                    RedirectStandardError = true
-                });
-            }
-            catch (Exception ex)
-            {
-                Debug.LogWarning($"[StoryBranch] TTS «{command}» failed: {ex.Message}");
-                return null;
-            }
-        }
-
-        /// <summary>Comillas al estilo de Process.Arguments: se escapan comillas y barras.</summary>
-        public static string Quote(string text) =>
-            "\"" + text.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\n", " ") + "\"";
-
-        public static bool InPath(string exe)
-        {
-            var path = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
-            foreach (var dir in path.Split(Path.PathSeparator))
-                if (!string.IsNullOrEmpty(dir) && File.Exists(Path.Combine(dir, exe))) return true;
-            return false;
-        }
-    }
-
-    /// <summary>Windows: System.Speech vía PowerShell. El texto entra por stdin para evitar problemas de
-    /// comillas; la voz reporta su propio avance palabra por palabra mediante el evento <c>SpeakProgress</c>,
-    /// que la secuencia de comandos reenvía por stdout («W posición longitud» por cada palabra, «DONE» al
-    /// terminar). Eso permite un resaltado sincronizado real (R9), no estimado, y elige automáticamente
-    /// una voz instalada en inglés si hay más de una disponible.</summary>
-    public class WindowsSapiSpeech : ITextToSpeech
-    {
-        Process current;
-        readonly ConcurrentQueue<(int index, int length)> pending = new();
-        volatile bool finished;
-
-        public bool HasAudio => true;
-        public string Name => "Windows Speech";
-        public bool HasWordEvents => true;
-
-        public void Speak(string text, float rate, float volume)
-        {
-            Stop();
-            int sapiRate = (int)Math.Round(Math.Clamp((rate - 1f) * 10f, -10f, 10f));
-            int sapiVolume = (int)Math.Round(Math.Clamp(volume * 100f, 0f, 100f));
-            try
-            {
-                const string script =
-                    "Add-Type -AssemblyName System.Speech; " +
-                    "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; " +
-                    "$en = $s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.TwoLetterISOLanguageName -eq 'en' -and $_.Enabled } | Select-Object -First 1; " +
-                    "if ($en) { $s.SelectVoice($en.VoiceInfo.Name) }; " +
-                    "$s.Rate = {0}; $s.Volume = {1}; " +
-                    "$s.add_SpeakProgress({{ param($snd, $e) Write-Output (\"W {{0}} {{1}}\" -f $e.CharacterPosition, $e.CharacterCount) }}); " +
-                    "$s.Speak([Console]::In.ReadToEnd()); Write-Output 'DONE'";
-                string command = string.Format(script, sapiRate, sapiVolume);
-
-                current = new Process
-                {
-                    StartInfo = new ProcessStartInfo("powershell", "-NoProfile -Command \"" + command.Replace("\"", "\\\"") + "\"")
+                    float dot = 0, energy = 1e-6f;
+                    for (int i = 0; i < half; i += 4)
                     {
-                        UseShellExecute = false,
-                        CreateNoWindow = true,
-                        RedirectStandardInput = true,
-                        RedirectStandardOutput = true
-                    },
-                    EnableRaisingEvents = true
-                };
-                while (pending.TryDequeue(out _)) { }
-                finished = false;
-                current.OutputDataReceived += OnLine;
-                current.Start();
-                current.BeginOutputReadLine();
-                current.StandardInput.Write(text);
-                current.StandardInput.Close();
+                        dot += input[natural + i] * input[candidate + i];
+                        energy += input[candidate + i] * input[candidate + i];
+                    }
+                    float score = dot / Mathf.Sqrt(energy);
+                    if (score > bestScore) { bestScore = score; best = candidate; }
+                }
+                for (int i = 0; i < half; i++)
+                {
+                    float mix = .5f - .5f * Mathf.Cos(Mathf.PI * i / half);
+                    output[at + i] = input[natural + i] * (1 - mix) + input[best + i] * mix;
+                }
+                previous = best;
             }
-            catch (Exception ex)
-            {
-                Debug.LogWarning($"[StoryBranch] Windows TTS failed: {ex.Message}");
-                finished = true;
-            }
-        }
-
-        void OnLine(object sender, DataReceivedEventArgs e)
-        {
-            if (string.IsNullOrEmpty(e.Data)) return;
-            if (e.Data == "DONE") { finished = true; return; }
-            var parts = e.Data.Split(' ');
-            if (parts.Length == 3 && parts[0] == "W" &&
-                int.TryParse(parts[1], out var pos) && int.TryParse(parts[2], out var len))
-                pending.Enqueue((pos, len));
-        }
-
-        public bool TryDequeueEvent(out int charIndex, out int charLength)
-        {
-            if (pending.TryDequeue(out var cue))
-            {
-                charIndex = cue.index;
-                charLength = cue.length;
-                return true;
-            }
-            if (finished)
-            {
-                charIndex = -1;
-                charLength = 0;
-                finished = false; // un solo aviso de fin por reproducción
-                return true;
-            }
-            charIndex = charLength = 0;
-            return false;
-        }
-
-        public void Stop()
-        {
-            try
-            {
-                if (current != null && !current.HasExited) current.Kill();
-            }
-            catch (Exception) { /* ya terminó */ }
-            current = null;
-            while (pending.TryDequeue(out _)) { }
-            finished = false;
+            return output;
         }
     }
 
-    /// <summary>Calcula los tiempos de cada palabra para el resaltado sincronizado cuando la plataforma
-    /// no informa el progreso real (<see cref="ITextToSpeech.HasWordEvents"/> en falso): Linux, macOS o
-    /// sin voz instalada. La sincronía se estima a partir de la velocidad (palabras por minuto) y las pausas.</summary>
     public static class ReadAlong
     {
-        public const float WordsPerMinute = 165f;
         static readonly Regex Word = new(@"\S+", RegexOptions.Compiled);
 
-        public readonly struct Cue
-        {
-            public readonly int Start;
-            public readonly int Length;
-            public readonly float Duration;
+        public static MatchCollection Words(string text) => Word.Matches(text ?? string.Empty);
 
-            public Cue(int start, int length, float duration)
-            {
-                Start = start;
-                Length = length;
-                Duration = duration;
-            }
+        /// <summary>Índice de la palabra que suena en ese segundo de la grabación (a velocidad 1).</summary>
+        public static int WordAt(float[] starts, float time)
+        {
+            int i = Array.BinarySearch(starts, time);
+            if (i < 0) i = ~i - 1;
+            while (i + 1 < starts.Length && starts[i + 1] <= time) i++;
+            return Math.Max(0, i);
         }
 
-        public static List<Cue> Build(string text, float rate)
-        {
-            var cues = new List<Cue>();
-            if (string.IsNullOrEmpty(text)) return cues;
-            float perWord = 60f / (WordsPerMinute * Math.Max(0.25f, rate));
-            foreach (Match m in Word.Matches(text))
-            {
-                string w = m.Value;
-                float d = perWord * (0.6f + 0.08f * Math.Min(w.Length, 12));
-                char last = w[w.Length - 1];
-                if (last is '.' or '!' or '?' or '»' or '"' or '”') d += 0.35f / rate;
-                else if (last is ',' or ';' or ':' or '—') d += 0.15f / rate;
-                cues.Add(new Cue(m.Index, m.Length, d));
-            }
-            return cues;
-        }
-
-        /// <summary>Busca, a partir de una posición de carácter reportada por la voz (que puede no coincidir
-        /// exactamente con un límite de palabra de TextMeshPro), la palabra que la contiene.</summary>
-        public static bool FindWordAt(string text, int charIndex, out int start, out int length)
-        {
-            start = length = 0;
-            if (string.IsNullOrEmpty(text) || charIndex < 0 || charIndex >= text.Length) return false;
-            foreach (Match m in Word.Matches(text))
-            {
-                if (charIndex >= m.Index && charIndex < m.Index + m.Length)
-                {
-                    start = m.Index;
-                    length = m.Length;
-                    return true;
-                }
-                if (m.Index > charIndex) break;
-            }
-            return false;
-        }
+        /// <summary>Palabra que se está narrando: letra amarilla subrayada, para que destaque sobre el panel oscuro.</summary>
+        public static string HighlightSpoken(string text, int start, int length) =>
+            text.Substring(0, start) + "<mark=#FFC83C48><color=#FFE14D><u>" + text.Substring(start, length) +
+            "</u></color></mark>" + text.Substring(start + length);
 
         public static string Highlight(string text, int start, int length, string color) =>
             text.Substring(0, start) + $"<mark={color}>" + text.Substring(start, length) + "</mark>" + text.Substring(start + length);

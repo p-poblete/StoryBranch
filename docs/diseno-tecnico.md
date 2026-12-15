@@ -10,7 +10,7 @@ Este documento traduce el diseño narrativo de *REFLEJOS* (docs 01–05) a la ar
 |---|---|---|
 | `StoryBranch` | `Assets/Scripts` | Datos, motor, sistemas, guardado e interfaz |
 | `StoryBranch.Editor` | `Assets/Editor` | Validador, simulador de rutas, preparación y compilación |
-| `StoryBranch.Tests` | `Assets/Tests/EditMode` | 55 pruebas NUnit |
+| `StoryBranch.Tests` | `Assets/Tests/EditMode` | 58 pruebas NUnit |
 | Contenido | `Assets/Resources/Historias/*.json` | Un archivo por episodio |
 
 ## 1. Decisiones que cambian los documentos narrativos
@@ -21,7 +21,7 @@ Este documento traduce el diseño narrativo de *REFLEJOS* (docs 01–05) a la ar
 | D1 | **Las preguntas sí condicionan ramas en los puntos clave.** El doc 04 (§3.3) dice que ninguna puerta depende de aciertos. | Los requisitos R3 y R4 lo exigen. | Marcar en el doc 04 las preguntas «llave». Hay una por episodio: **E1-08** (quien malinterpreta el aviso no ve «Delete Yesterday»), **E2-09** (quien malinterpreta el mensaje de Lucía llega tarde al café) y **E3-05** (quien malinterpreta el cartel de la cámara no ve «Ask Marta to wait outside»). |
 | D2 | **Cada escena tiene texto B1 y B2.** | R7: dificultad dinámica léxica y sintáctica. | Si falta B2, el juego usa B1 y el validador lo avisa. |
 | D3 | **Contenido en JSON**, no en ScriptableObjects. | Se edita sin abrir Unity, se compara en Git y se valida automáticamente. | Ninguno. |
-| D4 | **Guardado en JSON versionado con copia de respaldo.** SQLite queda como opción detrás de `ISaveStore`. | SQLite exige un plugin nativo, y el JSON ya cumple R15. | Ninguno. |
+| D4 | **Guardado en un archivo SQLite versionado con copia de respaldo** (`SqliteSaveStore`, formato escrito a mano en `MiniSqlite`). JSON queda como respaldo detrás de `ISaveStore`. | Cumple la persistencia sugerida sin plugin nativo. | Ninguno. |
 | D5 | **Cada pregunta cita literalmente el texto de su escena** (`fragments`, uno por nivel). | R10, y porque a los estudiantes se les evalúa lo que leen en pantalla, no el árbol de diseño. | Lo comprueba el validador. |
 | D6 | **Las señales ocultas se descubren pulsando su frase en el texto** (`signal` y `signalText`). | Convierte la lectura atenta en exploración (doc 01 §2.3) y alimenta «Season Detective». | Ninguno: las cinco están colocadas (E1-01, E1-02, E2-03, E2-07, E3-01). |
 | D7 | **Las preguntas de los finales se responden antes de la pantalla final** (E1-10 … E3-13). | El doc 04 asigna una pregunta a cada epílogo. | Ninguno. |
@@ -40,7 +40,7 @@ EpisodeData  ──carga──▶ StoryEngine                         EndingColl
  endings                 ├─ VariableStore (topes)            ComprehensionModel (R6/R7)
  glossary                ├─ ConditionEvaluator               GlossaryService    (R8)
                          └─ StoryEvents (bus)  ◀──────────── SignalTracker, UI
-GameSession (raíz de composición) · SaveService + ISaveStore (R15) · ITextToSpeech + ReadAlong (R9)
+GameSession (raíz de composición) · SaveService + ISaveStore (R15) · Narration + ReadAlong (R9)
 ```
 
 - **StoryEvents** es el bus de eventos. El motor no conoce los finales coleccionables, los logros, la puntuación ni la interfaz.
@@ -118,7 +118,7 @@ GameSession (raíz de composición) · SaveService + ISaveStore (R15) · ITextTo
 | 6 | Modelo de dominio | `ComprehensionModel`: media móvil por nivel. Con dominio bajo da más apoyo: el glosario cuesta la mitad y en la relectura se resalta el pasaje | ✅ |
 | 7 | Dificultad dinámica | Pasa a B2 con dominio ≥ 0,7 tras 3 preguntas B1, y vuelve a B1 con < 0,4 en B2. El nivel se fija al entrar en cada escena | ✅ |
 | 8 | Consulta de palabras con costo | Clic en la palabra o lista del glosario (con mando). Reconoce formas flexionadas y expresiones con palabras intercaladas (*left you on read*). Muestra la traducción al español | ✅ |
-| 9 | TTS con resaltado sincronizado | `ITextToSpeech`: `spd-say` en Linux, System.Speech en Windows, `say` en macOS, y modo sin voz si no hay ninguna. `ReadAlong` resalta palabra por palabra con tiempos estimados según la velocidad y la puntuación | ✅ (la sincronía es estimada; ver §7) |
+| 9 | TTS con resaltado sincronizado | Una sola voz neuronal (Kokoro-82M `af_heart`, Apache 2.0), pregenerada con `tools/generar_voz.py` e incluida en el juego. `Narration` carga el audio y `ReadAlong` resalta según la posición real de reproducción. Velocidad (sin cambiar el tono) y volumen ajustables | ✅ |
 | 10 | Retroalimentación con referencia al texto | Explicación y escena completa con el fragmento resaltado | ✅ |
 | 11 | Finales coleccionables y puntuación con Observer | `EndingCollection` y `ScoreKeeper` (fórmulas del doc 05 §4.2) | ✅ |
 | 12 | Logros compuestos y panel MCER | Logros generados por episodio (finales, todos los finales, lectura limpia, sin diccionario) y de temporada (señales). Panel B1/B2 | ✅ 21 logros. Los 19 con nombre propio del doc 05 son una mejora opcional |
@@ -152,7 +152,7 @@ GameSession (raíz de composición) · SaveService + ISaveStore (R15) · ITextTo
 
 ## 6. Guardado (R15)
 
-Se guarda en `persistentDataPath/storybranch_save.json`, con `storybranch_save.json.bak` como respaldo.
+Se guarda en `persistentDataPath/storybranch_save.sqlite`, con `storybranch_save.sqlite.bak` como respaldo. La tabla `save` tiene una fila con la versión y este JSON:
 
 ```jsonc
 { "version": 1, "hasCurrent": true,
@@ -168,7 +168,7 @@ Se guarda en `persistentDataPath/storybranch_save.json`, con `storybranch_save.j
 
 ## 7. Limitaciones conocidas
 
-- **TTS:** las voces del sistema se lanzan como procesos externos y no informan del progreso palabra a palabra. El resaltado sigue un ritmo estimado (165 palabras por minuto × velocidad, con pausas en la puntuación), así que con frases largas puede desfasarse un poco.
+- **TTS:** la narración está pregenerada. Si cambia el texto de una escena, hay que ejecutar `tools/generar_voz.py` (la prueba `NarrationMatchesEveryScene` lo avisa).
 - **Logros:** hay 21, generados a partir de los episodios. Los 19 con nombre propio del doc 05 (por ejemplo «La misma habitación») son una mejora opcional.
 - **Contenido:** los tres episodios están completos y verificados. Conviene una revisión de estilo por una persona con inglés nativo o C1 y pruebas con estudiantes B1–B2 reales.
 - **Mecánicas simplificadas:** en E3 los veinte clics se aceptan de uno en uno o de cinco en cinco, en una sola escena. En E2 la «instalación forzada» son tres cierres seguidos del anuncio, no tres noches con escenas propias.
@@ -182,7 +182,7 @@ $U -batchmode -projectPath StoryBranch -executeMethod StoryBranch.EditorTools.St
 $U -batchmode -projectPath StoryBranch -executeMethod StoryBranch.EditorTools.RouteSimulator.RunAll -logFile -
 ```
 
-Las 55 pruebas cubren:
+Las 58 pruebas cubren:
 
 - variables, condiciones, puertas y opciones repetibles;
 - la ruta de lectura errónea;
@@ -192,6 +192,6 @@ Las 55 pruebas cubren:
 - la escritura atómica;
 - el modelo de dominio, el glosario (formas y expresiones) y las señales;
 - los efectos condicionales y las preguntas en los finales;
-- los logros compuestos y los tiempos de lectura;
+- los logros compuestos, el resaltado según la posición del audio y la narración de cada escena;
 - la validación del contenido real;
 - las 18 rutas de referencia del doc 03 (5 de E1, 5 de E2 y 8 de E3), incluidas las tres lecturas erróneas, las variantes de cada final y guardar y reanudar en cada episodio.

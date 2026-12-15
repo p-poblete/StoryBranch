@@ -35,7 +35,7 @@ Las tres personas escriben en JSON con el mismo esquema (`docs/diseno-tecnico.md
 |---|---|
 | Los textos en inglés no los ha revisado un hablante nativo | Revisión de estilo en la semana 1 y pruebas con lectores B1–B2. Cualquier cambio de texto pasa por el validador, que comprueba las citas de las preguntas |
 | La parte gráfica aún no tiene dirección | Ver `direccion-grafica.md`. La opción recomendada (pantalla negra con elementos de teléfono) casi no necesita arte |
-| La sincronía del TTS es estimada | Ya funciona en Linux (`spd-say`) y Windows (SAPI). Si se quiere sincronía exacta, habría que usar un plugin con eventos por palabra |
+| La narración debe coincidir con el texto | Voz única pregenerada con tiempos por palabra. Una prueba falla si un texto cambia sin regenerar su audio |
 | SQLite necesita un plugin nativo | El guardado JSON versionado ya cumple R15. SQLite entra solo detrás de `ISaveStore` |
 | Versión de Unity (6.6 instalada frente a 6.3 LTS sugerida) | Confirmar con el docente. El código no usa APIs exclusivas de la 6.6 |
 | Cambios de diseño que rompen la coherencia de los docs 01–05 | Cualquier cambio de umbrales pasa por el simulador de rutas |

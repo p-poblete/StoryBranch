@@ -108,6 +108,9 @@ namespace StoryBranch
             {
                 Debug.LogWarning($"[StoryBranch] Save did not fit in a single SQLite page ({ex.Message}); falling back to JSON.");
                 fallback.Write(payload);
+                // Read() prefiere SQLite: el archivo anterior se aparta para que no tape esta partida más nueva.
+                if (File.Exists(BackupPath)) File.Delete(BackupPath);
+                if (File.Exists(path)) File.Move(path, BackupPath);
                 return;
             }
 

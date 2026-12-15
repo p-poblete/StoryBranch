@@ -117,8 +117,8 @@ Motor de juego & Unity 6000.6.0f1 (C\#) \\
 Interfaz & UI construida por c\'odigo (sin editor visual) sobre TextMeshPro \\
 Contenido narrativo & JSON plano (\texttt{JsonUtility}), un archivo por episodio en \texttt{Assets/Resources/Historias/} \\
 Guardado & Archivo SQLite real (formato le\'ido y escrito a mano en C\# puro, sin complementos nativos), con copia de respaldo \texttt{.bak} y reserva en JSON si una partida no cupiera en una sola p\'agina \\
-Voz (TTS) & Voces nativas del sistema operativo: \texttt{spd-say} (Linux), System.Speech / SAPI (Windows, con progreso palabra por palabra real), \texttt{say} (macOS), con modo sin voz si no hay ninguna disponible \\
-Pruebas & NUnit (Unity Test Framework), 55 pruebas en modo Edit \\
+Voz (TTS) & Voz neuronal \'unica Kokoro-82M (\texttt{af\_heart}, licencia Apache 2.0), pregenerada con \texttt{tools/generar\_voz.py} e incluida en el juego como audio Ogg Vorbis \\
+Pruebas & NUnit (Unity Test Framework), 58 pruebas en modo Edit \\
 Herramientas propias & Validador de contenido, simulador de rutas, preparaci\'on de proyecto y compilaci\'on por l\'inea de comandos (\texttt{Assets/Editor/}) \\
 Arte & Fondos e ilustraciones de personajes en estilo pixel art lofi (\texttt{Assets/Resources/StoryBackgrounds}, \texttt{StoryCharacters}) \\
 Control de versiones & Git / GitHub \\
@@ -145,7 +145,7 @@ Cada requisito del enunciado del Proyecto 8 est\'a implementado y marcado en el 
 6 & Modelo de dominio de comprensi\'on lectora & Media m\'ovil exponencial por nivel (B1/B2) a partir de cada respuesta; con dominio bajo se activa m\'as apoyo (glosario a mitad de precio, pasaje resaltado) & \texttt{ComprehensionModel} \\
 7 & Dificultad din\'amica que ajusta complejidad l\'exica y sint\'actica & El nivel de texto mostrado sube a B2 con dominio $\geq$ 0,7 tras 3 respuestas, y baja a B1 con dominio $<$ 0,4; se fija al entrar a cada escena seg\'un el \texttt{ILevelProvider} & \texttt{ComprehensionModel}, \texttt{StoryEngine.ResolveLevel} \\
 8 & Herramienta de consulta de significado con costo & Clic en una palabra o en el glosario; reconoce formas flexionadas y expresiones de varias palabras; descuenta ``puntos de lectura'' & \texttt{MetaSystems.cs} (servicio de glosario) \\
-9 & Lectura en voz alta opcional (TTS) con resaltado sincronizado & \texttt{ITextToSpeech} abstrae la voz nativa de cada SO; en Windows, el evento \texttt{SpeakProgress} de SAPI da la posici\'on real de cada palabra (sin estimar); en Linux/macOS o sin voz, \texttt{ReadAlong} estima el ritmo (165 ppm $\times$ velocidad, con pausas en la puntuaci\'on). Volumen configurable (\texttt{speechVolume}) & \texttt{Speech.cs} \\
+9 & Lectura en voz alta opcional (TTS) con resaltado sincronizado & \texttt{Narration} carga el audio de cada escena y nivel con el instante real en que empieza cada palabra; \texttt{ReadAlong} resalta seg\'un la posici\'on de reproducci\'on. Velocidad (sin cambiar el tono) y volumen configurables & \texttt{Speech.cs} \\
 10 & Retroalimentaci\'on inmediata con referencia al texto & Explicaci\'on y escena completa con el fragmento exacto citado, resaltado en su contexto; el primer fallo manda a releer antes de un segundo intento & \texttt{StoryStateMachine} (estado Feedback), \texttt{FeedbackInfo} \\
 11 & Finales coleccionables con puntuaci\'on (patr\'on Observer) & \texttt{EndingCollection} y \texttt{ScoreKeeper} se suscriben al bus de eventos y no son conocidos por el motor & \texttt{MetaSystems.cs}, \texttt{StoryEvents} \\
 12 & Logros con condiciones compuestas & \texttt{AchievementTracker} eval\'ua condiciones al recibir eventos (finales, lectura limpia, sin diccionario, se\~nales de temporada); panel de progreso MCER & \texttt{AchievementTracker.cs} \\
@@ -192,7 +192,7 @@ La tabla completa de verificaci\'on, con el detalle de c\'omo se prob\'o cada re
 };
 \node[box, minimum width=10cm, fill=gray!10] (raiz) at (5.5,-3.2) {
   \textbf{GameSession (ra\'iz de composici\'on)} \\[2pt]
-  \small SaveService + ISaveStore (R15) $\cdot$ ITextToSpeech + ReadAlong (R9)
+  \small SaveService + ISaveStore (R15) $\cdot$ Narration + ReadAlong (R9)
 };
 \draw[arr] (datos) -- node[above, font=\scriptsize]{carga} (nucleo);
 \draw[arr] (nucleo) -- node[above, font=\scriptsize]{StoryEvents (bus)} (obs);
@@ -203,7 +203,7 @@ La tabla completa de verificaci\'on, con el detalle de c\'omo se prob\'o cada re
 
 El n\'ucleo (\texttt{StoryEngine}) no conoce la interfaz ni los sistemas de meta-juego: solo mueve el estado del episodio y publica eventos en \texttt{StoryEvents} (patr\'on Observer). As\'i, agregar un logro o cambiar la galer\'ia de finales no toca el motor. \texttt{StoryStateMachine} implementa el patr\'on State con una clase por estado (\texttt{Idle}, \texttt{Reading}, \texttt{Question}, \texttt{Feedback}, \texttt{Choice}, \texttt{Ending}); cada estado rechaza las acciones que no le corresponden, lo que evita, por ejemplo, responder una pregunta que ya no est\'a en pantalla.
 
-\texttt{GameSession} act\'ua como ra\'iz de composici\'on: instancia el motor, el servicio de guardado (\texttt{SaveService} detr\'as de la interfaz \texttt{ISaveStore}, R15) y el servicio de voz (\texttt{ITextToSpeech} + \texttt{ReadAlong}, R9), y los conecta antes de que la interfaz empiece a usarlos.
+\texttt{GameSession} act\'ua como ra\'iz de composici\'on: instancia el motor y el servicio de guardado (\texttt{SaveService} detr\'as de la interfaz \texttt{ISaveStore}, R15), y los conecta antes de que la interfaz empiece a usarlos. La lectura en voz alta (\texttt{Narration} + \texttt{ReadAlong}, R9) la controla la interfaz.
 
 \textbf{Robustez:} si un nodo referenciado no existe o una decisi\'on se queda sin opciones disponibles, el motor marca \texttt{IsStuck} y la interfaz ofrece volver al men\'u en lugar de bloquearse; una cadena de nodos de corte de m\'as de 32 pasos lanza una excepci\'on, porque indica un ciclo en el contenido.
 
@@ -290,10 +290,10 @@ Esta regla la aplica \texttt{StoryEngine.IsChoiceAvailable}: una opci\'on con \t
 
 \begin{enumerate}
   \item El jugador activa ``Read aloud'' desde el men\'u de opciones (con control de velocidad y de volumen).
-  \item \texttt{ITextToSpeech} env\'ia el texto de la escena a la voz nativa del sistema operativo (proceso externo: \texttt{spd-say} en Linux, SAPI en Windows, \texttt{say} en macOS), seleccionando autom\'aticamente una voz en ingl\'es si hay varias instaladas.
-  \item En Windows, la secuencia de PowerShell que controla SAPI se suscribe al evento \texttt{SpeakProgress} de \texttt{SpeechSynthesizer} y reenv\'ia por su salida est\'andar la posici\'on exacta de cada palabra a medida que se narra (\texttt{HasWordEvents = true}); la interfaz resalta esa palabra real, sin estimar nada.
-  \item En Linux, macOS o si no hay voz instalada, esas v\'ias no informan el progreso palabra por palabra, as\'i que \texttt{ReadAlong} sigue estimando el ritmo (165 palabras por minuto $\times$ velocidad elegida, con pausas adicionales en signos de puntuaci\'on).
-  \item Si no hay ninguna voz instalada en el sistema, el juego sigue funcionando en modo sin voz (solo texto y resaltado manual al tocar/clicar).
+  \item Durante el desarrollo, \texttt{tools/generar\_voz.py} sintetiza cada escena en B1 y B2 con una sola voz y guarda en \texttt{timings.json} el segundo en que empieza cada palabra, seg\'un el propio modelo.
+  \item Al pulsar ``Read aloud'', \texttt{Narration} busca la grabaci\'on de la escena y comprueba que corresponda al texto actual; si la velocidad no es $1\times$, ajusta la duraci\'on del audio sin alterar el tono (algoritmo WSOLA).
+  \item En cada fotograma, la interfaz lee la posici\'on del audio y resalta la palabra que suena en ese instante, sin estimar el ritmo.
+  \item Una prueba autom\'atica falla si el texto de una escena cambia y su narraci\'on no se ha vuelto a generar.
 \end{enumerate}
 
 \subsection{Flujo de guardado (R15)}
@@ -436,7 +436,7 @@ La interfaz se construye por c\'odigo (sin editor visual de Unity) sobre TextMes
 \section{Limitaciones conocidas y trabajo futuro}
 
 \begin{itemize}
-  \item \textbf{Sincron\'ia del TTS (R9):} en Windows, el resaltado ya sigue el progreso real que informa la voz (evento \texttt{SpeakProgress} de SAPI), sin estimar. En Linux y macOS, las voces se ejecutan como procesos externos que no informan el progreso palabra por palabra, as\'i que el resaltado sigue un ritmo estimado (165 ppm $\times$ velocidad) y puede desfasarse levemente en frases largas; lo mismo si no hay ninguna voz instalada. Una soluci\'on exacta en esas plataformas requerir\'ia un motor de TTS que exponga eventos por palabra, como ya hace SAPI en Windows.
+  \item \textbf{Narraci\'on pregenerada (R9):} si se modifica el texto de una escena, hay que volver a ejecutar \texttt{tools/generar\_voz.py}. Una sola voz lee la narraci\'on y todos los di\'alogos.
   \item \textbf{Guardado (R15):} ya usa un archivo SQLite real (antes se documentaba como JSON con SQLite como alternativa futura). Al no usar p\'aginas de desbordamiento, una partida que algún día superara el tamaño de una sola p\'agina (32\,KB) necesitaría ese soporte adicional; mientras tanto, cae de vuelta a un respaldo en JSON para no perder el progreso.
   \item \textbf{Logros:} hay 21 logros generados program\'aticamente a partir de los episodios; los 19 logros con nombre propio del documento de dise\~no narrativo (doc 05) son una mejora de contenido pendiente, no de motor.
   \item \textbf{Contenido en ingl\'es:} los tres episodios est\'an completos y verificados por el validador autom\'atico; falta una revisi\'on de estilo por una persona nativa o de nivel C1, y pruebas de usabilidad con estudiantes reales de nivel B1--B2.
@@ -452,7 +452,7 @@ La interfaz se construye por c\'odigo (sin editor visual de Unity) sobre TextMes
   \item \textbf{Modelar el banco de contenido como JSON clasificado por nivel MCER (R5), en vez de texto fijo, es lo que hace posibles la dificultad din\'amica (R7) y la validaci\'on de comprensi\'on con ramas sub\'optimas (R4).} Ambos requisitos dependen de que cada escena, pregunta y entrada de glosario lleve su nivel y, en el caso de las preguntas, una cita literal verificable autom\'aticamente.
   \item \textbf{Delegar la verificaci\'on de reglas de contenido a un validador autom\'atico (en vez de a la revisi\'on manual) redujo el riesgo de romper el requisito R4, R5 o R10 al editar texto.} Cualquier cambio en los tres episodios pasa por el validador y por el simulador de 18 rutas de referencia antes de integrarse.
   \item \textbf{El guardado versionado (R15) con \texttt{contentVersion} por partida evita que un cambio de contenido deje partidas guardadas en un estado inconsistente}, un riesgo real en un proyecto donde el contenido narrativo se sigue afinando en paralelo al motor.
-  \item \textbf{La mayor limitaci\'on t\'ecnica real sigue siendo la sincron\'ia del TTS fuera de Windows (R9)}, porque las voces de Linux y macOS no exponen eventos por palabra; el resto de los requisitos est\'a verificado con pruebas automatizadas (55 pruebas NUnit) y con las 18 rutas de referencia del dise\~no narrativo.
+  \item El resaltado de la lectura en voz alta (R9) sigue la posici\'on real del audio en todas las plataformas. Los requisitos se comprueban con pruebas automatizadas (58 pruebas NUnit) y con las 18 rutas de referencia del dise\~no narrativo.
   \item \textbf{La posici\'on de la respuesta correcta se sortea por pregunta (antes estaba casi siempre fija en la opci\'on B del contenido)}, sin tocar el JSON de contenido ni la l\'ogica del motor: el \'indice que recibe \texttt{StoryEngine.Answer} sigue siendo el original, solo cambia el orden en que se muestran las opciones y sus letras A/B/C/D.
 \end{itemize}
 

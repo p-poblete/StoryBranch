@@ -516,24 +516,83 @@ namespace StoryBranch.Tests
         }
     }
 
+    public class SqliteSaveTests
+    {
+        [Test]
+        public void OversizedSaveIsNotHiddenByAnOlderOne()
+        {
+            string dir = Path.Combine(Path.GetTempPath(), "storybranch_" + System.Guid.NewGuid().ToString("N"));
+            try
+            {
+                var store = new SqliteSaveStore(Path.Combine(dir, "save.sqlite"));
+                string big = new string('x', MiniSqlite.MaxPayloadBytes + 1), bigger = big + "y";
+
+                store.Write("small");
+                store.Write(big);
+                Assert.AreEqual(big, store.Read(), "debe cargarse la partida más reciente");
+                Assert.AreEqual("small", store.ReadBackup());
+
+                store.Write(bigger);
+                Assert.AreEqual(bigger, store.Read());
+                Assert.AreEqual(big, store.ReadBackup());
+
+                store.Write("small again");
+                Assert.AreEqual("small again", store.Read());
+            }
+            finally
+            {
+                if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            }
+        }
+    }
+
     public class SpeechTests
     {
         [Test]
-        public void ReadAlongCoversEveryWordInOrder()
+        public void HighlightFollowsTheAudioPosition()
         {
-            const string text = "Hello there. How are you, really?";
-            var cues = ReadAlong.Build(text, 1f);
-            Assert.AreEqual(6, cues.Count);
-            Assert.AreEqual("really?", text.Substring(cues[5].Start, cues[5].Length));
-            Assert.Greater(cues[1].Duration, cues[0].Duration, "la pausa tras el punto alarga la palabra");
-            Assert.Less(ReadAlong.Build(text, 2f)[0].Duration, cues[0].Duration);
-            StringAssert.Contains("<mark=#fff>there.</mark>", ReadAlong.Highlight(text, cues[1].Start, cues[1].Length, "#fff"));
+            var starts = new[] { 0.2f, 0.5f, 0.5f, 1.4f };
+            Assert.AreEqual(0, ReadAlong.WordAt(starts, 0f));
+            Assert.AreEqual(0, ReadAlong.WordAt(starts, 0.4f));
+            Assert.AreEqual(2, ReadAlong.WordAt(starts, 0.5f));
+            Assert.AreEqual(3, ReadAlong.WordAt(starts, 99f));
+            Assert.AreEqual("Hi <mark=#fff>there.</mark> You", ReadAlong.Highlight("Hi there. You", 3, 6, "#fff"));
         }
 
         [Test]
-        public void QuotingEscapesArguments()
+        public void StretchChangesDurationButNotPitch()
         {
-            Assert.AreEqual("\"say \\\"hi\\\" \\\\ now\"", CommandSpeech.Quote("say \"hi\" \\ now"));
+            const int hz = 24000;
+            var tone = new float[hz * 2];
+            for (int i = 0; i < tone.Length; i++) tone[i] = Mathf.Sin(2 * Mathf.PI * 200 * i / hz);
+            foreach (float rate in new[] { .75f, 1.25f, 1.5f })
+            {
+                var result = Narration.Stretch(tone, hz, rate);
+                Assert.AreEqual(tone.Length / rate, result.Length, 2);
+                int cycles = 0;
+                for (int i = 1; i <= hz; i++) if (result[i - 1] < 0 && result[i] >= 0) cycles++;
+                Assert.AreEqual(200, cycles, 4, $"tono a velocidad {rate}");
+            }
+        }
+
+        /// <summary>Si falla, el texto de una escena cambió: ejecuta tools/generar_voz.py.</summary>
+        [Test]
+        public void NarrationMatchesEveryScene()
+        {
+            foreach (var ep in StoryValidator.LoadFolder(out _))
+                foreach (var node in ep.nodes)
+                    foreach (var t in node.texts)
+                    {
+                        string id = $"{node.id}_{t.level}";
+                        var clip = Narration.Find(node.id, t.level, t.body);
+                        Assert.IsNotNull(clip, $"{id}: sin narración o con otro texto");
+                        Assert.AreEqual(ReadAlong.Words(t.body).Count, clip.starts.Length, id);
+                        CollectionAssert.IsOrdered(clip.starts, id);
+                        var audio = Narration.LoadAudio(clip);
+                        Assert.IsNotNull(audio, id);
+                        Assert.AreEqual(1, audio.channels, id);
+                        Assert.Greater(audio.length, clip.starts[^1], id);
+                    }
         }
     }
 

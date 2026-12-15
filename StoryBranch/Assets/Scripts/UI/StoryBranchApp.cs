@@ -38,10 +38,9 @@ namespace StoryBranch
         const string Good = "#BCE8B2";
         const string Bad = "#FFC0AB";
         const string MarkFragment = "#F2B49440";
-        const string MarkReading = "#79B29B67";
 
         GameSession session;
-        ITextToSpeech speech;
+        AudioSource narrator;
         TextMeshProUGUI headerText;
         TextMeshProUGUI bodyText;
         ScrollRect bodyScroll;
@@ -56,6 +55,7 @@ namespace StoryBranch
         string wordPopup;
         string pendingPopup;
         Coroutine readAlong;
+        AudioClip stretchedNarration;
         string lastChoiceNode;
         int lastChoiceIndex;
 
@@ -76,7 +76,8 @@ namespace StoryBranch
                 persistDisplay = false;
                 Debug.Log($"[Classroom demo] Loaded profile: continue={session.CanContinue}, endings={session.Endings.Unlocked.Count}, achievements={session.Achievements.Unlocked.Count}, signals={session.Signals.Found.Count}.");
             }
-            speech = SpeechFactory.Create();
+            narrator = gameObject.AddComponent<AudioSource>();
+            narrator.playOnAwake = false;
             session.Events.StateChanged += _ => { if (inStory) RenderStory(); };
             session.Events.AchievementUnlocked += id => Toast($"Achievement unlocked: {session.Achievements.Get(id)?.Title}");
             session.Signals.SignalFound += _ => Toast($"You noticed something in the background ({session.Signals.Found.Count}/{SignalTracker.TotalSignals}).");
@@ -89,7 +90,7 @@ namespace StoryBranch
 
         void OnDestroy()
         {
-            speech?.Stop();
+            if (stretchedNarration != null) Destroy(stretchedNarration);
             if (sliderKnob != null) Destroy(sliderKnob);
             if (sliderKnobTexture != null) Destroy(sliderKnobTexture);
             if (titleGradient != null) Destroy(titleGradient);
@@ -141,7 +142,7 @@ namespace StoryBranch
                 }, ShowOptions);
         }
 
-        static string Bar(float v)
+        string Bar(float v)
         {
             int filled = Mathf.RoundToInt(Mathf.Clamp01(v) * 10);
             return $"<color={Accent}>{new string('█', filled)}</color><color=#333A44>{new string('█', 10 - filled)}</color>";
@@ -351,41 +352,64 @@ namespace StoryBranch
         void StartReadAloud()
         {
             StopReadAloud();
-            var options = session.Data.options;
-            readAlong = StartCoroutine(ReadAloudRoutine(session.Engine.CurrentText, options.speechRate, options.speechVolume));
+            var e = session.Engine;
+            var clip = Narration.Find(e.CurrentNode.id, e.CurrentLevel, e.CurrentText);
+            var audio = clip == null ? null : Narration.LoadAudio(clip);
+            if (audio == null)
+            {
+                Toast("This scene has no narration.");
+                return;
+            }
+            readAlong = StartCoroutine(ReadAloudRoutine(clip, audio, session.Data.options.speechRate));
             if (readAloudButton.gameObject.activeSelf) SetReadAloudLabel("Stop audio");
         }
 
-        IEnumerator ReadAloudRoutine(string text, float rate, float volume)
+        IEnumerator ReadAloudRoutine(NarrationClip clip, AudioClip audio, float rate)
         {
-            speech.Speak(text, rate, volume);
-            if (speech.HasWordEvents)
+            if (!Mathf.Approximately(rate, 1f))
             {
-                // Sincronía real (R9): la propia voz reporta qué palabra está narrando.
-                bool done = false;
-                while (!done)
-                {
-                    while (speech.TryDequeueEvent(out int pos, out int len))
-                    {
-                        if (pos < 0) { done = true; break; }
-                        if (ReadAlong.FindWordAt(text, Math.Min(pos, text.Length - 1), out int start, out int wlen))
-                            bodyText.text = ReadAlong.Highlight(text, start, wlen, MarkReading);
-                    }
-                    if (!done) yield return null;
-                }
+                var samples = new float[audio.samples];
+                audio.GetData(samples, 0);
+                samples = Narration.Stretch(samples, audio.frequency, rate);
+                audio = stretchedNarration = AudioClip.Create(clip.id, samples.Length, 1, audio.frequency, false);
+                audio.SetData(samples, 0);
             }
-            else
+            narrator.clip = audio;
+            narrator.volume = session.Data.options.speechVolume;
+            narrator.Play();
+
+            // El resaltado sale de la posición real del audio, así que no puede desfasarse.
+            var words = ReadAlong.Words(clip.text);
+            int shown = -1;
+            while (narrator.isPlaying)
             {
-                // Sin eventos reales de la voz (Linux, macOS o sin voz instalada): ritmo estimado.
-                foreach (var cue in ReadAlong.Build(text, rate))
+                int word = ReadAlong.WordAt(clip.starts, narrator.time * rate);
+                if (word != shown)
                 {
-                    bodyText.text = ReadAlong.Highlight(text, cue.Start, cue.Length, MarkReading);
-                    yield return new WaitForSecondsRealtime(cue.Duration);
+                    shown = word;
+                    bodyText.text = ReadAlong.HighlightSpoken(clip.text, words[word].Index, words[word].Length);
+                    KeepInView(words[word].Index);
                 }
+                yield return null;
             }
-            readAlong = null;
-            SetReadAloudLabel("Read aloud");
+            StopReadAloud();
             bodyText.text = StoryBody();
+        }
+
+        /// <summary>Desplaza el texto para que la línea que se está narrando quede a la vista.</summary>
+        void KeepInView(int charIndex)
+        {
+            Canvas.ForceUpdateCanvases();
+            var content = bodyScroll.content;
+            float view = bodyViewport.rect.height, hidden = content.rect.height - view;
+            if (hidden <= 0 || charIndex >= bodyText.textInfo.characterCount) return;
+            var line = bodyText.textInfo.lineInfo[bodyText.textInfo.characterInfo[charIndex].lineNumber];
+            float Depth(float y) => content.rect.yMax -
+                content.InverseTransformPoint(bodyText.transform.TransformPoint(new Vector3(0, y))).y;
+            float top = Depth(line.ascender), bottom = Depth(line.descender);
+            float scrolled = (1 - bodyScroll.verticalNormalizedPosition) * hidden;
+            if (top < scrolled || bottom > scrolled + view)
+                bodyScroll.verticalNormalizedPosition = 1 - Mathf.Clamp01((top - view * .2f) / hidden);
         }
 
         void StopReadAloud()
@@ -393,7 +417,9 @@ namespace StoryBranch
             if (readAlong == null) return;
             StopCoroutine(readAlong);
             readAlong = null;
-            speech.Stop();
+            narrator.Stop();
+            narrator.clip = null;
+            if (stretchedNarration != null) Destroy(stretchedNarration);
             SetReadAloudLabel("Read aloud");
         }
 

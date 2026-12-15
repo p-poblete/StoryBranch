@@ -82,8 +82,8 @@ namespace StoryBranch
             ShowOptions();
             yield return Shot("options");
             var sliders = secondaryScreen.GetComponentsInChildren<UnityEngine.UI.Slider>();
-            Require(sliders.Length == 2 && modeControl.options.Count == 2 && sizeControl.options.Count == 5,
-                "Options should use two sliders and two dropdowns.");
+            Require(sliders.Length == 3 && modeControl.options.Count == 2 && sizeControl.options.Count == 5,
+                "Options should use three sliders and two dropdowns.");
             float originalSize = session.Data.options.textSize;
             float originalSpeed = session.Data.options.speechRate;
             sliders[0].value = 8;
@@ -195,6 +195,26 @@ namespace StoryBranch
 
                 if (key == "e1")
                 {
+                    session.Data.options.textSize = 40; // obliga a desplazar el texto durante la lectura
+                    ApplyTextSize();
+                    foreach (float rate in new[] { 1f, 1.5f })
+                    {
+                        session.Data.options.speechRate = rate;
+                        StartReadAloud();
+                        yield return new WaitForSecondsRealtime(12f);
+                        var clip = Narration.Find(e.CurrentNode.id, e.CurrentLevel, e.CurrentText);
+                        Require(clip != null && narrator.isPlaying && narrator.time > 10f, "The narration is not playing.");
+                        var word = ReadAlong.Words(clip.text)[ReadAlong.WordAt(clip.starts, narrator.time * rate)];
+                        Debug.Log($"[Tour] x{rate}: {narrator.time:0.00}s «{word.Value}» scroll={bodyScroll.verticalNormalizedPosition:0.00}");
+                        Require(bodyText.text == ReadAlong.HighlightSpoken(clip.text, word.Index, word.Length),
+                            "The highlighted word is not the one being spoken.");
+                        if (rate == 1f) yield return Shot("read_aloud");
+                        StopReadAloud();
+                    }
+                    session.Data.options.speechRate = 1f;
+                    session.Data.options.textSize = 28;
+                    ApplyTextSize();
+                    RenderStory();
 #if ENABLE_INPUT_SYSTEM
                     yield return KeyPress(Key.Enter);
                     Require(e.State == StoryStateId.Question, "Enter did not open the question.");
@@ -246,7 +266,8 @@ namespace StoryBranch
 #else
                     ConfirmSelection();
 #endif
-                    Require(e.State == StoryStateId.Feedback && e.LastFeedback.Chosen == 1, "The answer was not confirmed.");
+                    Require(e.State == StoryStateId.Feedback && e.LastFeedback.Chosen == AnswerOrder(e.LastFeedback.Question)[1],
+                        "The answer was not confirmed.");
                     yield return Shot("answer_feedback");
                 }
 

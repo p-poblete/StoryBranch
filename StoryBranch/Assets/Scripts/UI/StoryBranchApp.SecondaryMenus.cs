@@ -494,7 +494,7 @@ namespace StoryBranch
             SettingRule(reading, 160);
 
             var previewBox = Panel(reading, "Reading sample", new Color(.095f, .067f, .12f, .50f));
-            Stretch(previewBox, Vector2.zero, Vector2.right, new Vector2(20, 25), new Vector2(-20, 116));
+            Stretch(previewBox, Vector2.zero, Vector2.right, new Vector2(20, 10), new Vector2(-20, 70));
             FrameBorder(previewBox, secondaryBorder);
             var preview = SecondaryLabel(previewBox, "How are you, really?", Mathf.RoundToInt(options.textSize));
             preview.alignment = TextAlignmentOptions.MidlineLeft;

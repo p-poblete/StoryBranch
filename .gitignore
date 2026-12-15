@@ -3,3 +3,5 @@ VIDEOJUEGOS-*.zip
 # Volcados de Unity/Mono
 *.mem.*.blob
 .vscode/
+# Entorno de tools/generar_voz.py
+.venv/

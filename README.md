@@ -21,7 +21,7 @@ U=~/Unity/Hub/Editor/6000.6.0f1/Editor/Unity
 cd StoryBranch
 # Preparar (TMP, escena, nombre del producto): solo la primera vez
 $U -batchmode -quit -projectPath . -executeMethod StoryBranch.EditorTools.ProjectSetup.Run
-# Pruebas (55), validación del contenido y 18 rutas de referencia
+# Pruebas (58), validación del contenido y 18 rutas de referencia
 $U -batchmode -projectPath . -runTests -testPlatform EditMode -testResults /tmp/resultados.xml
 $U -batchmode -projectPath . -executeMethod StoryBranch.EditorTools.StoryValidator.RunBatch -logFile -
 $U -batchmode -projectPath . -executeMethod StoryBranch.EditorTools.RouteSimulator.RunAll -logFile -
@@ -31,3 +31,5 @@ $U -batchmode -projectPath . -executeMethod StoryBranch.EditorTools.BuildTools.B
 ```
 
 En el editor, abre `Assets/Scenes/StoryBranch.unity` y pulsa Play. Las mismas herramientas están en el menú **StoryBranch**.
+
+La lectura en voz alta usa una sola voz pregenerada (Kokoro-82M, `af_heart`). Si cambias el texto de una escena, vuelve a generar su audio con `tools/generar_voz.py` (instrucciones en el propio archivo).
