@@ -10,7 +10,7 @@ Novela visual ramificada **en inglés** (comprensión lectora B1–B2). Su conte
 | `docs/resumen-historia.md` | Resumen de la historia y tabla de personajes |
 | `docs/diseno-tecnico.md` | Arquitectura, esquema JSON y cobertura de R1–R15 |
 | `docs/plan-equipo.md` | Roles, fases y riesgos |
-| `docs/direccion-grafica.md`, `docs/maqueta-interfaz.html` | Propuestas visuales previas (el juego usa pixel art lofi) |
+| `docs/direccion-grafica.md` | Propuesta visual previa (el juego usa pixel art lofi) |
 | `docs/latex/` | Manual de usuario y memoria técnica (PDF y fuente) |
 | `docs/capturas/` | Recorrido automático de la interfaz |
 | `StoryBranch/` | Proyecto Unity 6000.6.0f1 |

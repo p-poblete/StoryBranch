@@ -34,7 +34,7 @@ Las tres personas escriben en JSON con el mismo esquema (`docs/diseno-tecnico.md
 | Riesgo | Mitigación |
 |---|---|
 | Los textos en inglés no los ha revisado un hablante nativo | Revisión de estilo en la semana 1 y pruebas con lectores B1–B2. Cualquier cambio de texto pasa por el validador, que comprueba las citas de las preguntas |
-| Dirección gráfica | Resuelto: pixel art lofi. `direccion-grafica.md` y `maqueta-interfaz.html` quedan como propuestas anteriores |
+| Dirección gráfica | Resuelto: pixel art lofi. `direccion-grafica.md` queda como propuesta anterior |
 | La narración debe coincidir con el texto | Voz única pregenerada con tiempos por palabra. Una prueba falla si un texto cambia sin regenerar su audio |
 | SQLite necesita un plugin nativo | Resuelto: `MiniSqlite` escribe el archivo SQLite sin plugin |
 | Versión de Unity (6.6 instalada frente a 6.3 LTS sugerida) | Confirmar con el docente. El código no usa APIs exclusivas de la 6.6 |

@@ -5,3 +5,5 @@ VIDEOJUEGOS-*.zip
 .vscode/
 # Entorno de tools/generar_voz.py
 .venv/
+# Maqueta previa: solo local
+docs/maqueta-interfaz.html
