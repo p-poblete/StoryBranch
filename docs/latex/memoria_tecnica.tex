@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  citecolor=blue!50!black,
+  pdftitle={Memoria Tecnica - StoryBranch},
+  pdfauthor={Davis Yovanny Aarapa Chua, Angelica Valeria Castillo Tovar, Piero Fabricio Poblete Andia}
+}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Universidad La Salle Arequipa}
+\fancyhead[R]{Memoria Tecnica - StoryBranch}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Nota: si cuentan con el archivo del logo institucional (p. ej. lasalle_logo.png),
+% colóquenlo en esta misma carpeta (docs/latex/) y descomenten la línea siguiente.
+% \newcommand{\logoLaSalle}{\includegraphics[width=4cm]{lasalle_logo.png}}
+\newcommand{\logoLaSalle}{}
+
+\begin{document}
+
+% ======================= CARÁTULA =======================
+\begin{titlepage}
+\centering
+\logoLaSalle
+
+\vspace{0.5cm}
+{\Huge\bfseries Universidad La Salle\par}
+{\Large Arequipa\par}
+
+\vspace{0.3cm}
+{\large Facultad de Ingenier\'ia\par}
+{\large Escuela Profesional de Ingenier\'ia de Software\par}
+
+\vspace{2cm}
+{\Large\bfseries Memoria T\'ecnica\par}
+\vspace{0.3cm}
+{\Large StoryBranch\par}
+\vspace{0.2cm}
+{\large Proyecto 8: ``Historias Ramificadas''\par}
+
+\vspace{2cm}
+{\bfseries Realizado por:\par}
+\vspace{0.4cm}
+Davis Yovanny Aarapa Chua\par
+Angelica Valeria Castillo Tovar\par
+Piero Fabricio Poblete Andia\par
+
+\vspace{1.5cm}
+{\bfseries Curso:} Desarrollo de Videojuegos\par
+\vspace{0.3cm}
+{\bfseries Docente:} Marco Camacho Alatrista\par
+
+\vfill
+Arequipa, Per\'u \\
+15 de diciembre de 2026
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ======================= 1. OBJETIVOS Y ALCANCE =======================
+\section{Objetivos y alcance}
+
+\subsection{Objetivo general}
+
+Desarrollar \textbf{StoryBranch}, una novela visual con narrativa ramificada en ingl\'es orientada a la comprensi\'on lectora de nivel MCER B1--B2, que combine toma de decisiones, un motor de m\'aquina de estados y gamificaci\'on (finales coleccionables, logros, puntuaci\'on) para que el jugador practique ingl\'es leyendo una historia con consecuencias reales.
+
+\subsection{T\'itulo del software}
+
+\textbf{StoryBranch} --- temporada jugable \emph{REFLEJOS} (\emph{Reflections}).
+
+\subsection{Alcance}
+
+\begin{itemize}
+  \item Tres episodios autoconclusivos (\emph{The Yesterday Room}, \emph{My Other Half}, \emph{Aval}), 54 escenas, 38 preguntas de comprensi\'on, 9 finales (con 4 matices) y 66 entradas de glosario, todo en B1 y B2.
+  \item Un motor de narrativa gen\'erico (no conoce la interfaz ni los sistemas de meta-juego) que podr\'ia cargar episodios adicionales sin cambios de c\'odigo, solo agregando un nuevo JSON en \texttt{Assets/Resources/Historias/}.
+  \item Sistemas de apoyo a la lectura (glosario con costo, lectura en voz alta) y de retenci\'on (finales coleccionables, logros, registro de decisiones).
+  \item Validaci\'on autom\'atica de contenido y simulaci\'on de rutas como parte del pipeline de calidad.
+\end{itemize}
+
+\subsection{Integrantes}
+
+Proyecto 8, ``Historias Ramificadas'' --- equipo de 3 integrantes: Davis Yovanny Aarapa Chua, Angelica Valeria Castillo Tovar y Piero Fabricio Poblete Andia.
+
+% ======================= 2. TECNOLOGÍAS =======================
+\section{Tecnolog\'ias utilizadas}
+
+\begin{longtable}{@{}p{4cm}p{10cm}@{}}
+\toprule
+\textbf{Capa} & \textbf{Tecnolog\'ia} \\
+\midrule
+\endhead
+Motor de juego & Unity 6000.6.0f1 (C\#) \\
+Interfaz & UI construida por c\'odigo (sin editor visual) sobre TextMeshPro \\
+Contenido narrativo & JSON plano (\texttt{JsonUtility}), un archivo por episodio en \texttt{Assets/Resources/Historias/} \\
+Guardado & Archivo SQLite real (formato le\'ido y escrito a mano en C\# puro, sin complementos nativos), con copia de respaldo \texttt{.bak} y reserva en JSON si una partida no cupiera en una sola p\'agina \\
+Voz (TTS) & Voces nativas del sistema operativo: \texttt{spd-say} (Linux), System.Speech / SAPI (Windows, con progreso palabra por palabra real), \texttt{say} (macOS), con modo sin voz si no hay ninguna disponible \\
+Pruebas & NUnit (Unity Test Framework), 55 pruebas en modo Edit \\
+Herramientas propias & Validador de contenido, simulador de rutas, preparaci\'on de proyecto y compilaci\'on por l\'inea de comandos (\texttt{Assets/Editor/}) \\
+Arte & Fondos e ilustraciones de personajes en estilo pixel art lofi (\texttt{Assets/Resources/StoryBackgrounds}, \texttt{StoryCharacters}) \\
+Control de versiones & Git / GitHub \\
+\bottomrule
+\end{longtable}
+
+La documentaci\'on y los comentarios del c\'odigo est\'an en espa\~nol; el contenido jugable (textos, preguntas, interfaz y glosario) est\'a en ingl\'es estadounidense, porque el objetivo del juego es la comprensi\'on lectora en ese idioma.
+
+% ======================= 3. REQUISITOS FUNCIONALES =======================
+\section{Requisitos funcionales (R1--R15)}
+
+Cada requisito del enunciado del Proyecto 8 est\'a implementado y marcado en el c\'odigo con su n\'umero (\texttt{// R\#}), para que sea trazable.
+
+\begin{longtable}{@{}p{0.7cm}p{3.3cm}p{6.3cm}p{3.2cm}@{}}
+\toprule
+\textbf{R} & \textbf{Requisito} & \textbf{Implementaci\'on} & \textbf{Clase(s) clave} \\
+\midrule
+\endhead
+1 & Motor de narrativa ramificada sobre m\'aquina de estados & Nodos de tipo texto, decisi\'on, corte y final; estados Reading/Question/Feedback/Choice/Ending & \texttt{StoryEngine}, \texttt{StoryStateMachine} \\
+2 & Al menos 3 historias completas & 3 episodios, 54 nodos, 38 preguntas, 9 finales (4 matices), 66 entradas de glosario, en B1 y B2 & \texttt{e1.json}, \texttt{e2.json}, \texttt{e3.json} \\
+3 & Preguntas que condicionan ramas & \texttt{requiresQuestion} + \texttt{questionGate} (\texttt{any}/\texttt{correct}/\texttt{wrong}) habilitan o quitan opciones de decisi\'on & \texttt{StoryEngine.IsChoiceAvailable} \\
+4 & Validaci\'on de comprensi\'on: una lectura err\'onea lleva a rama/final sub\'optimo & Una ``pregunta llave'' por episodio (E1-08, E2-09, E3-05): si se falla, la opci\'on buena desaparece y la ruta restante conduce a un final peor & \texttt{ChoiceData.questionGate}, contenido JSON \\
+5 & Banco de contenido por datos, clasificado por nivel MCER & Textos, preguntas, fragmentos de cita y glosario llevan todos una etiqueta \texttt{level} (``B1''/``B2'') dentro del JSON de cada episodio & \texttt{StoryData.cs} (\texttt{TextVariant}, \texttt{QuestionData}, \texttt{GlossaryEntry}) \\
+6 & Modelo de dominio de comprensi\'on lectora & Media m\'ovil exponencial por nivel (B1/B2) a partir de cada respuesta; con dominio bajo se activa m\'as apoyo (glosario a mitad de precio, pasaje resaltado) & \texttt{ComprehensionModel} \\
+7 & Dificultad din\'amica que ajusta complejidad l\'exica y sint\'actica & El nivel de texto mostrado sube a B2 con dominio $\geq$ 0,7 tras 3 respuestas, y baja a B1 con dominio $<$ 0,4; se fija al entrar a cada escena seg\'un el \texttt{ILevelProvider} & \texttt{ComprehensionModel}, \texttt{StoryEngine.ResolveLevel} \\
+8 & Herramienta de consulta de significado con costo & Clic en una palabra o en el glosario; reconoce formas flexionadas y expresiones de varias palabras; descuenta ``puntos de lectura'' & \texttt{MetaSystems.cs} (servicio de glosario) \\
+9 & Lectura en voz alta opcional (TTS) con resaltado sincronizado & \texttt{ITextToSpeech} abstrae la voz nativa de cada SO; en Windows, el evento \texttt{SpeakProgress} de SAPI da la posici\'on real de cada palabra (sin estimar); en Linux/macOS o sin voz, \texttt{ReadAlong} estima el ritmo (165 ppm $\times$ velocidad, con pausas en la puntuaci\'on). Volumen configurable (\texttt{speechVolume}) & \texttt{Speech.cs} \\
+10 & Retroalimentaci\'on inmediata con referencia al texto & Explicaci\'on y escena completa con el fragmento exacto citado, resaltado en su contexto; el primer fallo manda a releer antes de un segundo intento & \texttt{StoryStateMachine} (estado Feedback), \texttt{FeedbackInfo} \\
+11 & Finales coleccionables con puntuaci\'on (patr\'on Observer) & \texttt{EndingCollection} y \texttt{ScoreKeeper} se suscriben al bus de eventos y no son conocidos por el motor & \texttt{MetaSystems.cs}, \texttt{StoryEvents} \\
+12 & Logros con condiciones compuestas & \texttt{AchievementTracker} eval\'ua condiciones al recibir eventos (finales, lectura limpia, sin diccionario, se\~nales de temporada); panel de progreso MCER & \texttt{AchievementTracker.cs} \\
+13 & Registro visible de decisiones & \texttt{DecisionLog}: qu\'e se eligi\'o, qu\'e variable cambi\'o y qu\'e se respondi\'o, por escena & \texttt{MetaSystems.cs} \\
+14 & Men\'us completos, navegables por teclado y mando & Selecci\'on de historia, galer\'ia, logros, opciones y pausa, con foco conservado y atajos (Escape/B, PgUp/PgDn, stick) & \texttt{StoryBranchApp.SecondaryMenus.cs} \\
+15 & Guardado y carga versionado & \texttt{SaveData.version} con migraciones, archivo SQLite real con escritura at\'omica y copia \texttt{.bak}, \texttt{contentVersion} por partida para invalidar guardados incompatibles con el contenido actual & \texttt{SaveService.cs}, \texttt{SqliteSaveStore}, \texttt{MiniSqlite}, \texttt{SaveData.cs} \\
+\bottomrule
+\end{longtable}
+
+La tabla completa de verificaci\'on, con el detalle de c\'omo se prob\'o cada requisito, est\'a en \texttt{docs/diseno-tecnico.md} \S4 del repositorio.
+
+% ======================= 4. ARQUITECTURA =======================
+\section{Arquitectura del sistema}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=left, inner sep=6pt, font=\small},
+  arr/.style={-Stealth, thick}
+]
+\node[box, minimum width=4cm] (datos) at (0,0) {
+  \textbf{Contenido (JSON)} \\[2pt]
+  \rule{3.5cm}{0.3pt}\\
+  EpisodeData \\
+  nodes $\cdot$ choices \\
+  questions $\cdot$ endings
+};
+\node[box, minimum width=4.5cm, draw=blue!60!black, line width=1pt] (nucleo) at (5.5,0) {
+  \textbf{N\'ucleo: StoryEngine} \\[2pt]
+  \rule{4cm}{0.3pt}\\
+  StoryStateMachine (R1) \\
+  VariableStore \\
+  ConditionEvaluator \\
+  ComprehensionModel (R6/R7)
+};
+\node[box, minimum width=4cm] (obs) at (11.5,0) {
+  \textbf{Observadores} \\[2pt]
+  \rule{3.5cm}{0.3pt}\\
+  EndingCollection (R11) \\
+  ScoreKeeper (R11) \\
+  AchievementTracker (R12) \\
+  DecisionLog (R13) \\
+  UI (StoryBranchApp)
+};
+\node[box, minimum width=10cm, fill=gray!10] (raiz) at (5.5,-3.2) {
+  \textbf{GameSession (ra\'iz de composici\'on)} \\[2pt]
+  \small SaveService + ISaveStore (R15) $\cdot$ ITextToSpeech + ReadAlong (R9)
+};
+\draw[arr] (datos) -- node[above, font=\scriptsize]{carga} (nucleo);
+\draw[arr] (nucleo) -- node[above, font=\scriptsize]{StoryEvents (bus)} (obs);
+\draw[arr] (raiz) -- node[right, font=\scriptsize]{compone} (nucleo.south);
+\end{tikzpicture}
+\caption{Arquitectura en capas: datos, motor y observadores, desacoplados por un bus de eventos.}
+\end{figure}
+
+El n\'ucleo (\texttt{StoryEngine}) no conoce la interfaz ni los sistemas de meta-juego: solo mueve el estado del episodio y publica eventos en \texttt{StoryEvents} (patr\'on Observer). As\'i, agregar un logro o cambiar la galer\'ia de finales no toca el motor. \texttt{StoryStateMachine} implementa el patr\'on State con una clase por estado (\texttt{Idle}, \texttt{Reading}, \texttt{Question}, \texttt{Feedback}, \texttt{Choice}, \texttt{Ending}); cada estado rechaza las acciones que no le corresponden, lo que evita, por ejemplo, responder una pregunta que ya no est\'a en pantalla.
+
+\texttt{GameSession} act\'ua como ra\'iz de composici\'on: instancia el motor, el servicio de guardado (\texttt{SaveService} detr\'as de la interfaz \texttt{ISaveStore}, R15) y el servicio de voz (\texttt{ITextToSpeech} + \texttt{ReadAlong}, R9), y los conecta antes de que la interfaz empiece a usarlos.
+
+\textbf{Robustez:} si un nodo referenciado no existe o una decisi\'on se queda sin opciones disponibles, el motor marca \texttt{IsStuck} y la interfaz ofrece volver al men\'u en lugar de bloquearse; una cadena de nodos de corte de m\'as de 32 pasos lanza una excepci\'on, porque indica un ciclo en el contenido.
+
+% ======================= 5. DISEÑO DETALLADO =======================
+\section{Dise\~no detallado: modelo de datos y m\'aquina de estados}
+
+\subsection{Modelo de datos del contenido (\texttt{StoryData.cs})}
+
+Cada episodio es un \texttt{EpisodeData} serializado con \texttt{JsonUtility}, con estas entidades:
+
+\begin{longtable}{@{}p{3cm}p{4.5cm}p{6.5cm}@{}}
+\toprule
+\textbf{Clase} & \textbf{Campos clave} & \textbf{Prop\'osito} \\
+\midrule
+\endhead
+\texttt{NodeData} & \texttt{type} (texto/decisi\'on/corte/final), \texttt{texts[]} (por nivel B1/B2), \texttt{choices[]}, \texttt{gates[]}, \texttt{signal} & Una escena de la historia \\
+\texttt{TextVariant} & \texttt{level}, \texttt{body}, \texttt{lines[]} (guion l\'inea a l\'inea) & Texto de una escena en un nivel MCER \\
+\texttt{ChoiceData} & \texttt{conditions[]}, \texttt{effects[]}, \texttt{requiresQuestion}, \texttt{questionGate} & Una opci\'on de decisi\'on, condicionada por variables y/o por una pregunta (R3, R4) \\
+\texttt{QuestionData} & \texttt{level}, \texttt{prompt}, \texttt{options[]}, \texttt{correct}, \texttt{fragments[]} & Pregunta de comprensi\'on con cita literal del texto, por nivel (R5, R10) \\
+\texttt{EndingData} & \texttt{id}, \texttt{title}, \texttt{tone} & Un final de la colecci\'on (R11) \\
+\texttt{GlossaryEntry} & \texttt{word}, \texttt{forms[]}, \texttt{translation}, \texttt{cost}, \texttt{level} & Entrada de glosario con costo en puntos de lectura (R8) \\
+\texttt{ScoreFormula} & \texttt{terms[]} (variable, peso, referencia) & F\'ormula de puntuaci\'on del episodio (R11) \\
+\bottomrule
+\end{longtable}
+
+\subsection{M\'aquina de estados (\texttt{StoryStateMachine}, patr\'on State)}
+
+\begin{longtable}{@{}p{2cm}p{4.5cm}p{7.5cm}@{}}
+\toprule
+\textbf{Estado} & \textbf{Se activa en} & \textbf{Transiciones posibles} \\
+\midrule
+\endhead
+\texttt{Idle} & Sin episodio cargado, o motor bloqueado (\texttt{IsStuck}) & --- \\
+\texttt{Reading} & Al entrar a cualquier nodo que no sea de corte & \texttt{Question}, \texttt{Choice} o de vuelta a \texttt{Reading} (texto lineal), seg\'un el tipo de nodo \\
+\texttt{Question} & El nodo tiene una pregunta sin responder (\texttt{HasPendingQuestion}) & \texttt{Feedback} \\
+\texttt{Feedback} & Tras responder & \texttt{Reading} (releer, si fall\'o en el primer intento) o contin\'ua la historia \\
+\texttt{Choice} & Nodo de tipo decisi\'on & Nuevo \texttt{Reading} tras elegir; vuelve a \texttt{Choice} si la opci\'on es repetible (\texttt{stay}) \\
+\texttt{Ending} & Nodo de tipo final & --- (fin del episodio) \\
+\bottomrule
+\end{longtable}
+
+Los nodos de tipo \textbf{corte} no pasan por un estado visible: el motor eval\'ua sus puertas (\texttt{gates}) en orden y avanza por la primera que cumple sus condiciones (``estado contra men\'u'', para que una bifurcaci\'on dependa de las variables acumuladas y no de un bot\'on).
+
+% ======================= 6. LÓGICA DE NEGOCIO =======================
+\section{L\'ogica de negocio y flujos clave}
+
+\subsection{Flujo de respuesta a una pregunta (R10)}
+
+\begin{enumerate}
+  \item El jugador elige una opci\'on; \texttt{StoryEngine.ResolveAnswer} compara con \texttt{question.correct}.
+  \item Si acierta al primer intento: \texttt{AnswerOutcome.FirstTry}, se muestra la explicaci\'on y la cita exacta del texto.
+  \item Si falla en el primer intento (de 2 posibles): \texttt{MustReread = true}, el motor vuelve al estado \texttt{Reading} sobre la misma escena, con la pregunta todav\'ia visible.
+  \item Si falla tambi\'en el segundo intento: \texttt{AnswerOutcome.Failed}, se muestra la explicaci\'on igualmente, pero el resultado queda registrado como fallo para efectos de ramificaci\'on y del modelo de dominio.
+\end{enumerate}
+
+\subsection{Flujo de validaci\'on de comprensi\'on con rama sub\'optima (R4)}
+
+Cada episodio tiene una \textbf{pregunta llave} marcada con \texttt{questionGate: "wrong"} en una de sus opciones de decisi\'on:
+
+\begin{longtable}{@{}p{3cm}p{4.5cm}p{7cm}@{}}
+\toprule
+\textbf{Episodio} & \textbf{Pregunta llave} & \textbf{Qu\'e pasa si se falla} \\
+\midrule
+\endhead
+E1 ``The Yesterday Room'' & E1-08: el aviso de desinstalaci\'on de la app \emph{Yesterday} & La opci\'on de borrar la app a tiempo desaparece; el jugador conserva la app sin saberlo y queda encaminado al final trampa o al final negro \\
+E2 ``My Other Half'' & E2-09: el mensaje de Lucia sobre el horario del caf\'e & El jugador llega tarde a la cita; la ruta hacia la relaci\'on real (``What Was Real'') se cierra \\
+E3 ``Aval'' & E3-05: el cartel de la c\'amara de la librer\'ia & El jugador no ve la opci\'on de pedirle a Marta que espere afuera; sube el riesgo de que la visita a Gloria le cueste puntos de Aval \\
+\bottomrule
+\end{longtable}
+
+Esta regla la aplica \texttt{StoryEngine.IsChoiceAvailable}: una opci\'on con \texttt{questionGate: "correct"} solo aparece si la pregunta asociada se respondi\'o bien (al primer intento o tras releer); una con \texttt{"wrong"} solo aparece si se fall\'o. Como el motor no permite avanzar sin responder, \textbf{una pregunta sin responder cuenta como no comprendida}, igual que una respondida mal.
+
+\subsection{Flujo de ajuste de dificultad (R6, R7)}
+
+\begin{enumerate}
+  \item Cada vez que se responde una pregunta, \texttt{ComprehensionModel.OnAnswered} actualiza una media m\'ovil exponencial (\texttt{Rate = 0.3}) por nivel: 1,0 si se acert\'o al primer intento, 0,5 si fue tras releer, 0 si fall\'o.
+  \item Si el dominio en B1 llega a $\geq$ 0,7 con al menos 3 respuestas, el nivel de texto sube a B2.
+  \item Si el dominio en B2 cae por debajo de 0,4, el nivel vuelve a B1.
+  \item Al entrar a cada escena, \texttt{StoryEngine.ResolveLevel} pide el nivel actual al \texttt{ComprehensionModel} (v\'ia \texttt{ILevelProvider}) y muestra esa variante del texto si existe; si la escena no tiene esa variante, usa B1 por defecto.
+  \item Con dominio bajo (\texttt{NeedsSupport}), el juego da m\'as apoyo: el glosario cuesta la mitad y, al releer tras un fallo, se resalta el pasaje relevante del texto.
+\end{enumerate}
+
+\subsection{Flujo de lectura en voz alta con resaltado (R9)}
+
+\begin{enumerate}
+  \item El jugador activa ``Read aloud'' desde el men\'u de opciones (con control de velocidad y de volumen).
+  \item \texttt{ITextToSpeech} env\'ia el texto de la escena a la voz nativa del sistema operativo (proceso externo: \texttt{spd-say} en Linux, SAPI en Windows, \texttt{say} en macOS), seleccionando autom\'aticamente una voz en ingl\'es si hay varias instaladas.
+  \item En Windows, la secuencia de PowerShell que controla SAPI se suscribe al evento \texttt{SpeakProgress} de \texttt{SpeechSynthesizer} y reenv\'ia por su salida est\'andar la posici\'on exacta de cada palabra a medida que se narra (\texttt{HasWordEvents = true}); la interfaz resalta esa palabra real, sin estimar nada.
+  \item En Linux, macOS o si no hay voz instalada, esas v\'ias no informan el progreso palabra por palabra, as\'i que \texttt{ReadAlong} sigue estimando el ritmo (165 palabras por minuto $\times$ velocidad elegida, con pausas adicionales en signos de puntuaci\'on).
+  \item Si no hay ninguna voz instalada en el sistema, el juego sigue funcionando en modo sin voz (solo texto y resaltado manual al tocar/clicar).
+\end{enumerate}
+
+\subsection{Flujo de guardado (R15)}
+
+Detallado en la secci\'on \ref{sec:guardado}.
+
+% ======================= 7. ESQUEMA Y VALIDACIÓN =======================
+\section{Esquema y validaci\'on del contenido (banco de datos narrativo, R5)}
+
+El banco de contenido no vive en una base de datos relacional ni en ScriptableObjects de Unity: vive en \textbf{un archivo JSON por episodio} (\texttt{Assets/Resources/Historias/e1.json}, \texttt{e2.json}, \texttt{e3.json}), lo que permite editarlo sin abrir el editor, compararlo en Git l\'inea por l\'inea y validarlo autom\'aticamente. Cada episodio contiene, todo clasificado por nivel MCER B1/B2:
+
+\begin{itemize}
+  \item \textbf{54 nodos} (escenas) en total entre los 3 episodios, cada uno con texto en B1 y, cuando existe, en B2.
+  \item \textbf{38 preguntas de comprensi\'on}, cada una con su nivel, sus opciones, la respuesta correcta, una explicaci\'on y una \textbf{cita literal} del fragmento del texto que justifica la respuesta (por nivel).
+  \item \textbf{9 finales} (con 4 matices narrativos adicionales que reutilizan el mismo \texttt{endingId}).
+  \item \textbf{66 entradas de glosario}, con palabra, formas flexionadas, traducci\'on, costo en puntos de lectura y nivel.
+\end{itemize}
+
+\subsection{Reglas que el validador obliga a cumplir}
+
+Un validador propio (\texttt{Assets/Editor/StoryValidator.cs}) recorre el contenido antes de cada entrega y bloquea la publicaci\'on si encuentra:
+
+\begin{itemize}
+  \item IDs de nodo, pregunta o final repetidos, o enlaces (\texttt{next}, \texttt{gates}) que apuntan a nodos inexistentes.
+  \item Variables usadas en condiciones o efectos que no fueron declaradas.
+  \item Operadores de condici\'on o \texttt{questionGate} desconocidos.
+  \item Nodos inalcanzables, o que no llevan a ning\'un final.
+  \item Decisiones sin al menos una salida incondicional.
+  \item Opciones repetibles (\texttt{stay}) sin un l\'imite \texttt{maxUses}.
+  \item Preguntas sin explicaci\'on, o cuyo fragmento citado no aparece literalmente en el texto de su nivel (garantiza R10).
+  \item Entradas de glosario sin definici\'on.
+\end{itemize}
+
+Y avisa (sin bloquear) cuando:
+
+\begin{itemize}
+  \item Una escena no tiene versi\'on B2 (el motor usa B1 como respaldo).
+  \item Una entrada de glosario no tiene traducci\'on o no aparece en ning\'un texto.
+  \item Una pregunta llave no tiene una opci\'on \texttt{"wrong"} asociada.
+\end{itemize}
+
+\subsection{Control de versiones del contenido}
+
+Cada episodio lleva un campo \texttt{contentVersion}. Se incrementa cuando un cambio (por ejemplo, renombrar un nodo) dejar\'ia incompatible una partida ya guardada; \texttt{StoryEngine.IsCompatible} compara ese n\'umero contra el de la partida guardada antes de ofrecer ``Continuar'' (ver secci\'on \ref{sec:guardado}).
+
+% ======================= 8. GUARDADO =======================
+\section{Guardado versionado (R15)}
+\label{sec:guardado}
+
+\texttt{SaveService} trabaja detr\'as de la interfaz \texttt{ISaveStore}, as\'i que no conoce el formato de archivo concreto. La implementaci\'on real, \texttt{SqliteSaveStore}, guarda en \texttt{persistentDataPath/storybranch\_save.sqlite}: un archivo SQLite3 v\'alido (una tabla \texttt{save} con una fila \texttt{version}/\texttt{payload}), con copia de respaldo \texttt{.bak}. El formato de archivo se escribe y se lee a mano, byte a byte (\texttt{MiniSqlite.cs}), en C\# puro y sin complementos nativos: no hay Editor de Unity disponible en el entorno de desarrollo para verificar la configuraci\'on de un plugin nativo por plataforma (\texttt{sqlite-net-pcl}/\texttt{SQLitePCLRaw}), as\'i que se evit\'o ese riesgo por completo. El formato se valid\'o antes de incorporarse al juego, generando archivos de prueba y le\'yendolos con un cliente SQLite real (\texttt{Microsoft.Data.Sqlite}), incluyendo casos con texto Unicode y con el guardado cerca del l\'imite de una sola p\'agina. \texttt{SaveService} sigue serializando la partida exactamente igual que antes (\texttt{JsonUtility.ToJson}); lo \'unico que cambia es d\'onde queda ese texto: dentro de la columna \texttt{payload} del archivo SQLite, en vez de un archivo \texttt{.json} suelto. Si alguna partida llegara a superar el l\'imite de una sola p\'agina SQLite (no ocurre con el contenido actual del juego), se conserva igualmente como JSON de respaldo en vez de perder el progreso.
+
+\begin{verbatim}
+-- Contenido de storybranch_save.sqlite (tabla "save", una fila)
+CREATE TABLE save (version INTEGER, payload TEXT);
+
+version = 1
+payload = '{ "version": 1, "hasCurrent": true,
+  "current": { "episodeId": "e1", "contentVersion": 2, "nodeId": "E1-06",
+               "level": "B1", "vars": [...], "questions": [...],
+               "attempts": [...], "choiceUses": [...], "log": [...] },
+  "unlockedEndings": [...], "achievements": [...], "bestScores": [...],
+  "foundSignals": [1, 2],
+  "mastery": { "b1": 0.62, "b2": 0.5, "answeredB1": 4, "answeredB2": 0,
+               "textLevel": "B1" },
+  "readingPoints": 45,
+  "options": { "readAloud": false, "speechRate": 1.0, "speechVolume": 1.0,
+               "textSize": 30 } }'
+\end{verbatim}
+
+\textbf{Qu\'e versiona:}
+
+\begin{itemize}
+  \item \texttt{version} (del formato de guardado): permite migrar partidas antiguas si el formato cambia.
+  \item \texttt{contentVersion} (de cada partida en curso): si el contenido del episodio cambi\'o de forma incompatible despu\'es de guardar, \texttt{StoryEngine.IsCompatible} lo detecta y la partida deja de ofrecerse en ``Continuar'', en vez de cargar un estado roto.
+\end{itemize}
+
+\textbf{Cu\'ando se guarda:} al entrar a una escena, tras cada decisi\'on, al responder una pregunta, al consultar el glosario, al descubrir una se\~nal oculta y al llegar a un final (momento en que la partida deja de estar ``en curso'').
+
+\textbf{Qu\'e persiste, adem\'as de la partida en curso:} finales desbloqueados (galer\'ia, R11), logros conseguidos (R12), mejores puntajes por episodio, se\~nales de temporada encontradas, el modelo de dominio de comprensi\'on completo (R6/R7), los puntos de lectura (R8) y las opciones del jugador (voz, velocidad, tama\~no de texto).
+
+\textbf{Escritura at\'omica y recuperaci\'on:} se escribe primero a un archivo temporal y se reemplaza el archivo final solo si la escritura se completa, para no dejar un guardado a medias si el juego se cierra en ese instante. Si el archivo principal aparece da\~nado al cargar, se usa el \texttt{.bak}; si ambos fallan, se empieza de cero y se deja un aviso en el registro, en vez de bloquear el inicio del juego.
+
+\textbf{Migraci\'on desde el formato anterior:} si una partida qued\'o guardada en el antiguo archivo JSON (versiones del juego previas a este cambio) y todav\'ia no existe un archivo SQLite, se migra una sola vez de forma autom\'atica al abrir el juego, para no perder el progreso.
+
+% ======================= 9. INTERFAZ =======================
+\section{Interfaz del sistema}
+
+La interfaz se construye por c\'odigo (sin editor visual de Unity) sobre TextMeshPro, en \texttt{Assets/Scripts/UI/}. Capturas tomadas del recorrido autom\'atico del juego (\texttt{docs/capturas/}):
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/01_menu.png}
+\caption{Men\'u principal: selecci\'on de episodio, galer\'ia, logros y opciones (R14).}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/02_reading.png}
+\caption{Pantalla de lectura de una escena, con el nivel de texto (B1/B2) resuelto autom\'aticamente (R5, R7).}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/05_question.png}
+\caption{Pregunta de comprensi\'on lectora con opciones m\'ultiples (R3).}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/08_feedback.png}
+\caption{Retroalimentaci\'on inmediata: explicaci\'on y fragmento citado y resaltado (R10).}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/09_glossary.png}
+\caption{Consulta de palabras del glosario, con traducci\'on y costo en puntos de lectura (R8).}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/10_decision_log.png}
+\caption{Registro visible de decisiones: qu\'e se eligi\'o y qu\'e cambi\'o (R13).}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/11_achievements.png}
+\caption{Panel de logros con progreso MCER (R12).}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/12_gallery.png}
+\caption{Galer\'ia de finales coleccionables desbloqueados (R11).}
+\end{figure}
+
+\clearpage
+% ======================= 10. LIMITACIONES =======================
+\section{Limitaciones conocidas y trabajo futuro}
+
+\begin{itemize}
+  \item \textbf{Sincron\'ia del TTS (R9):} en Windows, el resaltado ya sigue el progreso real que informa la voz (evento \texttt{SpeakProgress} de SAPI), sin estimar. En Linux y macOS, las voces se ejecutan como procesos externos que no informan el progreso palabra por palabra, as\'i que el resaltado sigue un ritmo estimado (165 ppm $\times$ velocidad) y puede desfasarse levemente en frases largas; lo mismo si no hay ninguna voz instalada. Una soluci\'on exacta en esas plataformas requerir\'ia un motor de TTS que exponga eventos por palabra, como ya hace SAPI en Windows.
+  \item \textbf{Guardado (R15):} ya usa un archivo SQLite real (antes se documentaba como JSON con SQLite como alternativa futura). Al no usar p\'aginas de desbordamiento, una partida que algún día superara el tamaño de una sola p\'agina (32\,KB) necesitaría ese soporte adicional; mientras tanto, cae de vuelta a un respaldo en JSON para no perder el progreso.
+  \item \textbf{Logros:} hay 21 logros generados program\'aticamente a partir de los episodios; los 19 logros con nombre propio del documento de dise\~no narrativo (doc 05) son una mejora de contenido pendiente, no de motor.
+  \item \textbf{Contenido en ingl\'es:} los tres episodios est\'an completos y verificados por el validador autom\'atico; falta una revisi\'on de estilo por una persona nativa o de nivel C1, y pruebas de usabilidad con estudiantes reales de nivel B1--B2.
+  \item \textbf{Mecanismos simplificados:} en el episodio 3, los ``veinte clics'' se aceptan de uno en uno o de cinco en cinco en una sola escena; en el episodio 2, la ``instalaci\'on forzada'' se resuelve con tres cierres seguidos del anuncio en vez de tres noches con escenas propias. Ambas son simplificaciones deliberadas para la primera versi\'on jugable.
+  \item \textbf{Versi\'on de Unity:} el proyecto usa Unity 6000.6.0f1 (instalada) en vez de la 6000.3 LTS sugerida en el enunciado; el c\'odigo no usa APIs exclusivas de la 6.6, por lo que es compatible si se requiere bajar de versi\'on.
+\end{itemize}
+
+% ======================= 11. CONCLUSIONES =======================
+\section{Conclusiones}
+
+\begin{itemize}
+  \item \textbf{Un motor desacoplado del contenido permiti\'o cumplir los 15 requisitos sin acoplar sistemas entre s\'i.} \texttt{StoryEngine} solo conoce estados y variables; la galer\'ia de finales, los logros, la puntuaci\'on y el registro de decisiones se suscriben al bus \texttt{StoryEvents} como observadores independientes, lo que permite agregar o quitar un sistema de meta-juego sin tocar el motor.
+  \item \textbf{Modelar el banco de contenido como JSON clasificado por nivel MCER (R5), en vez de texto fijo, es lo que hace posibles la dificultad din\'amica (R7) y la validaci\'on de comprensi\'on con ramas sub\'optimas (R4).} Ambos requisitos dependen de que cada escena, pregunta y entrada de glosario lleve su nivel y, en el caso de las preguntas, una cita literal verificable autom\'aticamente.
+  \item \textbf{Delegar la verificaci\'on de reglas de contenido a un validador autom\'atico (en vez de a la revisi\'on manual) redujo el riesgo de romper el requisito R4, R5 o R10 al editar texto.} Cualquier cambio en los tres episodios pasa por el validador y por el simulador de 18 rutas de referencia antes de integrarse.
+  \item \textbf{El guardado versionado (R15) con \texttt{contentVersion} por partida evita que un cambio de contenido deje partidas guardadas en un estado inconsistente}, un riesgo real en un proyecto donde el contenido narrativo se sigue afinando en paralelo al motor.
+  \item \textbf{La mayor limitaci\'on t\'ecnica real sigue siendo la sincron\'ia del TTS fuera de Windows (R9)}, porque las voces de Linux y macOS no exponen eventos por palabra; el resto de los requisitos est\'a verificado con pruebas automatizadas (55 pruebas NUnit) y con las 18 rutas de referencia del dise\~no narrativo.
+  \item \textbf{La posici\'on de la respuesta correcta se sortea por pregunta (antes estaba casi siempre fija en la opci\'on B del contenido)}, sin tocar el JSON de contenido ni la l\'ogica del motor: el \'indice que recibe \texttt{StoryEngine.Answer} sigue siendo el original, solo cambia el orden en que se muestran las opciones y sus letras A/B/C/D.
+\end{itemize}
+
+\end{document}

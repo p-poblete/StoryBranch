@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  citecolor=blue!50!black,
+  pdftitle={Manual de Usuario - StoryBranch},
+  pdfauthor={Davis Yovanny Aarapa Chua, Angelica Valeria Castillo Tovar, Piero Fabricio Poblete Andia}
+}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Universidad La Salle Arequipa}
+\fancyhead[R]{Manual de Usuario - StoryBranch}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Nota: si cuentan con el archivo del logo institucional (p. ej. lasalle_logo.png),
+% colóquenlo en esta misma carpeta (docs/latex/) y descomenten la línea siguiente.
+% \newcommand{\logoLaSalle}{\includegraphics[width=4cm]{lasalle_logo.png}}
+\newcommand{\logoLaSalle}{}
+
+\begin{document}
+
+% ======================= CARÁTULA =======================
+\begin{titlepage}
+\centering
+\logoLaSalle
+
+\vspace{0.5cm}
+{\Huge\bfseries Universidad La Salle\par}
+{\Large Arequipa\par}
+
+\vspace{0.3cm}
+{\large Facultad de Ingenier\'ia\par}
+{\large Escuela Profesional de Ingenier\'ia de Software\par}
+
+\vspace{2cm}
+{\Large\bfseries Manual de Usuario\par}
+\vspace{0.3cm}
+{\Large StoryBranch\par}
+\vspace{0.2cm}
+{\large Proyecto 8: ``Historias Ramificadas''\par}
+\vspace{0.2cm}
+{\large Versi\'on 1.0\par}
+
+\vspace{2cm}
+{\bfseries Realizado por:\par}
+\vspace{0.4cm}
+Davis Yovanny Aarapa Chua\par
+Angelica Valeria Castillo Tovar\par
+Piero Fabricio Poblete Andia\par
+
+\vspace{1.5cm}
+{\bfseries Curso:} Desarrollo de Videojuegos\par
+\vspace{0.3cm}
+{\bfseries Docente:} Marco Camacho Alatrista\par
+
+\vfill
+Arequipa, Per\'u \\
+15 de diciembre de 2026
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ======================= 1. INTRODUCCIÓN =======================
+\section{Introducci\'on}
+
+\subsection{Prop\'osito del manual}
+
+Este manual explica c\'omo jugar \textbf{StoryBranch} y c\'omo sacarle provecho a sus herramientas de apoyo a la lectura en ingl\'es. Con \'el podr\'as:
+
+\begin{itemize}
+  \item Instalar y abrir el juego.
+  \item Elegir un episodio y moverte por sus escenas, decisiones y preguntas.
+  \item Usar el glosario y la lectura en voz alta cuando una palabra o una frase se te complique.
+  \item Revisar tu progreso: decisiones tomadas, logros y finales desbloqueados.
+  \item Guardar tu partida y continuarla despu\'es.
+  \item Resolver los problemas m\'as comunes sin necesidad de soporte t\'ecnico.
+\end{itemize}
+
+\subsection{\textquestiondown Qu\'e es StoryBranch?}
+
+\textbf{StoryBranch} es una novela visual en \textbf{ingl\'es} pensada para practicar comprensi\'on lectora en los niveles \textbf{B1 y B2} del Marco Com\'un Europeo de Referencia (MCER). Su contenido es la temporada \emph{REFLEJOS} (\emph{Reflections}): tres historias independientes, al estilo de una antolog\'ia, ambientadas en Los \'Angeles entre 2030 y 2032:
+
+\begin{longtable}{@{}p{1cm}p{3.5cm}p{9cm}@{}}
+\toprule
+\textbf{Ep.} & \textbf{T\'itulo} & \textbf{De qu\'e trata} \\
+\midrule
+\endhead
+1 & \emph{The Yesterday Room} & Una app que te deja revivir el pasado, a cambio de borrar recuerdos del presente \\
+2 & \emph{My Other Half} & Una pareja de inteligencia artificial que nunca discute, frente al costo de una relaci\'on real \\
+3 & \emph{Aval} & Una nota social que decide tu vivienda, tu trabajo y hasta tus amistades \\
+\bottomrule
+\end{longtable}
+
+En cada episodio \textbf{lees una escena, tomas decisiones y respondes preguntas de comprensi\'on} sobre lo que acabas de leer. Las decisiones y las respuestas cambian el rumbo de la historia: cada episodio tiene \textbf{tres finales distintos}, y entender mal una pista clave puede cerrarte el mejor camino sin que te des cuenta, igual que en la vida real.
+
+El juego ajusta solo la dificultad del texto (entre B1 y B2) seg\'un qu\'e tan bien vas respondiendo, as\'i que no necesitas configurarlo t\'u mismo/a.
+
+% ======================= 2. INSTALACIÓN =======================
+\section{Instalaci\'on y primer inicio}
+
+\subsection{Jugar una compilaci\'on ya generada (Windows o Linux)}
+
+\begin{enumerate}
+  \item Descarga o copia la carpeta de la compilaci\'on (\texttt{Builds/Windows/} o \texttt{Builds/Linux/}).
+  \item Ejecuta el archivo principal:
+  \begin{itemize}
+    \item Windows: \texttt{StoryBranch.exe}.
+    \item Linux: \texttt{StoryBranch.x86\_64} (puede requerir permiso de ejecuci\'on: clic derecho \textrightarrow\ Propiedades \textrightarrow\ Permisos \textrightarrow\ ``Permitir ejecutar como programa'').
+  \end{itemize}
+  \item En la primera ejecuci\'on, Unity puede pedir elegir la resoluci\'on de pantalla: elige la que prefieras y confirma.
+  \item Aparece el \textbf{men\'u principal} (secci\'on \ref{sec:menu}). No se necesita cuenta, conexi\'on a internet ni instalaci\'on adicional: el juego corre de forma local y guarda tu progreso en tu propio equipo.
+\end{enumerate}
+
+\subsection{Ejecutar desde el proyecto de Unity (para revisi\'on del docente o del equipo)}
+
+\begin{enumerate}
+  \item Instala \textbf{Unity Hub} y la versi\'on de Unity indicada en el proyecto (6000.6.0f1 o superior).
+  \item Abre Unity Hub \textrightarrow\ \textbf{Open} \textrightarrow\ selecciona la carpeta \texttt{StoryBranch/} del repositorio.
+  \item Dentro del editor, abre la escena \texttt{Assets/Scenes/StoryBranch.unity}.
+  \item Pulsa \textbf{Play} en la parte superior del editor.
+\end{enumerate}
+
+\subsection{Requisitos}
+
+\begin{itemize}
+  \item Equipo con Windows 10/11 o Linux de 64 bits.
+  \item No se requiere tarjeta gr\'afica dedicada ni conexi\'on a internet para jugar.
+  \item Para la lectura en voz alta (secci\'on \ref{sec:lectura}), el sistema operativo debe tener al menos una voz de texto a voz instalada; si no la tiene, el juego funciona igual, solo sin audio.
+\end{itemize}
+
+% ======================= 3. MENÚ PRINCIPAL =======================
+\section{El men\'u principal}
+\label{sec:menu}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/01_menu.png}
+\caption{Men\'u principal: selecci\'on de episodio, galer\'ia, logros y opciones.}
+\end{figure}
+
+Desde el men\'u principal puedes:
+
+\begin{longtable}{@{}p{3cm}p{10cm}@{}}
+\toprule
+\textbf{Opci\'on} & \textbf{Qu\'e hace} \\
+\midrule
+\endhead
+Episodios & Elegir cu\'al de los tres episodios jugar. Si ya tienes una partida en curso en un episodio, el juego te avisa antes de empezarlo de nuevo, para que no pierdas tu progreso por accidente \\
+Continuar & Retomar la partida guardada donde la dejaste (ver secci\'on \ref{sec:guardado-manual}) \\
+Galer\'ia de finales & Ver los finales que ya desbloqueaste en cada episodio (secci\'on \ref{sec:galeria}) \\
+Logros & Ver tus logros conseguidos y tu progreso de comprensi\'on por nivel MCER (secci\'on \ref{sec:logros}) \\
+Opciones & Activar o desactivar la lectura en voz alta, ajustar su velocidad y cambiar el tama\~no del texto (secci\'on \ref{sec:lectura}) \\
+Salir & Cerrar el juego (tu progreso se guarda autom\'aticamente antes de salir) \\
+\bottomrule
+\end{longtable}
+
+Todo el men\'u se navega igual con teclado o con mando (ver controles, secci\'on \ref{sec:controles}).
+
+% ======================= 4. CÓMO JUGAR =======================
+\section{C\'omo jugar: leer, decidir y responder preguntas}
+
+\subsection{Leer una escena}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/02_reading.png}
+\caption{Pantalla de lectura: el texto se muestra en ingl\'es, en el nivel (B1 o B2) que te corresponde seg\'un tu progreso.}
+\end{figure}
+
+Avanza el texto con \textbf{Espacio}, \textbf{Enter} o el bot\'on de confirmar del mando. Lee con calma: algunas escenas esconden una \textbf{se\~nal} (un titular, un cartel o un anuncio) que puedes tocar o seleccionar para descubrir un logro especial de temporada.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/03_signal.png}
+\caption{Una se\~nal oculta descubierta en el texto.}
+\end{figure}
+
+\subsection{Responder una pregunta de comprensi\'on}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/05_question.png}
+\caption{Pregunta de opci\'on m\'ultiple sobre la escena que acabas de leer.}
+\end{figure}
+
+\begin{itemize}
+  \item Tienes \textbf{hasta dos intentos} por pregunta.
+  \item Si fallas el primer intento, el juego te lleva de vuelta a la escena para que la releas, con la pregunta todav\'ia visible.
+  \item El orden de las opciones (A, B, C, D) se sortea en cada pregunta, as\'i que la respuesta correcta no est\'a siempre en el mismo lugar; ese orden se mantiene igual si vuelves a intentarlo tras una relectura.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/06_not_quite.png}
+\caption{Aviso tras un primer intento fallido: te invita a releer antes de responder de nuevo.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/07_reread.png}
+\caption{Al releer, si tu nivel de comprensi\'on a\'un es bajo en ese nivel de texto, el juego resalta el pasaje clave para ayudarte a encontrar la respuesta.}
+\end{figure}
+
+Despu\'es de responder (bien o mal en el segundo intento), el juego te muestra una explicaci\'on con la \textbf{cita exacta} del texto que respalda la respuesta correcta:
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/08_feedback.png}
+\caption{Retroalimentaci\'on inmediata: la frase citada aparece resaltada en su contexto original.}
+\end{figure}
+
+\textbf{Importante:} algunas preguntas son ``llave''. Si las respondes mal (o no las respondes), \textbf{una opci\'on de decisi\'on puede desaparecer m\'as adelante}, sin aviso expl\'icito --eso es intencional: en la historia, igual que en la vida, entender mal algo importante tiene consecuencias--. No hay forma de ``hacer trampa'': lo que entiendes de la lectura es lo que determina tus opciones.
+
+\subsection{Tomar una decisi\'on}
+
+En los puntos de decisi\'on, el juego te muestra solo las opciones disponibles seg\'un lo que elegiste antes y lo que respondiste. Una opci\'on puede no aparecer si:
+
+\begin{itemize}
+  \item Una variable de la historia (por ejemplo, tu nivel de confianza con un personaje) no alcanza el m\'inimo necesario.
+  \item Ya usaste esa opci\'on el m\'aximo de veces permitido.
+  \item Respondiste mal (o no respondiste) la pregunta ``llave'' asociada a esa escena.
+\end{itemize}
+
+Algunas opciones son repetibles (por ejemplo, ``una sesi\'on m\'as''): puedes elegirlas varias veces seguidas antes de continuar la historia.
+
+% ======================= 5. AYUDAS DE LECTURA =======================
+\section{Ayudas de lectura: glosario y lectura en voz alta}
+\label{sec:lectura}
+
+\subsection{Glosario con costo en puntos de lectura}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/09_glossary.png}
+\caption{Consulta de una palabra del glosario: definici\'on en ingl\'es y traducci\'on al espa\~nol.}
+\end{figure}
+
+\begin{itemize}
+  \item Haz clic (o selecciona con el mando) sobre una palabra resaltada del texto, o abre la lista completa del glosario, para ver su definici\'on y su traducci\'on al espa\~nol.
+  \item Cada consulta cuesta \textbf{puntos de lectura}. Empiezas con 20 puntos; ganas +10 por cada acierto al primer intento y +5 si acertaste tras releer.
+  \item El glosario reconoce \textbf{formas flexionadas} de una palabra (por ejemplo, \emph{lands}, \emph{landed}, \emph{landing} cuentan como \emph{land}) y expresiones de varias palabras (como \emph{left you on read}).
+  \item Si tu nivel de comprensi\'on en el idioma del texto actual est\'a bajo, el juego te da apoyo autom\'atico: \textbf{el costo de cada consulta se reduce a la mitad}.
+\end{itemize}
+
+\subsection{Lectura en voz alta (Read Aloud)}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/04_read_aloud.png}
+\caption{Lectura en voz alta activada: cada palabra se resalta mientras se narra.}
+\end{figure}
+
+\begin{enumerate}
+  \item Ve a \textbf{Opciones} en el men\'u principal (o en el men\'u de pausa) y activa \textbf{Read Aloud}.
+  \item Puedes ajustar la \textbf{velocidad} y el \textbf{volumen} de la voz desde el mismo men\'u.
+  \item Mientras la voz narra el texto, cada palabra se va resaltando en pantalla para que sigas la lectura con la vista.
+  \item En Windows, ese resaltado sigue el progreso real de la voz, palabra por palabra, sin estimar nada. En Linux y macOS sigue un ritmo estimado (no una sincron\'ia exacta), as\'i que en frases muy largas puede adelantarse o atrasarse un poco respecto a la voz.
+  \item Si tu sistema operativo no tiene ninguna voz instalada, esta opci\'on no estar\'a disponible, pero el resto del juego funciona igual, solo en modo silencioso.
+\end{enumerate}
+
+% ======================= 6. PROGRESO DEL JUGADOR =======================
+\section{Progreso del jugador}
+
+\subsection{Registro de decisiones}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/10_decision_log.png}
+\caption{Registro de decisiones: qu\'e elegiste, qu\'e cambi\'o y qu\'e entendiste.}
+\end{figure}
+
+Durante la partida puedes abrir el \textbf{registro} para ver, escena por escena: qu\'e opci\'on elegiste, qu\'e cambi\'o en la historia como consecuencia, y c\'omo te fue en las preguntas de comprensi\'on. Te sirve para entender por qu\'e llegaste al final que obtuviste.
+
+\subsection{Logros y progreso MCER}
+\label{sec:logros}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/11_achievements.png}
+\caption{Panel de logros, con tu progreso de comprensi\'on por nivel (B1/B2).}
+\end{figure}
+
+El panel de logros muestra, adem\'as de los logros conseguidos (por ejemplo, terminar un episodio, ver todos sus finales, leer sin fallar ninguna pregunta o sin usar el glosario), tu \textbf{nivel de dominio actual} en B1 y B2: una medida que sube cuando aciertas y baja cuando fallas, y que es justamente lo que decide si el juego te muestra el texto en B1 o en B2 (secci\'on 1.2).
+
+\subsection{Galer\'ia de finales}
+\label{sec:galeria}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{../capturas/12_gallery.png}
+\caption{Galer\'ia de finales: cada episodio tiene 3 finales por descubrir.}
+\end{figure}
+
+Cada episodio tiene \textbf{tres finales}: uno agridulce, una ``trampa'' (a la que se llega sin elegirla a prop\'osito) y uno de mayor impacto. Cada final que desbloqueas queda guardado en la galer\'ia, con su t\'itulo y un resumen; los que a\'un no desbloqueaste aparecen ocultos, como incentivo para rejugar el episodio tomando otras decisiones.
+
+% ======================= 7. GUARDADO =======================
+\section{Guardado y continuar partida}
+\label{sec:guardado-manual}
+
+El juego \textbf{guarda tu progreso autom\'aticamente}: no existe un bot\'on de ``guardar'' manual. Se guarda, entre otros momentos, cada vez que:
+
+\begin{itemize}
+  \item entras a una nueva escena;
+  \item tomas una decisi\'on;
+  \item respondes una pregunta;
+  \item consultas el glosario;
+  \item descubres una se\~nal oculta;
+  \item llegas a un final.
+\end{itemize}
+
+Puedes cerrar el juego en cualquier momento: la pr\'oxima vez que lo abras, elige \textbf{Continuar} en el men\'u principal para retomar exactamente donde lo dejaste, con tus respuestas, tus decisiones y tus puntos de lectura intactos.
+
+\textbf{Si el juego se actualiz\'o} (por ejemplo, tras una correcci\'on de contenido) y tu partida guardada qued\'o incompatible con la nueva versi\'on del episodio, el juego no intentar\'a cargarla de forma defectuosa: simplemente no ofrecer\'a ``Continuar'' para esa partida, y podr\'as volver a empezar ese episodio desde el men\'u de \textbf{Episodios}. Tus logros, finales desbloqueados y puntuaciones ya guardados no se pierden por esto.
+
+\textbf{Si tu archivo de guardado se da\~na} (por ejemplo, por un cierre abrupto del equipo), el juego recupera autom\'aticamente una copia de respaldo guardada un paso antes, as\'i que en la pr\'actica no deber\'ias perder m\'as que el \'ultimo paso que diste.
+
+\textbf{Formato del guardado:} tu progreso se guarda en un archivo de base de datos SQLite (\texttt{storybranch\_save.sqlite}) dentro de la carpeta de datos del juego, en vez de un archivo de texto suelto; no necesitas hacer nada distinto, el juego lo lee y lo escribe de forma autom\'atica. Si ven\'ias de una versi\'on anterior del juego con una partida guardada en el formato antiguo, se migra sola la primera vez que abres esta versi\'on.
+
+% ======================= 8. CONTROLES =======================
+\section{Controles}
+\label{sec:controles}
+
+StoryBranch se juega completo solo con teclado o solo con mando, sin necesitar el mouse.
+
+\begin{longtable}{@{}p{4.5cm}p{3.5cm}p{3.5cm}@{}}
+\toprule
+\textbf{Acci\'on} & \textbf{Teclado} & \textbf{Mando} \\
+\midrule
+\endhead
+Avanzar texto / confirmar & Espacio o Enter & Bot\'on de confirmar (A / Cruz) \\
+Moverse entre opciones de un men\'u o decisi\'on & Flechas $\uparrow$/$\downarrow$ & Stick o D-pad \\
+Volver / cancelar / salir de un submen\'u & Escape & Bot\'on B / C\'irculo \\
+Desplazar listas largas (galer\'ia, logros, registro) & Re Pag / Av Pag & Stick derecho \\
+Pausar & Escape (en pantalla de juego) & Bot\'on de inicio/men\'u \\
+\bottomrule
+\end{longtable}
+
+El foco del men\'u se mantiene incluso despu\'es de usar una opci\'on repetible (como ``una sesi\'on m\'as''), as\'i que no tienes que volver a buscar d\'onde estabas en la lista.
+
+% ======================= 9. SOLUCIÓN DE PROBLEMAS =======================
+\section{Soluci\'on de problemas comunes}
+
+\begin{longtable}{@{}p{4cm}p{4.5cm}p{5.5cm}@{}}
+\toprule
+\textbf{S\'intoma} & \textbf{Causa probable} & \textbf{Soluci\'on} \\
+\midrule
+\endhead
+``Continuar'' no aparece para un episodio que ya hab\'ia jugado & El contenido del episodio se actualiz\'o despu\'es de tu \'ultimo guardado y qued\'o incompatible & Entra al episodio de nuevo desde \textbf{Episodios}; tus logros, finales y puntuaciones anteriores se conservan \\
+No se activa la voz en ``Read Aloud'' & Tu sistema operativo no tiene ninguna voz de texto a voz instalada & Instala una voz del sistema (en Windows: Configuraci\'on \textrightarrow\ Hora e idioma \textrightarrow\ Voz); mientras tanto, el juego funciona igual sin audio \\
+El resaltado de ``Read Aloud'' se desincroniza un poco con la voz & En Windows no deber\'ia ocurrir, porque el resaltado sigue la posici\'on real que informa la propia voz; en Linux y macOS el resaltado sigue un ritmo estimado, no una se\~nal exacta de la voz del sistema & En Linux/macOS es un comportamiento esperado, sobre todo en frases largas; puedes bajar la velocidad de lectura en Opciones \\
+Una opci\'on de decisi\'on que esperabas no aparece & Fallaste (o no respondiste) una pregunta ``llave'', o te falta una variable m\'inima de la historia, o ya usaste esa opci\'on el m\'aximo de veces & Revisa el registro de decisiones (secci\'on 6.1) para ver qu\'e pregunta o variable la condiciona; puedes rejugar el episodio para intentar otra ruta \\
+No me alcanzan los puntos de lectura para el glosario & Consultaste muchas palabras sin acertar preguntas & Acierta preguntas para ganar m\'as puntos; con dominio bajo en tu nivel actual, cada consulta cuesta la mitad \\
+El juego no inicia o se cierra solo & Compilaci\'on incompleta o permisos de ejecuci\'on faltantes (Linux) & Verifica que descargaste la carpeta completa; en Linux, da permiso de ejecuci\'on al archivo (secci\'on 2.1) \\
+\bottomrule
+\end{longtable}
+
+% ======================= 10. GLOSARIO DE TÉRMINOS =======================
+\section{Glosario de t\'erminos del juego}
+
+\begin{longtable}{@{}p{3.5cm}p{10.5cm}@{}}
+\toprule
+\textbf{T\'ermino} & \textbf{Significado} \\
+\midrule
+\endhead
+Nivel B1 / B2 & Niveles del Marco Com\'un Europeo de Referencia para las lenguas; B1 es intermedio, B2 es intermedio alto. El juego muestra el texto en el nivel que mejor se ajusta a c\'omo est\'as comprendiendo \\
+Pregunta llave & Una pregunta cuyo resultado (acertarla o fallarla) puede hacer que una opci\'on de decisi\'on aparezca o desaparezca m\'as adelante en la historia \\
+Puntos de lectura & La ``moneda'' que gastas al consultar el glosario y que ganas al acertar preguntas \\
+Se\~nal & Un detalle oculto en el texto (titular, cartel, anuncio) que puedes descubrir para desbloquear un logro especial \\
+Final agridulce / trampa / de mayor impacto & Los tres tipos de desenlace que tiene cada episodio: ganas algo pero pierdes algo (agridulce), llegas a un desenlace sin elegirlo a prop\'osito (trampa), o vives el desenlace de mayor consecuencia dram\'atica \\
+Registro de decisiones & La pantalla que resume qu\'e elegiste, qu\'e cambi\'o en la historia y c\'omo te fue en las preguntas \\
+Dominio de comprensi\'on & Una medida interna de qu\'e tan bien est\'as entendiendo el texto en cada nivel (B1/B2); sube con los aciertos y baja con los fallos \\
+Opci\'on repetible & Una decisi\'on que puedes tomar varias veces seguidas (hasta un l\'imite) antes de que la historia contin\'ue \\
+\bottomrule
+\end{longtable}
+
+% ======================= 11. FAQ =======================
+\section{Preguntas frecuentes (FAQ)}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{\textquestiondown Puedo jugar sin saber ingl\'es avanzado?} \\
+  S\'i. El juego est\'a pensado para niveles B1 y B2, no para nivel nativo. Empiezas en B1 y el texto sube a B2 solo si vas comprendiendo bien; si te cuesta, el glosario y la lectura en voz alta te ayudan, y el costo del glosario baja a la mitad cuando tu dominio es bajo.
+
+  \item \textbf{\textquestiondown Puedo cambiar una decisi\'on ya tomada?} \\
+  No dentro de la misma partida: las decisiones y los resultados de las preguntas quedan guardados. Si quieres explorar otra ruta, puedes volver a jugar el episodio desde el men\'u de \textbf{Episodios} (el juego te avisa si eso reemplaza una partida en curso).
+
+  \item \textbf{\textquestiondown Por qu\'e desapareci\'o una opci\'on que vi antes en otra partida?} \\
+  Casi siempre es porque respondiste distinto una ``pregunta llave'', o porque una variable de la historia no lleg\'o al m\'inimo necesario. Revisa el registro de decisiones para ver qu\'e la condiciona.
+
+  \item \textbf{\textquestiondown Tengo que conseguir los tres finales de un episodio para avanzar al siguiente?} \\
+  No. Los tres episodios son independientes entre s\'i; puedes jugarlos en cualquier orden y tantas veces quieras.
+
+  \item \textbf{\textquestiondown Se pierde mi progreso si cierro el juego de golpe?} \\
+  En general no: el juego guarda autom\'aticamente en varios momentos de cada escena, y adem\'as mantiene una copia de respaldo por si el archivo principal se da\~na (secci\'on 7). En el peor caso, pierdes solo el \'ultimo paso que diste.
+
+  \item \textbf{\textquestiondown La lectura en voz alta funciona en espa\~nol?} \\
+  No: el texto del juego est\'a en ingl\'es, y la voz lee ese mismo texto en ingl\'es, usando la voz que tengas instalada en tu sistema operativo para ese idioma.
+\end{enumerate}
+
+\bigskip
+\noindent\emph{Fin del documento.}
+
+\end{document}

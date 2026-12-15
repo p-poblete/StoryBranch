@@ -4,7 +4,9 @@ using UnityEngine;
 
 namespace StoryBranch
 {
-    /// <summary>Almacenamiento intercambiable: JSON ahora; SQLite podría entrar detrás de esta interfaz.</summary>
+    /// <summary>Almacenamiento intercambiable: el guardado real usa SQLite (<see cref="SqliteSaveStore"/>);
+    /// JSON (<see cref="JsonFileSaveStore"/>) sigue sirviendo a las capturas de pantalla, el modo demo
+    /// y como respaldo si una partida no cupiera en el formato SQLite.</summary>
     public interface ISaveStore
     {
         bool Exists { get; }
@@ -50,6 +52,82 @@ namespace StoryBranch
         {
             foreach (var p in new[] { path, BackupPath, TempPath })
                 if (File.Exists(p)) File.Delete(p);
+        }
+    }
+
+    /// <summary>Guardado de partida sobre un archivo SQLite real (una tabla, una fila), sin complementos
+    /// nativos: el formato de archivo se escribe y se lee a mano (<see cref="MiniSqlite"/>), validado contra
+    /// un lector SQLite real antes de incorporarse aquí. Misma escritura atómica (temporal + .bak) que
+    /// <see cref="JsonFileSaveStore"/>. Si algún día una partida superara el límite de una sola página
+    /// (ver <see cref="MiniSqlite.MaxPayloadBytes"/>; no ocurre con el contenido actual del juego), se
+    /// conserva el progreso guardándolo igualmente como JSON de respaldo en vez de perderlo.</summary>
+    public class SqliteSaveStore : ISaveStore
+    {
+        readonly string path;
+        readonly JsonFileSaveStore fallback;
+        string BackupPath => path + ".bak";
+        string TempPath => path + ".tmp";
+
+        public SqliteSaveStore(string path)
+        {
+            this.path = path;
+            fallback = new JsonFileSaveStore(path + ".json");
+        }
+
+        public static SqliteSaveStore Default() =>
+            new(Path.Combine(Application.persistentDataPath, "storybranch_save.sqlite"));
+
+        public bool Exists => File.Exists(path) || File.Exists(BackupPath) || fallback.Exists;
+
+        public string Read() => ReadFrom(path) ?? fallback.Read();
+
+        public string ReadBackup() => ReadFrom(BackupPath) ?? fallback.ReadBackup();
+
+        static string ReadFrom(string file)
+        {
+            if (!File.Exists(file)) return null;
+            try
+            {
+                return MiniSqlite.TryReadDatabase(File.ReadAllBytes(file), out _, out string payload) ? payload : null;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[StoryBranch] Could not read SQLite save: {ex.Message}");
+                return null;
+            }
+        }
+
+        public void Write(string payload)
+        {
+            byte[] bytes;
+            try
+            {
+                bytes = MiniSqlite.WriteDatabase(SaveData.CurrentVersion, payload);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[StoryBranch] Save did not fit in a single SQLite page ({ex.Message}); falling back to JSON.");
+                fallback.Write(payload);
+                return;
+            }
+
+            string dir = Path.GetDirectoryName(path);
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+            File.WriteAllBytes(TempPath, bytes);
+            if (File.Exists(path))
+            {
+                File.Copy(path, BackupPath, true);
+                File.Delete(path);
+            }
+            File.Move(TempPath, path);
+            fallback.Delete(); // ya no hace falta el respaldo JSON si la escritura en SQLite tuvo éxito.
+        }
+
+        public void Delete()
+        {
+            foreach (var p in new[] { path, BackupPath, TempPath })
+                if (File.Exists(p)) File.Delete(p);
+            fallback.Delete();
         }
     }
 

@@ -28,6 +28,8 @@ namespace StoryBranch
         Button readAloudButton;
         int markedAnswer = -1;
         int markedChoice = -1;
+        string shuffledQuestionId;
+        List<int> answerOrder = new();
         Button dialogueHistory;
         Button dialogueGlossary;
         bool showTranscript;
@@ -226,9 +228,31 @@ namespace StoryBranch
             label.alignment = TextAlignmentOptions.Center;
         }
 
-        string AnswerLabel(string option, int index) =>
-            $"<color={Accent}><b>{(char)('A' + index)}</b></color>    {option}" +
-            (markedAnswer == index ? $"  <size=80%><color={Accent}>[Selected]</color></size>" : "");
+        /// <summary>Orden de presentación de las opciones de la pregunta (R-UX: antes la respuesta correcta
+        /// estaba casi siempre en el contenido fijada en la posición B; ahora se sortea una vez por pregunta
+        /// y se mantiene igual mientras dure, incluida la relectura, para no desorientar al jugador entre
+        /// intentos). El índice que recibe el motor (<see cref="StoryEngine.Answer"/>) sigue siendo el original
+        /// del contenido: solo cambia el orden en que se muestran y sus letras A/B/C/D.</summary>
+        List<int> AnswerOrder(QuestionData q)
+        {
+            if (shuffledQuestionId != q.id || answerOrder.Count != q.options.Count)
+            {
+                shuffledQuestionId = q.id;
+                answerOrder = Enumerable.Range(0, q.options.Count).ToList();
+                for (int i = answerOrder.Count - 1; i > 0; i--)
+                {
+                    int j = UnityEngine.Random.Range(0, i + 1);
+                    (answerOrder[i], answerOrder[j]) = (answerOrder[j], answerOrder[i]);
+                }
+            }
+            return answerOrder;
+        }
+
+        int DisplaySlotOf(QuestionData q, int optionIndex) => AnswerOrder(q).IndexOf(optionIndex);
+
+        string AnswerLabel(string option, int optionIndex, int displaySlot) =>
+            $"<color={Accent}><b>{(char)('A' + displaySlot)}</b></color>    {option}" +
+            (markedAnswer == optionIndex ? $"  <size=80%><color={Accent}>[Selected]</color></size>" : "");
 
         void MarkAnswer(int index)
         {
@@ -239,19 +263,21 @@ namespace StoryBranch
 
         void RefreshAnswerButtons()
         {
-            var options = session.Engine.CurrentQuestion.options;
-            for (int i = 0; i < options.Count; i++)
+            var q = session.Engine.CurrentQuestion;
+            var order = AnswerOrder(q);
+            for (int slot = 0; slot < order.Count; slot++)
             {
-                var choice = buttonColumn.GetChild(i);
+                int optIndex = order[slot];
+                var choice = buttonColumn.GetChild(slot);
                 var text = choice.GetComponentInChildren<TextMeshProUGUI>();
-                text.text = AnswerLabel(options[i], i);
-                choice.GetComponent<Image>().color = i == markedAnswer ? new Color(1f, .94f, .79f) : Color.white;
+                text.text = AnswerLabel(q.options[optIndex], optIndex, slot);
+                choice.GetComponent<Image>().color = optIndex == markedAnswer ? new Color(1f, .94f, .79f) : Color.white;
                 choice.GetComponent<LayoutElement>().minHeight = Mathf.Max(60, text.GetPreferredValues(text.text, buttonColumn.rect.width - 46, 0).y + 20);
             }
             confirmAnswer.interactable = markedAnswer >= 0;
             StylePrimary(confirmAnswer);
             confirmAnswer.GetComponentInChildren<TextMeshProUGUI>().text = markedAnswer < 0
-                ? "Choose an answer" : $"Confirm answer  {(char)('A' + markedAnswer)}  ›";
+                ? "Choose an answer" : $"Confirm answer  {(char)('A' + DisplaySlotOf(q, markedAnswer))}  ›";
         }
 
         void ConfirmSelection()

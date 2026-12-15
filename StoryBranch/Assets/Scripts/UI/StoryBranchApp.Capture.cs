@@ -201,11 +201,12 @@ namespace StoryBranch
                     yield return PadPress(GamepadButton.DpadDown);
                     Require(SelectedButtonIndex() == 1, "D-pad did not move focus to the second answer.");
                     yield return PadPress(GamepadButton.South);
-                    Require(markedAnswer == 1 && e.State == StoryStateId.Question, "A should mark an answer without applying it.");
+                    Require(markedAnswer == AnswerOrder(e.CurrentQuestion)[1] && e.State == StoryStateId.Question,
+                        "A should mark an answer without applying it.");
                     yield return PadPress(GamepadButton.Start);
 #else
                     e.Continue();
-                    MarkAnswer(1);
+                    MarkAnswer(AnswerOrder(e.CurrentQuestion)[1]);
                     PauseMenu();
 #endif
                     Require(!inStory && pauseScene != null, "Opening the menu did not pause the story.");
@@ -235,7 +236,8 @@ namespace StoryBranch
 #else
                     ResumeFromMenu();
 #endif
-                    Require(inStory && markedAnswer == 1 && SelectedButtonIndex() == 1, "The menu lost the selected answer or focus.");
+                    Require(inStory && markedAnswer == AnswerOrder(e.CurrentQuestion)[1] && SelectedButtonIndex() == 1,
+                        "The menu lost the selected answer or focus.");
                     yield return Shot("answer_selected");
 #if ENABLE_INPUT_SYSTEM
                     for (int i = 0; i < 3; i++) yield return KeyPress(Key.Tab);

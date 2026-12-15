@@ -23,7 +23,17 @@ namespace StoryBranch
         static readonly Color PanelColor = new(.13f, .105f, .16f, .86f);
         static readonly Color ButtonColor = new(.19f, .145f, .22f, .82f);
         static readonly Color ButtonSelected = new(.31f, .22f, .34f, .94f);
-        const string Accent = "#F2B494";
+        const string DefaultAccent = "#F2B494";
+        /// <summary>Dirección gráfica: cada episodio tiene su propio tono de acento (plan-equipo.md, semana 2).
+        /// E1 cálido (nostalgia), E2 frío (vínculo digital), E3 verdoso (puntuación social).</summary>
+        static readonly Dictionary<string, string> EpisodeAccents = new()
+        {
+            ["e1"] = "#F2B494",
+            ["e2"] = "#8FC7E8",
+            ["e3"] = "#9FE0B8"
+        };
+        /// <summary>Color de acento activo. Cambia con el episodio en curso; fuera de una partida usa el tono por defecto.</summary>
+        string Accent => EpisodeAccents.TryGetValue(session?.Engine?.Episode?.id ?? string.Empty, out var hex) ? hex : DefaultAccent;
         const string Muted = "#E4D4E1";
         const string Good = "#BCE8B2";
         const string Bad = "#FFC0AB";
@@ -188,7 +198,9 @@ namespace StoryBranch
                 case StoryStateId.Question:
                 {
                     var q = e.CurrentQuestion;
-                    var buttons = q.options.Select((opt, i) => (AnswerLabel(opt, i), (Action)(() => MarkAnswer(i)))).ToList();
+                    var order = AnswerOrder(q);
+                    var buttons = order.Select((optIndex, slot) =>
+                        (AnswerLabel(q.options[optIndex], optIndex, slot), (Action)(() => MarkAnswer(optIndex)))).ToList();
                     string attempt = e.AttemptsOnCurrentQuestion > 0 ? " · Last try" : "";
                     Render("", $"<size=76%><color={Accent}>READING QUESTION  /  {q.level}{attempt}</color></size>\n<b>{q.prompt}</b>",
                         buttons, PauseMenu, cinematic: true, sceneNode: e.CurrentNode.id);
@@ -261,9 +273,9 @@ namespace StoryBranch
             var sb = new StringBuilder();
             if (f.Correct) sb.AppendLine($"<color={Good}><b>Correct.</b></color>");
             else if (f.MustReread) sb.AppendLine($"<color={Accent}><b>Not quite.</b></color> Read the scene again with the question in mind:\n\n<i>{q.prompt}</i>");
-            else sb.AppendLine($"<color={Bad}><b>Incorrect.</b></color> The answer was {(char)('A' + q.correct)}) {q.options[q.correct]}");
+            else sb.AppendLine($"<color={Bad}><b>Incorrect.</b></color> The answer was {(char)('A' + DisplaySlotOf(q, q.correct))}) {q.options[q.correct]}");
 
-            sb.AppendLine($"<size=82%><color={Muted}>Your answer · {(char)('A' + f.Chosen)}</color></size> {q.options[f.Chosen]}");
+            sb.AppendLine($"<size=82%><color={Muted}>Your answer · {(char)('A' + DisplaySlotOf(q, f.Chosen))}</color></size> {q.options[f.Chosen]}");
             if (f.Correct)
                 sb.AppendLine($"<size=80%><color={Good}>+{(f.FinalOutcome == AnswerOutcome.FirstTry ? GlossaryService.PointsFirstTry : GlossaryService.PointsAfterReread)} reading points</color></size>");
             if (f.ShowExplanation)
@@ -339,17 +351,37 @@ namespace StoryBranch
         void StartReadAloud()
         {
             StopReadAloud();
-            readAlong = StartCoroutine(ReadAloudRoutine(session.Engine.CurrentText, session.Data.options.speechRate));
+            var options = session.Data.options;
+            readAlong = StartCoroutine(ReadAloudRoutine(session.Engine.CurrentText, options.speechRate, options.speechVolume));
             if (readAloudButton.gameObject.activeSelf) SetReadAloudLabel("Stop audio");
         }
 
-        IEnumerator ReadAloudRoutine(string text, float rate)
+        IEnumerator ReadAloudRoutine(string text, float rate, float volume)
         {
-            speech.Speak(text, rate);
-            foreach (var cue in ReadAlong.Build(text, rate))
+            speech.Speak(text, rate, volume);
+            if (speech.HasWordEvents)
             {
-                bodyText.text = ReadAlong.Highlight(text, cue.Start, cue.Length, MarkReading);
-                yield return new WaitForSecondsRealtime(cue.Duration);
+                // Sincronía real (R9): la propia voz reporta qué palabra está narrando.
+                bool done = false;
+                while (!done)
+                {
+                    while (speech.TryDequeueEvent(out int pos, out int len))
+                    {
+                        if (pos < 0) { done = true; break; }
+                        if (ReadAlong.FindWordAt(text, Math.Min(pos, text.Length - 1), out int start, out int wlen))
+                            bodyText.text = ReadAlong.Highlight(text, start, wlen, MarkReading);
+                    }
+                    if (!done) yield return null;
+                }
+            }
+            else
+            {
+                // Sin eventos reales de la voz (Linux, macOS o sin voz instalada): ritmo estimado.
+                foreach (var cue in ReadAlong.Build(text, rate))
+                {
+                    bodyText.text = ReadAlong.Highlight(text, cue.Start, cue.Length, MarkReading);
+                    yield return new WaitForSecondsRealtime(cue.Duration);
+                }
             }
             readAlong = null;
             SetReadAloudLabel("Read aloud");
@@ -456,7 +488,7 @@ namespace StoryBranch
             Stretch(headerText.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(60, -110), new Vector2(-60, -30));
             headerText.alignment = TextAlignmentOptions.Left;
 
-            var bodyPanel = Panel(root, "Body", PanelColor);
+            var bodyPanel = Panel(root, "Body", PanelColor, rounded: true);
             storyBodyPanel = bodyPanel;
             Stretch(bodyPanel, new Vector2(0, 0), new Vector2(0.62f, 1), new Vector2(60, 110), new Vector2(-20, -130));
             bodyScroll = bodyPanel.gameObject.AddComponent<ScrollRect>();
@@ -500,7 +532,7 @@ namespace StoryBranch
 
             BuildSceneActions(root);
 
-            var toast = Panel(root, "Toast", PanelColor);
+            var toast = Panel(root, "Toast", PanelColor, rounded: true);
             Stretch(toast, new Vector2(.66f, 0), new Vector2(1, 0), new Vector2(8, 125), new Vector2(-44, 208));
             toastPanel = toast.gameObject;
             toast.GetComponent<Image>().raycastTarget = false;
@@ -552,12 +584,49 @@ namespace StoryBranch
             return button;
         }
 
-        static RectTransform Panel(Transform parent, string name, Color color)
+        static RectTransform Panel(Transform parent, string name, Color color, bool rounded = false)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
-            go.GetComponent<Image>().color = color;
+            var image = go.GetComponent<Image>();
+            image.color = color;
+            if (rounded)
+            {
+                image.sprite = RoundedPanelSprite();
+                image.type = Image.Type.Sliced;
+            }
             return go.GetComponent<RectTransform>();
+        }
+
+        static Sprite roundedPanelSprite;
+
+        /// <summary>Dirección gráfica: esquinas suaves para los paneles principales (lectura, cuadro de diálogo
+        /// emergente), generadas en código para no depender de ningún archivo de arte adicional.
+        /// No se usa en botones ni tarjetas que ya llevan un borde propio (<see cref="FrameBorder"/>),
+        /// para no mezclar un marco recto con una esquina redonda.</summary>
+        static Sprite RoundedPanelSprite()
+        {
+            if (roundedPanelSprite != null) return roundedPanelSprite;
+            const int size = 64;
+            const float radius = 20f;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            var pixels = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float fx = x + .5f, fy = y + .5f;
+                float dx = fx < radius ? radius - fx : (fx > size - radius ? fx - (size - radius) : 0f);
+                float dy = fy < radius ? radius - fy : (fy > size - radius ? fy - (size - radius) : 0f);
+                float alpha = dx == 0f || dy == 0f ? 1f : Mathf.Clamp01(radius - Mathf.Sqrt(dx * dx + dy * dy) + 1f);
+                pixels[y * size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(alpha * 255f));
+            }
+            tex.SetPixels32(pixels);
+            tex.Apply(false, true);
+            const float border = radius + 4;
+            roundedPanelSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(.5f, .5f), 100f, 0,
+                SpriteMeshType.FullRect, new Vector4(border, border, border, border));
+            roundedPanelSprite.name = "StoryBranchRoundedPanel";
+            return roundedPanelSprite;
         }
 
         static TextMeshProUGUI Label(Transform parent, string name, float size)

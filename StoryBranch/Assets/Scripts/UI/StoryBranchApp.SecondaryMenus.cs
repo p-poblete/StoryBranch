@@ -518,6 +518,14 @@ namespace StoryBranch
                 session.Save();
             });
             SettingRule(reading, 332);
+            var volumeValue = SettingText(reading, $"Voice volume\n{options.speechVolume * 100:0}%", 343, 22, .40f);
+            AddOptionsSlider(reading, "Voice volume", 350, Mathf.RoundToInt(options.speechVolume / .25f), 4, step =>
+            {
+                options.speechVolume = step * .25f;
+                volumeValue.text = $"Voice volume\n{options.speechVolume * 100:0}%";
+                session.Save();
+            });
+            SettingRule(reading, 422);
 
             SettingText(data, "Manage story progress and reading profile.", 87, 23);
             SettingText(data, "Erase all progress", 158, 23, .60f);
