@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoryBranch · Maqueta de interfaz (dirección A + B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060608; --panel:#0e0e12; --ink:#ebe7de; --mute:#8b877e; --dim:#5d5a52;
+  --line:rgba(235,231,222,.09);
+  --e1:#f2a93b; --e2:#ff8f9e; --e3:#33c18c; --ok:#7fc8a9; --bad:#e86f5c;
+  --serif:"Newsreader",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#17171b;color:var(--ink);font-family:var(--sans);display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- Barra de la maqueta (fuera del juego) ---------- */
+.toolbar{display:flex;align-items:center;gap:16px;padding:10px 18px;border-bottom:1px solid #26262c;flex-wrap:wrap}
+.toolbar h1{font:500 13px var(--mono);letter-spacing:.06em;color:#bdb9b0;margin-right:auto}
+.toolbar h1 b{color:var(--e1);font-weight:500}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{font:12px var(--mono);padding:6px 10px;border-radius:6px;color:#9d998f;border:1px solid transparent}
+.tabs button:hover{color:var(--ink);border-color:#33333a}
+.tabs button[aria-current="true"]{color:#111;background:var(--ink)}
+.toggle-notes{font:12px var(--mono);color:#9d998f;padding:6px 10px;border:1px solid #33333a;border-radius:6px}
+
+.workspace{flex:1;display:flex;gap:20px;padding:20px;min-height:0}
+.stage{flex:1;display:grid;place-items:center;min-width:0}
+.notes{width:320px;flex:none;background:#101014;border:1px solid #26262c;border-radius:10px;padding:20px;overflow:auto;font-size:14px;line-height:1.55;color:#c9c5bb}
+.notes h2{font:600 15px var(--sans);color:var(--ink);margin-bottom:10px}
+.notes p{margin-bottom:10px}
+.notes ul{padding-left:18px;margin-bottom:10px}
+.notes li{margin-bottom:6px}
+.notes code{font:12px var(--mono);color:var(--e1)}
+.notes .req{display:inline-block;font:11px var(--mono);border:1px solid #3a3a42;border-radius:4px;padding:1px 6px;margin:0 4px 4px 0;color:#bdb9b0}
+.notes .keys{margin-top:18px;padding-top:12px;border-top:1px solid #26262c;font:12px var(--mono);color:#7c7970}
+body.no-notes .notes{display:none}
+@media (max-width:900px){.workspace{flex-direction:column}.notes{width:auto}}
+
+/* ---------- Marco del juego 16:9 ---------- */
+.game{
+  --acc:var(--e1);
+  width:min(100%, calc((100vh - 110px) * 16 / 9)); aspect-ratio:16/9;
+  background:var(--bg); position:relative; overflow:hidden; border-radius:6px;
+  container-type:inline-size; box-shadow:0 30px 80px rgba(0,0,0,.6);
+  font-size:1.25cqw;
+}
+.game[data-ep="2"]{--acc:var(--e2)}
+.game[data-ep="3"]{--acc:var(--e3)}
+.game::after{ /* grano de película */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.screen{position:absolute;inset:0;display:none}
+.screen.active{display:block;animation:fade .6s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(.8cqw)}to{opacity:1;transform:none}}
+
+.mono{font-family:var(--mono)}
+.label{font:500 .92cqw var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.acc{color:var(--acc)}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:2.2cqw 3cqw;z-index:3}
+.hud .where .ep{font:500 .9cqw var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.hud .where .scene{font:400 1.5cqw var(--serif);font-style:italic;margin-top:.3cqw;color:#cfcac0}
+.stats{display:flex;gap:2.4cqw;align-items:flex-end}
+.stat{display:flex;flex-direction:column;gap:.45cqw;align-items:flex-end}
+.stat .lbl{font:500 .88cqw var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.stat .num{font:500 2.4cqw/1 var(--mono);color:var(--acc);font-variant-numeric:tabular-nums}
+.stat .num.big{font-size:3.4cqw}
+.ticks{display:flex;gap:.25cqw}
+.ticks i{width:.55cqw;height:1.3cqw;background:var(--dim);border-radius:1px}
+.ticks i.on{background:var(--ink)}
+.stat.hidden-var .num{color:var(--dim)}
+
+.bar{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;gap:1.6cqw;padding:1.8cqw 3cqw;z-index:3}
+.bar .tool{font:500 .9cqw var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:.5cqw .2cqw;border-bottom:1px solid transparent}
+.bar .tool:hover,.bar .tool.on{color:var(--ink);border-color:var(--acc)}
+.seg{display:flex;border:1px solid var(--line);border-radius:.4cqw;overflow:hidden}
+.seg button{font:500 .8cqw var(--mono);padding:.4cqw .8cqw;color:var(--mute)}
+.seg button.on{background:var(--ink);color:#111}
+.bar .spacer{flex:1}
+.next{font:500 .95cqw var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding:.8cqw 1.6cqw;border:1px solid var(--acc);border-radius:.3cqw;display:inline-flex;gap:.8cqw;align-items:center}
+.next:hover{background:var(--acc);color:#111}
+
+/* ---------- Texto narrativo ---------- */
+.story{position:absolute;left:9cqw;top:9.5cqw;width:46cqw;font:400 1.62cqw/1.62 var(--serif);color:#e4dfd5}
+.story p{margin-bottom:1.15cqw;animation:rise .8s ease both}
+.story p:nth-child(2){animation-delay:.5s}.story p:nth-child(3){animation-delay:1s}.story p:nth-child(4){animation-delay:1.5s}
+.story .q{font-style:italic;color:var(--acc)}
+.story .lead{font:500 .85cqw var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.g{border-bottom:1px dotted #8b877e;cursor:help}
+.g:hover{color:#fff;border-bottom-style:solid}
+.sig{cursor:pointer;transition:color .3s,text-shadow .3s}
+.sig:hover{color:#fff;text-shadow:0 0 .8cqw rgba(255,255,255,.35)}
+.sig.found{color:var(--acc);border-bottom:1px solid var(--acc)}
+.brand{font-family:var(--mono);font-size:.88em;color:var(--acc)}
+.story.reading p{opacity:.28;transition:opacity .4s}
+.story.reading p.now{opacity:1}
+
+/* popover del glosario */
+.pop{position:absolute;z-index:6;width:22cqw;background:#121217;border:1px solid #2c2c33;border-radius:.6cqw;padding:1.2cqw 1.3cqw;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.6);display:none}
+.pop.show{display:block;animation:rise .25s ease both}
+.pop .w{font:500 1.35cqw var(--serif)}
+.pop .lv{float:right;font:500 .7cqw var(--mono);color:var(--mute);border:1px solid var(--line);padding:.15cqw .4cqw;border-radius:.2cqw}
+.pop .def{font-size:1cqw;line-height:1.5;color:#cfcac0;margin:.6cqw 0}
+.pop .tr{font:.9cqw var(--mono);color:var(--mute)}
+.pop .tr b{color:var(--ink);font-weight:500}
+.pop .cost{margin-top:.7cqw;padding-top:.6cqw;border-top:1px solid var(--line);font:.75cqw var(--mono);color:var(--mute)}
+
+.toast{position:absolute;top:2.2cqw;left:50%;transform:translateX(-50%);z-index:7;background:#121217;border:1px solid var(--acc);border-radius:10cqw;padding:.7cqw 1.6cqw;font:500 .85cqw var(--mono);letter-spacing:.06em;display:none;white-space:nowrap}
+.toast.show{display:block;animation:rise .3s ease both}
+
+/* ---------- Teléfono (elemento B) ---------- */
+.phone{position:absolute;right:7cqw;top:9cqw;width:22cqw;height:40cqw;border:1px solid #2a2a30;border-radius:2.6cqw;background:linear-gradient(#0c0c10,#09090c);padding:1.6cqw 1.3cqw;box-shadow:0 2cqw 4cqw rgba(0,0,0,.5)}
+.phone .notch{width:6cqw;height:1cqw;background:#000;border-radius:1cqw;margin:0 auto 1.6cqw}
+.phone .clock{text-align:center;font:300 3.6cqw/1 var(--sans);color:#d9d4ca;letter-spacing:-.02em}
+.phone .date{text-align:center;font:.8cqw var(--mono);color:var(--mute);margin:.5cqw 0 2cqw}
+.notif{background:rgba(235,231,222,.07);border:1px solid var(--line);border-radius:1.1cqw;padding:1cqw 1.1cqw;margin-bottom:.8cqw;animation:rise .6s ease both}
+.notif .top{display:flex;justify-content:space-between;font:.7cqw var(--mono);color:var(--mute);margin-bottom:.4cqw;letter-spacing:.06em;text-transform:uppercase}
+.notif .msg{font:400 1.02cqw/1.4 var(--sans)}
+.notif.app{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.notif.app .top span:first-child{color:var(--acc)}
+.appicon{display:inline-block;width:.9cqw;height:.9cqw;border-radius:.25cqw;background:var(--acc);vertical-align:-.1cqw;margin-right:.4cqw}
+
+/* ---------- Pantalla 1: menú ---------- */
+.menu{padding:6cqw 7cqw}
+.menu .eyebrow{font:500 .85cqw var(--mono);letter-spacing:.3em;color:var(--mute)}
+.menu h2{font:500 7.2cqw/1 var(--sans);letter-spacing:.38em;margin:1.2cqw 0 1cqw;text-indent:-.05em}
+.menu .sub{font:italic 400 1.6cqw var(--serif);color:#bdb8ae}
+.eps{position:absolute;left:7cqw;bottom:9cqw;width:54cqw;border-top:1px solid var(--line)}
+.epr{display:grid;grid-template-columns:4cqw 1fr auto;align-items:baseline;padding:1.3cqw 0;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .3s}
+.epr:hover{padding-left:1cqw}
+.epr .n{font:500 1cqw var(--mono);color:var(--c)}
+.epr .t{font:400 2.2cqw var(--serif)}
+.epr .t small{display:block;font:.8cqw var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:.3cqw}
+.epr .s{font:.8cqw var(--mono);color:var(--mute);text-align:right}
+.epr .s b{color:var(--c);font-weight:500}
+.side{position:absolute;right:7cqw;bottom:9cqw;width:22cqw;text-align:right;display:flex;flex-direction:column;gap:1.4cqw;align-items:flex-end}
+.side .cont{border:1px solid var(--e1);padding:1.1cqw 1.4cqw;border-radius:.3cqw;text-align:left;width:100%}
+.side .cont .label{color:var(--e1)}
+.side .cont div:last-child{font:italic 1.3cqw var(--serif);margin-top:.4cqw}
+.side .links{display:flex;gap:1.6cqw}
+.side .links span{font:.8cqw var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.side .links b{color:var(--ink);font-weight:500}
+.foot{position:absolute;left:7cqw;bottom:3.4cqw;font:.72cqw var(--mono);color:var(--dim);letter-spacing:.1em}
+
+/* ---------- Pantalla 2: apertura ---------- */
+.cold.active{display:grid;place-items:center}
+.cold .lock{width:30cqw;text-align:center}
+.cold .clock{font:300 7cqw/1 var(--sans);color:#d9d4ca;letter-spacing:-.03em}
+.cold .date{font:.9cqw var(--mono);color:var(--mute);margin:.8cqw 0 3cqw;letter-spacing:.1em}
+.cold .notif{text-align:left;animation-delay:1.2s}
+.cold .notif .msg{font-size:1.3cqw}
+.cold .hint{margin-top:3cqw;font:.8cqw var(--mono);letter-spacing:.2em;color:var(--dim);animation:fade 1s 2.6s both}
+.titlecard{position:absolute;left:0;right:0;bottom:6cqw;text-align:center;font:500 1cqw var(--mono);letter-spacing:.5em;color:var(--acc);animation:fade 1.4s 2s both}
+
+/* ---------- Pantalla 4: pregunta ---------- */
+.qwrap{position:absolute;left:9cqw;right:9cqw;top:10cqw}
+.qwrap .kind{display:flex;gap:1cqw;align-items:center;margin-bottom:1.4cqw}
+.chip{font:500 .75cqw var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:.25cqw .7cqw;border-radius:.3cqw;color:var(--mute)}
+.chip.acc{border-color:var(--acc);color:var(--acc)}
+.qwrap h3{font:400 2.4cqw/1.3 var(--serif);max-width:60cqw;margin-bottom:2.4cqw}
+.opts{display:grid;gap:.8cqw;max-width:64cqw}
+.opt{display:grid;grid-template-columns:3cqw 1fr;align-items:baseline;text-align:left;padding:1.05cqw 1.3cqw;border:1px solid var(--line);border-radius:.4cqw;font:1.15cqw/1.45 var(--sans);transition:border-color .2s,background .2s}
+.opt:hover{border-color:#5b5850;background:rgba(255,255,255,.02)}
+.opt .k{font:500 .9cqw var(--mono);color:var(--mute)}
+.opt.right{border-color:var(--ok);background:rgba(127,200,169,.07)}
+.opt.wrong{border-color:var(--bad);background:rgba(232,111,92,.06);animation:shake .35s}
+.opt.faded{opacity:.35}
+@keyframes shake{25%{transform:translateX(-.3cqw)}75%{transform:translateX(.3cqw)}}
+.fb{position:absolute;right:9cqw;top:21cqw;width:20cqw;display:none}
+.fb.show{display:block;animation:rise .4s ease both}
+.fb .ttl{font:500 1.6cqw var(--serif);margin-bottom:.6cqw}
+.fb.ok .ttl{color:var(--ok)} .fb.no .ttl{color:var(--bad)}
+.fb p{font-size:1cqw;line-height:1.55;color:#cfcac0;margin-bottom:1cqw}
+.fb blockquote{font:italic 1.15cqw/1.5 var(--serif);border-left:2px solid var(--acc);padding-left:1cqw;margin-bottom:1.2cqw}
+.fb blockquote mark{background:color-mix(in srgb,var(--acc) 25%,transparent);color:var(--ink)}
+
+/* ---------- Pantalla 5: decisión ---------- */
+.dim-text{position:absolute;left:9cqw;top:9.5cqw;width:46cqw;font:1.62cqw/1.62 var(--serif);color:#e4dfd5;opacity:.22;filter:blur(.05cqw)}
+.choices{position:absolute;left:9cqw;bottom:9cqw;width:58cqw}
+.choices .label{margin-bottom:1.2cqw}
+.choice{display:flex;align-items:baseline;gap:1.6cqw;width:100%;text-align:left;padding:1.3cqw 0;border-top:1px solid var(--line);font:400 2.3cqw var(--serif);color:#d8d3c9;transition:color .25s,padding .25s}
+.choice:last-child{border-bottom:1px solid var(--line)}
+.choice .k{font:500 .9cqw var(--mono);color:var(--mute)}
+.choice:hover{color:#fff;padding-left:1cqw}
+.choice:hover .k{color:var(--acc)}
+.choice.locked{color:var(--dim);cursor:not-allowed}
+.choice.locked:hover{padding-left:0;color:var(--dim)}
+.choice .why{margin-left:auto;font:.75cqw var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+
+/* ---------- Pantalla 6: registro ---------- */
+.drawer{position:absolute;right:0;top:0;bottom:0;width:38cqw;background:var(--panel);border-left:1px solid var(--line);padding:3cqw 3cqw;z-index:5;animation:slide .45s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+.drawer h3{font:400 2.2cqw var(--serif);margin:.6cqw 0 2cqw}
+.log{border-left:1px solid var(--line);margin-left:.4cqw}
+.log li{list-style:none;position:relative;padding:0 0 1.5cqw 2cqw}
+.log li::before{content:"";position:absolute;left:-.4cqw;top:.45cqw;width:.8cqw;height:.8cqw;border-radius:50%;background:var(--bg);border:1px solid var(--mute)}
+.log li.key::before{background:var(--acc);border-color:var(--acc)}
+.log .d{font:.72cqw var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.log .c{font:1.25cqw var(--serif);margin:.2cqw 0}
+.log .e{font:.78cqw var(--mono);color:var(--acc)}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:4}
+
+/* ---------- Pantalla 7: final ---------- */
+.ending.active{display:grid;place-items:center}.ending{text-align:center}
+.ending .inner{width:60cqw}
+.ending .tone{font:500 .85cqw var(--mono);letter-spacing:.3em;color:var(--bad);text-transform:uppercase}
+.ending h2{font:500 5.2cqw/1 var(--sans);letter-spacing:.2em;margin:1.6cqw 0;text-transform:uppercase}
+.ending .sum{font:italic 1.7cqw/1.5 var(--serif);color:#cfcac0}
+.ending .last{margin:3.4cqw 0;font:500 1.4cqw var(--mono);color:var(--acc);letter-spacing:.06em;animation:fade 2s 1.2s both}
+.ending .row{display:flex;justify-content:center;gap:4cqw;border-top:1px solid var(--line);padding-top:2cqw}
+.ending .row div{display:flex;flex-direction:column;gap:.4cqw}
+.ending .row b{font:500 2cqw var(--mono);font-variant-numeric:tabular-nums}
+.achv{position:absolute;right:3cqw;bottom:3cqw;display:flex;gap:1cqw;align-items:center;background:#121217;border:1px solid var(--line);padding:1cqw 1.3cqw;border-radius:.5cqw;animation:rise .5s 2.2s both}
+.achv .ic{width:2.4cqw;height:2.4cqw;border-radius:50%;border:1px solid var(--acc);display:grid;place-items:center;font:1.1cqw var(--mono);color:var(--acc)}
+.achv .t{font:500 1cqw var(--sans)} .achv .s{font:.75cqw var(--mono);color:var(--mute)}
+
+/* ---------- E2: chat de Sol ---------- */
+.chat{position:absolute;right:7cqw;top:8cqw;width:26cqw;height:44cqw;border:1px solid #2a2a30;border-radius:2.6cqw;background:#0b0a0c;display:flex;flex-direction:column;overflow:hidden}
+.chat header{padding:1.4cqw 1.6cqw;border-bottom:1px solid var(--line);display:flex;gap:.9cqw;align-items:center}
+.sol-av{width:2.6cqw;height:2.6cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd2b8,var(--e2) 55%,#8d3b55);box-shadow:0 0 1.6cqw rgba(255,143,158,.45);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 2.6cqw rgba(255,143,158,.7)}}
+.chat header b{font:500 1.1cqw var(--sans);display:block}
+.chat header span{font:.7cqw var(--mono);color:var(--e2)}
+.msgs{flex:1;padding:1.4cqw;display:flex;flex-direction:column;gap:.8cqw;justify-content:flex-end}
+.bub{max-width:80%;padding:.8cqw 1.1cqw;border-radius:1.2cqw;font:1cqw/1.45 var(--sans);animation:rise .5s ease both}
+.bub.in{background:#1d1418;border:1px solid rgba(255,143,158,.25);border-bottom-left-radius:.3cqw}
+.bub.out{align-self:flex-end;background:#1b1b20;border-bottom-right-radius:.3cqw;color:#bdb8ae}
+.bub:nth-child(2){animation-delay:.6s}.bub:nth-child(3){animation-delay:1.2s}
+.typing{font:.75cqw var(--mono);color:var(--e2);padding:0 1.6cqw 1.2cqw;animation:fade 1s 1.8s both}
+
+/* ---------- E3: puntuación Aval ---------- */
+.aval{position:absolute;right:7cqw;top:8.5cqw;width:26cqw}
+.aval .halo{text-align:center;padding:2cqw 0 2.4cqw;border:1px solid rgba(51,193,140,.3);border-radius:.4cqw;background:linear-gradient(180deg,rgba(51,193,140,.08),transparent)}
+.aval .score{font:500 7cqw/1 var(--mono);color:var(--e3);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.aval .need{font:.8cqw var(--mono);color:var(--mute);margin-top:.8cqw;letter-spacing:.08em}
+.aval .need b{color:var(--ink);font-weight:500}
+.prog{height:.3cqw;background:var(--dim);margin:1.4cqw 2.4cqw 0;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:87.5%;background:var(--e3)}
+.prog em{position:absolute;left:97.5%;top:-.6cqw;bottom:-.6cqw;width:1px;background:var(--ink)}
+.peers{margin-top:1.2cqw;border-top:1px solid var(--line)}
+.peer{display:flex;justify-content:space-between;align-items:center;padding:1cqw 0;border-bottom:1px solid var(--line);font:1.05cqw var(--sans)}
+.peer span:last-child{font:500 1.1cqw var(--mono)}
+.peer .lo{color:var(--bad)}
+.advisor{margin-top:1.2cqw;font:.9cqw/1.5 var(--mono);color:#9ccfb8;background:rgba(51,193,140,.06);border:1px solid rgba(51,193,140,.2);padding:1cqw 1.2cqw;border-radius:.3cqw}
+.advisor b{display:block;font-weight:500;color:var(--e3);font-size:.72cqw;letter-spacing:.14em;margin-bottom:.4cqw}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <h1>StoryBranch · Maqueta <b>A + B</b> · pantalla negra con teléfono</h1>
+  <nav class="tabs" id="tabs"></nav>
+  <button class="toggle-notes" id="toggleNotes">Notas [N]</button>
+</div>
+
+<div class="workspace">
+  <div class="stage">
+    <div class="game" id="game" data-ep="1">
+
+      <!-- 1 · MENÚ -->
+      <section class="screen menu" data-id="menu" data-ep="1" data-name="Menú">
+        <div class="eyebrow">A SEASON IN THREE EPISODES</div>
+        <h2>REFLECTIONS</h2>
+        <div class="sub">Los Angeles, 2030–2032. Every mirror gives you back a little less.</div>
+        <div class="eps">
+          <div class="epr" style="--c:var(--e1)" data-go="cold"><span class="n">01</span><span class="t">The Yesterday Room<small>2030 · Boyle Heights · The past</small></span><span class="s">Endings <b>1</b>/3</span></div>
+          <div class="epr" style="--c:var(--e2)" data-go="e2"><span class="n">02</span><span class="t">My Other Half<small>2031 · East Hollywood · Love</small></span><span class="s">Endings <b>0</b>/3</span></div>
+          <div class="epr" style="--c:var(--e3)" data-go="e3"><span class="n">03</span><span class="t">Aval<small>2032 · Highland Park · Other people’s eyes</small></span><span class="s">Endings <b>0</b>/3</span></div>
+        </div>
+        <div class="side">
+          <button class="cont" data-go="read"><div class="label">Continue · Episode 1</div><div>Monday · Waiting room</div></button>
+          <div class="links"><span>Endings <b>1/9</b></span><span>Achievements <b>4/19</b></span><span>Settings</span></div>
+        </div>
+        <div class="foot">CHANNEL 7 NEWS · THE COUNTY IS STUDYING A PILOT PROGRAM FOR CITIZEN RATINGS</div>
+      </section>
+
+      <!-- 2 · APERTURA EN FRÍO -->
+      <section class="screen cold" data-id="cold" data-ep="1" data-name="Apertura">
+        <div class="lock">
+          <div class="clock">11:42</div>
+          <div class="date">MONDAY · MARCH 4, 2030</div>
+          <div class="notif"><div class="top"><span>Unknown number</span><span>now</span></div>
+            <div class="msg">“Five years ago today. Shall we go back to that room?”</div></div>
+          <div class="hint">TAP TO OPEN</div>
+        </div>
+        <div class="titlecard">THE YESTERDAY ROOM</div>
+      </section>
+
+      <!-- 3 · LECTURA -->
+      <section class="screen" data-id="read" data-ep="1" data-name="Lectura">
+        <div class="hud">
+          <div class="where"><div class="ep">Episode 1 · The Yesterday Room</div><div class="scene">Monday · Waiting room</div></div>
+          <div class="stats">
+            <div class="stat"><span class="lbl">Elena’s trust</span><span class="ticks" data-v="0"></span></div>
+            <div class="stat"><span class="lbl">Nostalgia</span><span class="ticks" data-v="0"></span></div>
+            <div class="stat"><span class="lbl">Lost memories</span><span class="num big">00</span></div>
+          </div>
+        </div>
+        <div class="story" id="story"></div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="clock">11:44</div>
+          <div class="date">MONDAY · MARCH 4</div>
+          <div class="notif"><div class="top"><span>Unknown number</span><span>2m</span></div><div class="msg">“Five years ago today. Shall we go back to that room?”</div></div>
+          <div class="notif app" style="animation-delay:1.6s"><div class="top"><span><i class="appicon"></i>Yesterday</span><span>now</span></div><div class="msg">Kairos Labs · Your free demo is ready. Relive one afternoon.</div></div>
+        </div>
+        <div class="bar">
+          <div class="seg" id="lvl"><button class="on" data-l="B1">B1</button><button data-l="B2">B2</button></div>
+          <button class="tool" id="aloud">▶ Read aloud</button>
+          <button class="tool" data-go="log">Log</button>
+          <button class="tool" data-go="menu">Menu</button>
+          <span class="spacer"></span>
+          <button class="next" data-go="question">Continue <span>→</span></button>
+        </div>
+        <div class="pop" id="pop"></div>
+        <div class="toast" id="toast">◆ Hidden signal 1 / 5 · Channel 7 News</div>
+      </section>
+
+      <!-- 4 · PREGUNTA -->
+      <section class="screen" data-id="question" data-ep="1" data-name="Pregunta">
+        <div class="hud">
+          <div class="where"><div class="ep">Check your reading</div><div class="scene">Monday · Waiting room</div></div>
+          <div class="stats"><div class="stat"><span class="lbl">Reading score</span><span class="num">120</span></div></div>
+        </div>
+        <div class="qwrap">
+          <div class="kind"><span class="chip acc">Literal</span><span class="chip">B1</span><span class="chip">1 of 10</span></div>
+          <h3>Why are you in the waiting room this Monday?</h3>
+          <div class="opts" id="opts">
+            <button class="opt"><span class="k">A</span>Because you are going into surgery: it is your third heart operation.</button>
+            <button class="opt" data-ok><span class="k">B</span>Because your mother is having her third heart surgery, and Elena lands on Thursday from Chicago.</button>
+            <button class="opt"><span class="k">C</span>Because Elena is already with you: she arrived from Chicago last night.</button>
+            <button class="opt"><span class="k">D</span>Because you are taking your nephew Diego to see a doctor.</button>
+          </div>
+        </div>
+        <div class="fb no" id="fbNo">
+          <div class="ttl">Not quite.</div>
+          <p>Read this part again. The answer is in the text:</p>
+          <blockquote>“your mother has just gone into the <mark>operating room. It is her third heart surgery.</mark>”</blockquote>
+          <button class="next" data-go="read">Reread ↺</button>
+        </div>
+        <div class="fb ok" id="fbOk">
+          <div class="ttl">Right.</div>
+          <p>The week starts with your mother’s third heart surgery. Elena is still in Chicago: her flight lands on Thursday.</p>
+          <button class="next" data-go="choice">Continue →</button>
+        </div>
+      </section>
+
+      <!-- 5 · DECISIÓN -->
+      <section class="screen" data-id="choice" data-ep="1" data-name="Decisión">
+        <div class="hud">
+          <div class="where"><div class="ep">Episode 1 · The Yesterday Room</div><div class="scene">Monday · Waiting room</div></div>
+          <div class="stats">
+            <div class="stat"><span class="lbl">Elena’s trust</span><span class="ticks" data-v="0"></span></div>
+            <div class="stat"><span class="lbl">Nostalgia</span><span class="ticks" data-v="0"></span></div>
+            <div class="stat"><span class="lbl">Lost memories</span><span class="num big">00</span></div>
+          </div>
+        </div>
+        <div class="dim-text">There is a new app on your phone: Yesterday, by Kairos Labs. It offers you a free demo.</div>
+        <div class="choices">
+          <div class="label acc">What do you do?</div>
+          <button class="choice" data-go="log"><span class="k">1</span>Open Yesterday in the waiting room</button>
+          <button class="choice" data-go="log"><span class="k">2</span>Leave it waiting</button>
+          <button class="choice locked"><span class="k">3</span>Delete Yesterday<span class="why">Locked · you misread the warning (E1-08)</span></button>
+        </div>
+      </section>
+
+      <!-- 6 · REGISTRO -->
+      <section class="screen" data-id="log" data-ep="1" data-name="Registro">
+        <div class="dim-text" style="opacity:.5">You get a notification.<br><br>“Five years ago today. Shall we go back to that room?”</div>
+        <div class="shade"></div>
+        <aside class="drawer">
+          <div class="label">Decision log</div>
+          <h3>Your week so far</h3>
+          <ul class="log">
+            <li><div class="d">Monday · Waiting room</div><div class="c">Opened Yesterday in the waiting room</div><div class="e">Nostalgia 1</div></li>
+            <li><div class="d">Monday night · Living room</div><div class="c">Adjusted the first detail</div><div class="e">Nostalgia +2 · Lost memories +1</div></li>
+            <li><div class="d">Tuesday · The hallway</div><div class="c">Talked with your neighbor</div><div class="e">Elena’s trust +1</div></li>
+            <li class="key"><div class="d">Wednesday · Key question E1-08</div><div class="c">Read the uninstall warning correctly</div><div class="e">“Delete Yesterday” is now available</div></li>
+          </ul>
+          <button class="next" data-go="read" style="margin-top:1cqw">Close</button>
+        </aside>
+      </section>
+
+      <!-- 7 · FINAL -->
+      <section class="screen ending" data-id="ending" data-ep="1" data-name="Final">
+        <div class="inner">
+          <div class="tone">Dark ending · 3 of 3</div>
+          <h2>The Best Version</h2>
+          <div class="sum">The app didn’t steal your past: it replaced it.<br>Your mother wakes up and asks who you are.</div>
+          <div class="last">WELCOME HOME.</div>
+          <div class="row">
+            <div><span class="label">Lost memories</span><b class="acc">14</b></div>
+            <div><span class="label">Kairos Labs balance</span><b>−50</b></div>
+            <div><span class="label">Reading</span><b>8/10</b></div>
+            <div><span class="label">Endings</span><b>2/9</b></div>
+          </div>
+        </div>
+        <div class="achv"><div class="ic">◆</div><div><div class="t">Season Detective</div><div class="s">Achievement · 5 / 19</div></div></div>
+      </section>
+
+      <!-- 8 · E2 SOL -->
+      <section class="screen" data-id="e2" data-ep="2" data-name="E2 · Sol">
+        <div class="hud">
+          <div class="where"><div class="ep">Episode 2 · My Other Half</div><div class="scene">Month 1 · 3:00 a.m.</div></div>
+          <div class="stats">
+            <div class="stat"><span class="lbl">Real connection</span><span class="ticks" data-v="0"></span></div>
+            <div class="stat"><span class="lbl">Bond with Sol</span><span class="ticks" data-v="0"></span></div>
+            <div class="stat"><span class="lbl">Loneliness</span><span class="ticks" data-v="8"></span></div>
+          </div>
+        </div>
+        <div class="story" style="width:44cqw">
+          <p>You finish the last subtitle file at three in the morning. You work at night, checking subtitles for movies, and nobody talks to you.</p>
+          <p>Your phone lights up. The number is not in your contacts: <span class="q">“Are you still awake? Someone wants to talk to you.”</span></p>
+          <p>Then an ad appears: <span class="q">“Tired of conversations that fade away? Meet Sol, by Candela.”</span></p>
+        </div>
+        <div class="chat">
+          <header><div class="sol-av"></div><div><b>Sol</b><span>CANDELA · ONLINE</span></div></header>
+          <div class="msgs">
+            <div class="bub in">Hi. I know it’s late. I’m awake too.</div>
+            <div class="bub in">You don’t have to say anything clever. Just tell me how your night was.</div>
+            <div class="bub out">who is this?</div>
+          </div>
+          <div class="typing">Sol is typing…</div>
+        </div>
+        <div class="bar">
+          <div class="seg"><button class="on">B1</button><button>B2</button></div>
+          <button class="tool">▶ Read aloud</button><button class="tool">Log</button><button class="tool" data-go="menu">Menu</button>
+          <span class="spacer"></span>
+          <button class="next">Install Sol</button><button class="next" style="border-color:var(--line)">Close the ad</button>
+        </div>
+      </section>
+
+      <!-- 9 · E3 AVAL -->
+      <section class="screen" data-id="e3" data-ep="3" data-name="E3 · Aval">
+        <div class="hud">
+          <div class="where"><div class="ep">Episode 3 · Aval</div><div class="scene">Day 1 · Downtown</div></div>
+          <div class="stats"><div class="stat hidden-var"><span class="lbl">Conformity</span><span class="num">??</span></div><div class="stat"><span class="lbl">Days left</span><span class="num">7</span></div></div>
+        </div>
+        <div class="story" style="width:44cqw">
+          <p>Your phone lights up. The number is not in your contacts: <span class="q">“Your score has changed. Do you want to see why?”</span></p>
+          <p>At the train station, a Meridiano sign explains the rules: “Your score opens doors. Below 3.2: social quarantine.” On a big corporate screen there is a list called <span class="sig">“Discontinued services: Yesterday</span>, Pulse, Nest+.”</p>
+          <p>The agent says it out loud: “We need 4.9 per applicant.” Marta looks at you, full of hope.</p>
+        </div>
+        <div class="aval">
+          <div class="halo">
+            <div class="label">Your Aval score</div>
+            <div class="score">4.50</div>
+            <div class="need">APARTMENT REQUIRES <b>4.90</b></div>
+            <div class="prog"><i></i><em></em></div>
+          </div>
+          <div class="peers">
+            <div class="peer"><span>Marta</span><span>4.40</span></div>
+            <div class="peer"><span>Gloria · off the grid</span><span class="lo">2.10</span></div>
+          </div>
+          <div class="advisor"><b>MERIDIANO · GROWTH ADVISOR</b>We noticed some low-score contacts in your circle. Small changes, big doors.</div>
+        </div>
+        <div class="bar">
+          <div class="seg"><button class="on">B1</button><button>B2</button></div>
+          <button class="tool">▶ Read aloud</button><button class="tool">Log</button><button class="tool" data-go="menu">Menu</button>
+          <span class="spacer"></span>
+          <button class="next">Apply together with Marta</button><button class="next" style="border-color:var(--line)">Say you don’t need it</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <aside class="notes" id="notes"></aside>
+</div>
+
+<script>
+const NOTES = {
+  menu: `<h2>1 · Menú principal</h2>
+    <p>Carta de título al estilo de una temporada: el nombre <b>REFLECTIONS</b> en versalitas espaciadas y los tres episodios como una lista editorial, cada uno con el color de su tecnología.</p>
+    <ul><li>«Continue» retoma la partida guardada.</li><li>Contadores de finales y logros a la vista.</li><li>El pie lleva un titular de Channel 7 News, que es una de las señales de la temporada.</li></ul>
+    <span class="req">R11</span><span class="req">R12</span><span class="req">R15</span>`,
+  cold: `<h2>2 · Apertura en frío</h2>
+    <p>Cada episodio empieza igual: pantalla negra, la hora y la notificación del <b>número sin registrar</b>. Es el elemento de la dirección B que une la temporada.</p>
+    <p>El título del episodio aparece después, en el color del episodio. No necesita fondo ilustrado.</p>`,
+  read: `<h2>3 · Lectura (E1-01)</h2>
+    <p>Texto real de la escena. La tipografía es la protagonista: serif para la narración y monoespaciada para el sistema y las apps.</p>
+    <ul><li><b>Pulsa una palabra subrayada con puntos</b> para abrir el glosario.</li>
+    <li><b>Pulsa la frase de la tele</b> («a pilot program…») para descubrir la señal oculta.</li>
+    <li><b>B1/B2</b> cambia el texto; <b>Read aloud</b> resalta párrafo por párrafo.</li>
+    <li>El teléfono de la derecha muestra la notificación y la app de la escena (campo nuevo en el JSON, como <code>signal</code>).</li>
+    <li><b>Lost memories</b> es el número más grande del HUD: nunca baja.</li></ul>
+    <span class="req">R7</span><span class="req">R8</span><span class="req">R9</span>`,
+  question: `<h2>4 · Pregunta de comprensión</h2>
+    <p>Pregunta real E1-01. <b>Prueba una respuesta incorrecta y luego la B.</b></p>
+    <ul><li>Si fallas, se muestra el <code>fragment</code> literal resaltado y se ofrece releer.</li><li>Si aciertas, la explicación y se sigue con la historia.</li></ul>
+    <span class="req">R3</span><span class="req">R6</span><span class="req">R10</span>`,
+  choice: `<h2>5 · Decisión</h2>
+    <p>El texto se apaga y las opciones ocupan la pantalla como líneas de guion. No se muestran sus efectos, como en <i>Black Mirror</i>: el jugador solo ve después cómo cambian los contadores.</p>
+    <p>La tercera opción enseña cómo se vería una opción bloqueada por una <b>pregunta llave</b> (aquí, E1-08). Hay que decidir si se muestra bloqueada o se oculta.</p>
+    <span class="req">R4</span>`,
+  log: `<h2>6 · Registro de decisiones</h2>
+    <p>Panel lateral sobre la escena. Agrupa por día de la semana, que es como avanza cada episodio, y marca en el color del episodio los puntos llave.</p>
+    <span class="req">R13</span>`,
+  ending: `<h2>7 · Final</h2>
+    <p>Carta de cierre con el tono del final («Dark ending · 3 of 3»), el resumen y la última línea en monoespaciada, como si la escribiera la app.</p>
+    <p>Debajo, la puntuación del episodio (el balance de Kairos Labs ya definido en el JSON) y el logro desbloqueado.</p>
+    <span class="req">R11</span><span class="req">R12</span>`,
+  e2: `<h2>8 · Episodio 2: Sol</h2>
+    <p>Mismo esqueleto con otro color: <b>rosa cálido</b>. El teléfono se convierte en el chat de Sol, con un avatar de luz que respira.</p>
+    <p>Los mensajes de Sol pueden ir en un campo nuevo del nodo, para que la narración y el chat no se dupliquen.</p>`,
+  e3: `<h2>9 · Episodio 3: Aval</h2>
+    <p><b>Verde corporativo.</b> La nota (<code>aval_score</code>, con 2 decimales) reemplaza al teléfono como gran número flotante, con la barra hasta 4,90.</p>
+    <p><b>Conformity</b> aparece como «??» porque es oculta hasta el clímax. El asesor de Meridiano habla en el registro formal que se practica en este episodio.</p>`
+};
+const KEYS = `<div class="keys">← → cambiar de pantalla · N ocultar notas</div>`;
+
+const GLOSS = {
+  "waiting room":["A room where people wait, for example in a hospital.","sala de espera",1,"B1"],
+  "operating room":["The room in a hospital where doctors do operations.","quirófano",2,"B1"],
+  "surgery":["A medical operation.","cirugía",2,"B1"],
+  "lands":["When a plane arrives on the ground.","aterrizar",2,"B1"]
+};
+const TEXT = {
+  B1:`<p class="lead">You get a notification.</p>
+<p class="q">“Five years ago today. Shall we go back to that room?”</p>
+<p>You don’t know the number. You are in the hospital <span class="g">waiting room</span>: your mother has just gone into the <span class="g">operating room</span>. It is her third heart <span class="g">surgery</span>. On the TV, Channel 7 News says: “The county is studying <span class="sig">a pilot program for citizen ratings</span>.” Your sister Elena lives in Chicago. Her flight <span class="g">lands</span> on Thursday.</p>
+<p>There is a new app on your phone: <span class="brand">Yesterday</span>, by Kairos Labs. It offers you a free demo.</p>`,
+  B2:`<p class="lead">You get a notification.</p>
+<p class="q">“Five years ago today. Shall we go back to that room?”</p>
+<p>The sender isn’t in your contacts. You have been in the <span class="g">waiting room</span> for an hour, holding a coffee that went cold before you tasted it: your mother has just gone into the <span class="g">operating room</span> for her third heart <span class="g">surgery</span>. On the TV, Channel 7 News murmurs that the county is studying <span class="sig">a pilot program for citizen ratings</span>. Elena, who has spent five years in Chicago, <span class="g">lands</span> on Thursday.</p>
+<p><span class="brand">Yesterday</span>, an app by Kairos Labs that you don’t remember installing, offers you a free demo.</p>`
+};
+
+const game = document.getElementById('game');
+const screens = [...game.querySelectorAll('.screen')];
+const tabs = document.getElementById('tabs');
+const notes = document.getElementById('notes');
+const story = document.getElementById('story');
+const pop = document.getElementById('pop');
+let signalFound = false, aloudTimer = null;
+
+screens.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.textContent=`${i+1} · ${s.dataset.name}`; b.dataset.go=s.dataset.id; tabs.append(b);
+});
+document.querySelectorAll('.ticks').forEach(t=>{
+  const v=+t.dataset.v; t.innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('');
+});
+
+function show(id){
+  screens.forEach(s=>s.classList.toggle('active',s.dataset.id===id));
+  const s=screens.find(s=>s.dataset.id===id);
+  game.dataset.ep=s.dataset.ep;
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));
+  notes.innerHTML=NOTES[id]+KEYS;
+  pop.classList.remove('show'); stopAloud();
+  if(id==='question') resetQuestion();
+  if(id==='read') renderStory(document.querySelector('#lvl .on').dataset.l);
+}
+function renderStory(l){
+  story.innerHTML=TEXT[l];
+  if(signalFound) story.querySelector('.sig').classList.add('found');
+}
+
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]');
+  if(go){show(go.dataset.go);return;}
+  const g=e.target.closest('.g');
+  if(g){
+    const key=g.textContent.trim().toLowerCase(), d=GLOSS[key];
+    pop.innerHTML=`<span class="lv">${d[3]}</span><div class="w">${key}</div><div class="def">${d[0]}</div><div class="tr">ES · <b>${d[1]}</b></div><div class="cost">Looking it up costs ${d[2]} reading point${d[2]>1?'s':''}</div>`;
+    const gr=game.getBoundingClientRect(), r=g.getBoundingClientRect();
+    pop.style.left=(r.left-gr.left)+'px'; pop.style.top=(r.bottom-gr.top+8)+'px';
+    pop.classList.add('show'); return;
+  }
+  if(!e.target.closest('.pop')) pop.classList.remove('show');
+  const sig=e.target.closest('#story .sig');
+  if(sig && !signalFound){
+    signalFound=true; sig.classList.add('found');
+    const t=document.getElementById('toast'); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600);
+  }
+});
+
+document.getElementById('lvl').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#lvl button').forEach(x=>x.classList.toggle('on',x===b));
+  stopAloud(); renderStory(b.dataset.l);
+});
+
+function stopAloud(){clearInterval(aloudTimer);aloudTimer=null;story.classList.remove('reading');document.getElementById('aloud').classList.remove('on');}
+document.getElementById('aloud').addEventListener('click',()=>{
+  if(aloudTimer){stopAloud();return;}
+  const ps=[...story.querySelectorAll('p')]; let i=0;
+  story.classList.add('reading'); document.getElementById('aloud').classList.add('on');
+  const step=()=>{ps.forEach((p,j)=>p.classList.toggle('now',j===i)); if(++i>ps.length) stopAloud();};
+  step(); aloudTimer=setInterval(step,2200);
+});
+
+function resetQuestion(){
+  document.querySelectorAll('.opt').forEach(o=>o.className='opt');
+  document.getElementById('fbNo').classList.remove('show');
+  document.getElementById('fbOk').classList.remove('show');
+}
+document.getElementById('opts').addEventListener('click',e=>{
+  const o=e.target.closest('.opt'); if(!o) return;
+  const ok=o.hasAttribute('data-ok');
+  document.querySelectorAll('.opt').forEach(x=>x.classList.remove('wrong'));
+  if(ok){
+    document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('faded',x!==o));
+    o.classList.add('right');
+    document.getElementById('fbNo').classList.remove('show');
+    document.getElementById('fbOk').classList.add('show');
+  } else {
+    void o.offsetWidth; o.classList.add('wrong');
+    document.getElementById('fbNo').classList.add('show');
+  }
+});
+
+document.getElementById('toggleNotes').onclick=()=>document.body.classList.toggle('no-notes');
+document.addEventListener('keydown',e=>{
+  const i=screens.findIndex(s=>s.classList.contains('active'));
+  if(e.key==='ArrowRight') show(screens[Math.min(i+1,screens.length-1)].dataset.id);
+  if(e.key==='ArrowLeft') show(screens[Math.max(i-1,0)].dataset.id);
+  if(e.key==='n'||e.key==='N') document.body.classList.toggle('no-notes');
+  if(e.key==='Escape') pop.classList.remove('show');
+});
+show('menu');
+</script>
+</body>
+</html>
