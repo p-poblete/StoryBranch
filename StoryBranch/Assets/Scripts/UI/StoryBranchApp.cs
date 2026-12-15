@@ -47,6 +47,8 @@ namespace StoryBranch
         RectTransform buttonColumn;
         TextMeshProUGUI toastText;
         GameObject toastPanel;
+        CanvasGroup toastGroup;
+        Coroutine toastAnim;
         TextMeshProUGUI scrollHint;
         RectTransform bodyViewport;
         float toastUntil;
@@ -594,6 +596,7 @@ namespace StoryBranch
             toastText.alignment = TextAlignmentOptions.Left;
             toastText.color = new Color(0.95f, 0.75f, 0.45f);
             toastText.text = string.Empty;
+            toastGroup = toastPanel.AddComponent<CanvasGroup>();
             toastPanel.SetActive(false);
 
             AddScrollFade(bodyPanel, bodyScroll, 33, 44);
@@ -648,6 +651,11 @@ namespace StoryBranch
             {
                 image.sprite = RoundedPanelSprite();
                 image.type = Image.Type.Sliced;
+                // Sombra suave: da sensación de profundidad/producción sin tocar el estilo pixel art.
+                var shadow = go.AddComponent<Shadow>();
+                shadow.effectColor = new Color(0f, 0f, 0f, 0.35f);
+                shadow.effectDistance = new Vector2(0f, -6f);
+                shadow.useGraphicAlpha = true;
             }
             return go.GetComponent<RectTransform>();
         }
@@ -709,6 +717,26 @@ namespace StoryBranch
             toastText.text = message;
             toastPanel.SetActive(true);
             toastUntil = Time.unscaledTime + 3.5f;
+            if (toastAnim != null) StopCoroutine(toastAnim);
+            toastAnim = StartCoroutine(PopIn(toastPanel.transform, toastGroup));
+        }
+
+        /// <summary>Entrada suave (escala + fundido) para notificaciones puntuales: una señal de "producido"
+        /// barata de lograr que no requiere arte nuevo ni cambia el estilo pixel art del resto de la interfaz.</summary>
+        static IEnumerator PopIn(Transform t, CanvasGroup group)
+        {
+            const float duration = 0.16f;
+            float start = Time.unscaledTime;
+            while (Time.unscaledTime - start < duration)
+            {
+                float p = Mathf.Clamp01((Time.unscaledTime - start) / duration);
+                float eased = 1f - (1f - p) * (1f - p); // ease-out cuadrático
+                t.localScale = Vector3.one * Mathf.Lerp(0.92f, 1f, eased);
+                if (group != null) group.alpha = eased;
+                yield return null;
+            }
+            t.localScale = Vector3.one;
+            if (group != null) group.alpha = 1f;
         }
 
         // ───────────────────────── Entrada ─────────────────────────

@@ -49,7 +49,22 @@
       "views": [
         {
           "image": "e1_videollamada_lofi",
-          "title": "Video call"
+          "title": "Video call",
+          "characters": [
+            {
+              "sprite": "elena_cansada",
+              "centerX": 640,
+              "top": 224,
+              "scale": 0.941,
+              "flipX": true
+            },
+            {
+              "sprite": "diego_saludo_alegre",
+              "centerX": 1300,
+              "top": 286,
+              "scale": 0.884
+            }
+          ]
         }
       ]
     },

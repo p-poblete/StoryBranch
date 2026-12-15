@@ -11,11 +11,14 @@ namespace StoryBranch
     {
         const float BackgroundFps = 8f;
         const float BlinkDuration = 0.13f;
+        const float BobAmplitude = 3f;   // píxeles; sutil, no distrae de la lectura
+        const float BobSpeed = 0.6f;     // ciclos por segundo
 
         sealed class BlinkState
         {
             public Texture2D open, closed;
             public float next, until;
+            public float bobPhase;
         }
 
         readonly List<Texture2D> backgroundFrames = new();
@@ -41,6 +44,7 @@ namespace StoryBranch
             blink.closed = Resources.Load<Texture2D>("StoryCharacters/" + sprite + "_parpadeo");
             blink.until = 0;
             blink.next = Time.unscaledTime + Random.Range(1.5f, 4f);
+            blink.bobPhase = Random.Range(0f, Mathf.PI * 2f); // cada personaje respira a su propio ritmo
         }
 
         void TickSceneAnimation()
@@ -53,7 +57,14 @@ namespace StoryBranch
             {
                 var blink = blinks[i];
                 var image = characterImages[i];
-                if (blink.closed == null || !image.gameObject.activeSelf) continue;
+                if (!image.gameObject.activeSelf) continue;
+
+                float bob = Mathf.Sin((now * BobSpeed + blink.bobPhase) * Mathf.PI * 2f) * BobAmplitude;
+                var pos = image.rectTransform.anchoredPosition;
+                pos.y = bob;
+                image.rectTransform.anchoredPosition = pos;
+
+                if (blink.closed == null) continue;
                 if (blink.until > 0 && now >= blink.until)
                 {
                     image.texture = blink.open;
