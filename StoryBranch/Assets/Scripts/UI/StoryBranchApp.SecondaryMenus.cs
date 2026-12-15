@@ -183,6 +183,22 @@ namespace StoryBranch
                 bar.navigation = new Navigation { mode = Navigation.Mode.None };
                 scroll.horizontalScrollbar = bar;
             }
+            else
+            {
+                AddScrollFade(frame, scroll, 0, 56);
+                var track = Panel(frame, "List scrollbar", new Color(.22f, .15f, .28f));
+                Stretch(track, Vector2.right, Vector2.one, new Vector2(-12, 6), new Vector2(-4, -6));
+                Stretch(viewport, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(-16, 0));
+                var handle = Panel(track, "Thumb", routeColor);
+                Stretch(handle, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                var bar = track.gameObject.AddComponent<Scrollbar>();
+                bar.direction = Scrollbar.Direction.BottomToTop;
+                bar.handleRect = handle;
+                bar.targetGraphic = handle.GetComponent<Image>();
+                bar.navigation = new Navigation { mode = Navigation.Mode.None };
+                scroll.verticalScrollbar = bar;
+                scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+            }
             secondaryScroll = scroll;
             Canvas.ForceUpdateCanvases();
             scroll.normalizedPosition = new Vector2(0, 1);
@@ -459,7 +475,7 @@ namespace StoryBranch
             var data = MenuCard(body, 2, 3, 12, height);
             OptionsHeading(display, "Display");
             OptionsHeading(reading, "Reading");
-            OptionsHeading(data, "Save data");
+            OptionsHeading(data, "Music and data");
 
             var options = session.Data.options;
             SettingText(display, "<b>Display mode</b>", 92, 23, .53f);
@@ -527,9 +543,17 @@ namespace StoryBranch
             });
             SettingRule(reading, 422);
 
-            SettingText(data, "Manage story progress and reading profile.", 87, 23);
-            SettingText(data, "Erase all progress", 158, 23, .60f);
-            SmallSettingButton(data, "Erase…", 150, .70f, ConfirmReset);
+            var musicValue = SettingText(data, $"Music volume\n{options.musicVolume * 100:0}%", 87, 22, .40f);
+            AddOptionsSlider(data, "Music volume", 94, Mathf.RoundToInt(options.musicVolume / .25f), 4, step =>
+            {
+                options.musicVolume = step * .25f;
+                musicValue.text = $"Music volume\n{options.musicVolume * 100:0}%";
+                session.Save();
+            });
+            SettingRule(data, 166);
+            SettingText(data, "Erases your story, endings and reading profile.", 185, 23);
+            SettingText(data, "Erase all progress", 264, 23, .60f);
+            SmallSettingButton(data, "Erase…", 256, .70f, ConfirmReset);
             FinishSecondary();
         }
 
@@ -832,7 +856,7 @@ namespace StoryBranch
 
             var route = session.Route.Where(s => episode.GetNode(s.nodeId) != null).ToList();
             var mapArea = Panel(body, "Route area", Color.clear);
-            Stretch(mapArea, Vector2.zero, Vector2.one, new Vector2(0, 134), new Vector2(0, -64));
+            Stretch(mapArea, Vector2.zero, Vector2.one, new Vector2(0, 134), new Vector2(0, -76));
             const float stride = 267, width = 218;
             var map = SecondaryScroll(mapArea, route.Count * stride + 24, true);
             var detail = Panel(body, "Route details", secondaryPanel);

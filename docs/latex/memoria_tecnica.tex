@@ -118,7 +118,8 @@ Interfaz & UI construida por c\'odigo (sin editor visual) sobre TextMeshPro \\
 Contenido narrativo & JSON plano (\texttt{JsonUtility}), un archivo por episodio en \texttt{Assets/Resources/Historias/} \\
 Guardado & Archivo SQLite real (formato le\'ido y escrito a mano en C\# puro, sin complementos nativos), con copia de respaldo \texttt{.bak} y reserva en JSON si una partida no cupiera en una sola p\'agina \\
 Voz (TTS) & Voz neuronal \'unica Kokoro-82M (\texttt{af\_heart}, licencia Apache 2.0), pregenerada con \texttt{tools/generar\_voz.py} e incluida en el juego como audio Ogg Vorbis \\
-Pruebas & NUnit (Unity Test Framework), 58 pruebas en modo Edit \\
+M\'usica & Cuatro temas CC0 de OpenGameArt: \emph{Ambient Relaxing Loop} (isaiah658), \emph{At the end of hope} (Emma\_MA), \emph{Chill lofi inspired} (omfgdude y qubodup) y \emph{Contemplation} (Joth) \\
+Pruebas & NUnit (Unity Test Framework), 60 pruebas en modo Edit \\
 Herramientas propias & Validador de contenido, simulador de rutas, preparaci\'on de proyecto y compilaci\'on por l\'inea de comandos (\texttt{Assets/Editor/}) \\
 Arte & Fondos e ilustraciones de personajes en estilo pixel art lofi (\texttt{Assets/Resources/StoryBackgrounds}, \texttt{StoryCharacters}) \\
 Control de versiones & Git / GitHub \\
@@ -452,7 +453,7 @@ La interfaz se construye por c\'odigo (sin editor visual de Unity) sobre TextMes
   \item \textbf{Modelar el banco de contenido como JSON clasificado por nivel MCER (R5), en vez de texto fijo, es lo que hace posibles la dificultad din\'amica (R7) y la validaci\'on de comprensi\'on con ramas sub\'optimas (R4).} Ambos requisitos dependen de que cada escena, pregunta y entrada de glosario lleve su nivel y, en el caso de las preguntas, una cita literal verificable autom\'aticamente.
   \item \textbf{Delegar la verificaci\'on de reglas de contenido a un validador autom\'atico (en vez de a la revisi\'on manual) redujo el riesgo de romper el requisito R4, R5 o R10 al editar texto.} Cualquier cambio en los tres episodios pasa por el validador y por el simulador de 18 rutas de referencia antes de integrarse.
   \item \textbf{El guardado versionado (R15) con \texttt{contentVersion} por partida evita que un cambio de contenido deje partidas guardadas en un estado inconsistente}, un riesgo real en un proyecto donde el contenido narrativo se sigue afinando en paralelo al motor.
-  \item El resaltado de la lectura en voz alta (R9) sigue la posici\'on real del audio en todas las plataformas. Los requisitos se comprueban con pruebas automatizadas (58 pruebas NUnit) y con las 18 rutas de referencia del dise\~no narrativo.
+  \item El resaltado de la lectura en voz alta (R9) sigue la posici\'on real del audio en todas las plataformas. Los requisitos se comprueban con pruebas automatizadas (60 pruebas NUnit) y con las 18 rutas de referencia del dise\~no narrativo.
   \item \textbf{La posici\'on de la respuesta correcta se sortea por pregunta (antes estaba casi siempre fija en la opci\'on B del contenido)}, sin tocar el JSON de contenido ni la l\'ogica del motor: el \'indice que recibe \texttt{StoryEngine.Answer} sigue siendo el original, solo cambia el orden en que se muestran las opciones y sus letras A/B/C/D.
 \end{itemize}
 

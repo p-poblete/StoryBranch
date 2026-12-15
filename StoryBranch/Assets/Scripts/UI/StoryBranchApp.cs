@@ -37,7 +37,7 @@ namespace StoryBranch
         const string Muted = "#E4D4E1";
         const string Good = "#BCE8B2";
         const string Bad = "#FFC0AB";
-        const string MarkFragment = "#F2B49440";
+        const string MarkFragment = "#F2B49466";
 
         GameSession session;
         AudioSource narrator;
@@ -78,10 +78,12 @@ namespace StoryBranch
             }
             narrator = gameObject.AddComponent<AudioSource>();
             narrator.playOnAwake = false;
+            BuildMusic();
             session.Events.StateChanged += _ => { if (inStory) RenderStory(); };
             session.Events.AchievementUnlocked += id => Toast($"Achievement unlocked: {session.Achievements.Get(id)?.Title}");
             session.Signals.SignalFound += _ => Toast($"You noticed something in the background ({session.Signals.Found.Count}/{SignalTracker.TotalSignals}).");
             if (captureDir == null) RestoreDisplaySettings();
+            LoadFonts();
             BuildLayout();
             ShowMainMenu();
             if (demoProfileMissing) Toast("Demo profile missing. Keep the Demo profiles folder next to StoryBranch.exe.");
@@ -95,6 +97,7 @@ namespace StoryBranch
             if (sliderKnobTexture != null) Destroy(sliderKnobTexture);
             if (titleGradient != null) Destroy(titleGradient);
             if (titleFontAsset != null) Destroy(titleFontAsset);
+            if (bodyFont != null) Destroy(bodyFont);
         }
 
         // ───────────────────────── Menús ─────────────────────────
@@ -201,7 +204,7 @@ namespace StoryBranch
                     var q = e.CurrentQuestion;
                     var order = AnswerOrder(q);
                     var buttons = order.Select((optIndex, slot) =>
-                        (AnswerLabel(q.options[optIndex], optIndex, slot), (Action)(() => MarkAnswer(optIndex)))).ToList();
+                        (AnswerLabel(q.options[optIndex], slot), (Action)(() => MarkAnswer(optIndex)))).ToList();
                     string attempt = e.AttemptsOnCurrentQuestion > 0 ? " · Last try" : "";
                     Render("", $"<size=76%><color={Accent}>READING QUESTION  /  {q.level}{attempt}</color></size>\n<b>{q.prompt}</b>",
                         buttons, PauseMenu, cinematic: true, sceneNode: e.CurrentNode.id);
@@ -239,6 +242,20 @@ namespace StoryBranch
                     break;
             }
             ApplyScriptStaging();
+            if (e.State == StoryStateId.Reading && e.HasPendingQuestion && e.AttemptsOnCurrentQuestion > 0
+                && session.Comprehension.NeedsSupport)
+                ScrollToFragment(e.CurrentQuestion.GetFragment(e.CurrentLevel));
+        }
+
+        /// <summary>Coloca a la vista el pasaje resaltado.</summary>
+        void ScrollToFragment(string fragment)
+        {
+            if (string.IsNullOrEmpty(fragment)) return;
+            Canvas.ForceUpdateCanvases();
+            int at = bodyText.GetParsedText().IndexOf(fragment, StringComparison.Ordinal);
+            if (at < 0) return;
+            KeepInView(at);
+            KeepInView(at + fragment.Length - 1);
         }
 
         string Header() => $"<b>{session.Engine.Episode.title}</b>";
@@ -286,21 +303,31 @@ namespace StoryBranch
                 string fragment = q.GetFragment(e.CurrentLevel);
                 if (!string.IsNullOrEmpty(fragment))
                 {
-                    // R10: el pasaje exacto de la escena, resaltado en su contexto.
+                    // R10: el pasaje exacto, resaltado dentro de su párrafo para que se vea sin desplazar.
                     sb.AppendLine($"\n<color={Muted}>Where the text says it:</color>");
-                    sb.AppendLine($"<size=90%>{MarkFragmentIn(e.CurrentText, fragment)}</size>");
+                    sb.AppendLine($"<size=90%>{MarkFragmentIn(ParagraphOf(e.CurrentText, fragment), fragment)}</size>");
                 }
             }
             return sb.ToString();
+        }
+
+        /// <summary>Los párrafos que contienen el fragmento; el texto completo si no se encuentra.</summary>
+        static string ParagraphOf(string text, string fragment)
+        {
+            int at = text.IndexOf(fragment, StringComparison.Ordinal);
+            if (at < 0) return text;
+            int start = text.LastIndexOf('\n', at) + 1;
+            int end = text.IndexOf('\n', at + fragment.Length);
+            return text.Substring(start, (end < 0 ? text.Length : end) - start);
         }
 
         void RenderEnding()
         {
             var e = session.Engine;
             var end = e.Episode.GetEnding(e.CurrentNode.endingId);
-            string body = e.CurrentText +
-                          $"\n\n<color={Accent}>{Capitalize(AchievementTracker.ToneName(end?.tone))} ending: “{end?.title}”</color>" +
-                          $"\n<color={Muted}>{e.Episode.score.label}: {session.Score.LastScore:0.##}</color>";
+            string body = $"<size=76%><color={Accent}>{Capitalize(AchievementTracker.ToneName(end?.tone))} ending</color></size>" +
+                          $"\n<size=140%><b>{end?.title}</b></size>\n\n{e.CurrentText}" +
+                          $"\n\n<size=80%><color={Muted}>{e.Episode.score.label}: {session.Score.LastScore:0.##}</color></size>";
             inStory = false;
             Render("", body, new()
             {
@@ -408,7 +435,7 @@ namespace StoryBranch
                 content.InverseTransformPoint(bodyText.transform.TransformPoint(new Vector3(0, y))).y;
             float top = Depth(line.ascender), bottom = Depth(line.descender);
             float scrolled = (1 - bodyScroll.verticalNormalizedPosition) * hidden;
-            if (top < scrolled || bottom > scrolled + view)
+            if (top < scrolled || bottom > scrolled + view - 44)
                 bodyScroll.verticalNormalizedPosition = 1 - Mathf.Clamp01((top - view * .2f) / hidden);
         }
 
@@ -569,6 +596,7 @@ namespace StoryBranch
             toastText.text = string.Empty;
             toastPanel.SetActive(false);
 
+            AddScrollFade(bodyPanel, bodyScroll, 33, 44);
             scrollHint = Label(bodyPanel, "ScrollHint", 20);
             Stretch(scrollHint.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(40, 2), new Vector2(-40, 30));
             scrollHint.alignment = TextAlignmentOptions.Right;
@@ -660,6 +688,7 @@ namespace StoryBranch
             var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
             go.transform.SetParent(parent, false);
             var t = go.GetComponent<TextMeshProUGUI>();
+            t.font = bodyFont;
             t.fontSize = size;
             t.color = new Color(0.92f, 0.92f, 0.90f);
             t.textWrappingMode = TextWrappingModes.Normal;
@@ -688,6 +717,8 @@ namespace StoryBranch
         {
             if (toastPanel.activeSelf && Time.unscaledTime > toastUntil) toastPanel.SetActive(false);
             TickSceneAnimation();
+            TickMusic();
+            TickSceneFade();
             if (FullscreenShortcutPressed()) ToggleFullscreen();
 #if ENABLE_INPUT_SYSTEM
             if ((Keyboard.current?.vKey.wasPressedThisFrame ?? false) ||

@@ -21,7 +21,7 @@ U=~/Unity/Hub/Editor/6000.6.0f1/Editor/Unity
 cd StoryBranch
 # Preparar (TMP, escena, nombre del producto): solo la primera vez
 $U -batchmode -quit -projectPath . -executeMethod StoryBranch.EditorTools.ProjectSetup.Run
-# Pruebas (58), validación del contenido y 18 rutas de referencia
+# Pruebas (60), validación del contenido y 18 rutas de referencia
 $U -batchmode -projectPath . -runTests -testPlatform EditMode -testResults /tmp/resultados.xml
 $U -batchmode -projectPath . -executeMethod StoryBranch.EditorTools.StoryValidator.RunBatch -logFile -
 $U -batchmode -projectPath . -executeMethod StoryBranch.EditorTools.RouteSimulator.RunAll -logFile -

@@ -71,9 +71,12 @@ namespace StoryBranch
             fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
             fit.aspectRatio = 16f / 9f;
 
-            characterLayer = new GameObject("Characters", typeof(RectTransform), typeof(RectMask2D))
+            BuildSceneFade((RectTransform)picture.transform);
+            characterLayer = new GameObject("Characters", typeof(RectTransform), typeof(RectMask2D), typeof(CanvasGroup))
                 .GetComponent<RectTransform>();
             characterLayer.SetParent(picture.transform, false);
+            characterGroup = characterLayer.GetComponent<CanvasGroup>();
+            characterGroup.blocksRaycasts = false;
             Stretch(characterLayer, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         }
 
@@ -103,14 +106,14 @@ namespace StoryBranch
             RefreshSceneCharacters(views != null && views.Length > 0 ? views[displayedView].characters : null);
             if (views == null || views.Length == 0)
             {
-                sceneImage.texture = sceneViews.TryGetValue("E3-03", out var cover) && cover.Length > 0
-                    ? Resources.Load<Texture2D>(SceneResourcePath + cover[0].image) : null;
+                ShowSceneTexture(sceneViews.TryGetValue("E3-03", out var cover) && cover.Length > 0
+                    ? Resources.Load<Texture2D>(SceneResourcePath + cover[0].image) : null, "cover");
                 PrepareBackgroundAnimation(null);
                 nextSceneView.gameObject.SetActive(false);
                 return;
             }
 
-            sceneImage.texture = Resources.Load<Texture2D>(SceneResourcePath + views[displayedView].image);
+            ShowSceneTexture(Resources.Load<Texture2D>(SceneResourcePath + views[displayedView].image), views[displayedView].image);
             PrepareBackgroundAnimation(views[displayedView].image);
             nextSceneView.gameObject.SetActive(showControls && views.Length > 1 && !ScriptedScene);
             nextSceneView.GetComponentInChildren<TextMeshProUGUI>().text = $"View {displayedView + 1} / {views.Length}  ›";

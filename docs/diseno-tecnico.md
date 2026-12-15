@@ -10,7 +10,7 @@ Este documento traduce el diseño narrativo de *REFLEJOS* (docs 01–05) a la ar
 |---|---|---|
 | `StoryBranch` | `Assets/Scripts` | Datos, motor, sistemas, guardado e interfaz |
 | `StoryBranch.Editor` | `Assets/Editor` | Validador, simulador de rutas, preparación y compilación |
-| `StoryBranch.Tests` | `Assets/Tests/EditMode` | 58 pruebas NUnit |
+| `StoryBranch.Tests` | `Assets/Tests/EditMode` | 60 pruebas NUnit |
 | Contenido | `Assets/Resources/Historias/*.json` | Un archivo por episodio |
 
 ## 1. Decisiones que cambian los documentos narrativos
@@ -122,7 +122,7 @@ GameSession (raíz de composición) · SaveService + ISaveStore (R15) · Narrati
 | 10 | Retroalimentación con referencia al texto | Explicación y escena completa con el fragmento resaltado | ✅ |
 | 11 | Finales coleccionables y puntuación con Observer | `EndingCollection` y `ScoreKeeper` (fórmulas del doc 05 §4.2) | ✅ |
 | 12 | Logros compuestos y panel MCER | Logros generados por episodio (finales, todos los finales, lectura limpia, sin diccionario) y de temporada (señales). Panel B1/B2 | ✅ 21 logros. Los 19 con nombre propio del doc 05 son una mejora opcional |
-| 13 | Registro visible de decisiones | `DecisionLog`: opciones, cambios visibles, reglas que cobran solas y preguntas | ✅ |
+| 13 | Registro visible de decisiones | `DecisionLog`: opciones, cambios visibles, reglas que cobran solas, qué variable decidió cada corte y preguntas | ✅ |
 | 14 | Menús con teclado y mando | Selección de historia (con confirmación si hay una en curso), galería, logros, opciones y pausa. Escape/B para volver, PgUp/PgDn o stick derecho para desplazar, foco conservado tras opciones repetibles | ✅ |
 | 15 | Guardado versionado | `SaveData.version` con migraciones, escritura atómica con `.bak`, `contentVersion` por partida e intentos de pregunta guardados | ✅ |
 
@@ -182,7 +182,7 @@ $U -batchmode -projectPath StoryBranch -executeMethod StoryBranch.EditorTools.St
 $U -batchmode -projectPath StoryBranch -executeMethod StoryBranch.EditorTools.RouteSimulator.RunAll -logFile -
 ```
 
-Las 58 pruebas cubren:
+Las 60 pruebas cubren:
 
 - variables, condiciones, puertas y opciones repetibles;
 - la ruta de lectura errónea;
@@ -195,3 +195,17 @@ Las 58 pruebas cubren:
 - los logros compuestos, el resaltado según la posición del audio y la narración de cada escena;
 - la validación del contenido real;
 - las 18 rutas de referencia del doc 03 (5 de E1, 5 de E2 y 8 de E3), incluidas las tres lecturas erróneas, las variantes de cada final y guardar y reanudar en cada episodio.
+
+## 9. Música y créditos
+
+`StoryBranchApp.Music.cs` reproduce en bucle un tema para los menús y uno por episodio (`Resources/Music/<id>.ogg`), con fundido al cambiar. Baja sola mientras suena la lectura en voz alta. El volumen se ajusta en Options.
+
+| Archivo | Obra y autor (OpenGameArt) | Licencia |
+|---|---|---|
+| `menu.ogg` | [Ambient Relaxing Loop](https://opengameart.org/content/ambient-relaxing-loop), isaiah658 | CC0 |
+| `e1.ogg` | [At the end of hope](https://opengameart.org/content/at-the-end-of-hope), Emma_MA | CC0 |
+| `e2.ogg` | [Chill lofi inspired, loop edit](https://opengameart.org/content/chill-lofi-inspired-loop-edit), omfgdude y qubodup | CC0 |
+| `e3.ogg` | [Contemplation](https://opengameart.org/content/contemplation-0), Joth (adaptada para que haga bucle) | CC0 |
+| `Narration/*.ogg` | Voz Kokoro-82M `af_heart` | Apache 2.0 (modelo) |
+| `Fonts/AtkinsonHyperlegible.ttf` | [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible), Braille Institute | OFL 1.1 |
+| `Fonts/Gelasio.ttf` | [Gelasio](https://fonts.google.com/specimen/Gelasio), The Gelasio Project Authors | OFL 1.1 |

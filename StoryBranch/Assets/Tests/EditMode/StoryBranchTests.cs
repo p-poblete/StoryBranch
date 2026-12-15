@@ -516,6 +516,35 @@ namespace StoryBranch.Tests
         }
     }
 
+    public class DecisionLogTests
+    {
+        [Test]
+        public void ChangesToTheSameVariableAreAddedUp()
+        {
+            var ep = StoryValidator.LoadFolder(out _).First(x => x.id == "e2");
+            var s = Mini.Session(ep);
+            s.StartEpisode("e2");
+            Mini.AnswerCurrent(s.Engine, true);
+            s.Engine.Continue();
+            s.Engine.Choose(s.Engine.GetAvailableChoices().First(c => c.id == "instalar"));
+            Assert.AreEqual("Bond with Sol +2, Loneliness -1", s.Log.Entries.Last(x => !x.isQuestion).detail);
+        }
+
+        [Test]
+        public void CutExplainsWhichVisibleVariableDecided()
+        {
+            var ep = StoryValidator.LoadFolder(out _).First(x => x.id == "e2");
+            var s = Mini.Session(ep);
+            s.StartEpisode("e2");
+            s.Events.RaiseNodeEntered(ep.GetNode("E2-10u"));
+            Assert.AreEqual("Real connection was 0 (the limit was 5)", s.Log.Entries.Last().detail);
+
+            int before = s.Log.Entries.Count;
+            s.Events.RaiseNodeEntered(ep.GetNode("E2-10")); // depende de una variable oculta: no se cuenta
+            Assert.AreEqual(before, s.Log.Entries.Count);
+        }
+    }
+
     public class SqliteSaveTests
     {
         [Test]

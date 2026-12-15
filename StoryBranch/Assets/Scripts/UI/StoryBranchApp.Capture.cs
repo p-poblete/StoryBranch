@@ -40,7 +40,7 @@ namespace StoryBranch
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
             canvas.worldCamera = renderCamera;
             canvas.planeDistance = 10;
-            IEnumerator Shot(string name, float wait = 0.22f)
+            IEnumerator Shot(string name, float wait = 0.6f)
             {
                 yield return new WaitForSecondsRealtime(wait);
                 Canvas.ForceUpdateCanvases();
@@ -82,8 +82,8 @@ namespace StoryBranch
             ShowOptions();
             yield return Shot("options");
             var sliders = secondaryScreen.GetComponentsInChildren<UnityEngine.UI.Slider>();
-            Require(sliders.Length == 3 && modeControl.options.Count == 2 && sizeControl.options.Count == 5,
-                "Options should use three sliders and two dropdowns.");
+            Require(sliders.Length == 4 && modeControl.options.Count == 2 && sizeControl.options.Count == 5,
+                "Options should use four sliders and two dropdowns.");
             float originalSize = session.Data.options.textSize;
             float originalSpeed = session.Data.options.speechRate;
             sliders[0].value = 8;
@@ -130,8 +130,7 @@ namespace StoryBranch
             IEnumerator KeyPress(Key key)
             {
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
-                yield return null;
-                yield return null;
+                yield return new WaitForSecondsRealtime(.08f);
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return null;
                 yield return null;
@@ -140,8 +139,7 @@ namespace StoryBranch
             IEnumerator PadPress(UnityEngine.InputSystem.LowLevel.GamepadButton button)
             {
                 InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(button));
-                yield return null;
-                yield return null;
+                yield return new WaitForSecondsRealtime(.08f);
                 InputSystem.QueueStateEvent(gamepad, new GamepadState());
                 yield return null;
                 yield return null;
@@ -151,6 +149,7 @@ namespace StoryBranch
             {
                 ResetInterfaceRun();
                 session.StartEpisode(key);
+                session.Data.options.readAloud = true;
                 session.Data.options.textSize = key == "e3" ? 38 : 28;
                 ApplyTextSize();
                 EnterStory();
@@ -204,6 +203,8 @@ namespace StoryBranch
                         yield return new WaitForSecondsRealtime(12f);
                         var clip = Narration.Find(e.CurrentNode.id, e.CurrentLevel, e.CurrentText);
                         Require(clip != null && narrator.isPlaying && narrator.time > 10f, "The narration is not playing.");
+                        Require(music.isPlaying && musicTrack == "e1" && music.volume > 0 && music.volume < session.Data.options.musicVolume * .5f,
+                            "The episode music should play softly under the narration.");
                         var word = ReadAlong.Words(clip.text)[ReadAlong.WordAt(clip.starts, narrator.time * rate)];
                         Debug.Log($"[Tour] x{rate}: {narrator.time:0.00}s «{word.Value}» scroll={bodyScroll.verticalNormalizedPosition:0.00}");
                         Require(bodyText.text == ReadAlong.HighlightSpoken(clip.text, word.Index, word.Length),
@@ -405,6 +406,34 @@ namespace StoryBranch
                     }
                 }
             }
+            // Pantallas del manual de usuario que no aparecen antes.
+            LeaveStory();
+            session.ResetProgress();
+            session.Data.options.readAloud = true;
+            ResetInterfaceRun();
+            session.StartEpisode("e1");
+            EnterStory();
+            ShowWholeScript();
+            session.Signals.TryNotice(e.CurrentNode, "citizen");
+            yield return Shot("manual_signal");
+            toastPanel.SetActive(false);
+            e.Continue();
+            yield return Shot("manual_question");
+            e.Answer((e.CurrentQuestion.correct + 1) % e.CurrentQuestion.options.Count);
+            Require(e.LastFeedback.MustReread, "A first wrong answer should ask for a second reading.");
+            yield return Shot("manual_not_quite");
+            session.Comprehension.Data.b1 = .2f; // dominio bajo: la relectura resalta el pasaje
+            e.Continue();
+            yield return Shot("manual_reread");
+            e.Continue();
+            e.Answer(e.CurrentQuestion.correct);
+            yield return Shot("manual_feedback");
+            e.Continue();
+            e.Choose(e.GetAvailableChoices()[0]);
+            toastPanel.SetActive(false);
+            ShowDecisionHistory(ShowMainMenu);
+            yield return Shot("manual_decision_log");
+
             Debug.Log($"[UI review] Checked {castViews} composed views in the Windows player.");
             Debug.Log("[UI review] Passed overview, choices, pause, shots, short and large text.");
             session.ResetProgress();

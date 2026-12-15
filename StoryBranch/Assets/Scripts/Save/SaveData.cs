@@ -74,6 +74,7 @@ namespace StoryBranch
         public bool readAloud;
         public float speechRate = 1f;
         public float speechVolume = 1f;
+        public float musicVolume = .5f;
         public float textSize = 30f;
         public bool showHiddenVariables;
     }

@@ -63,8 +63,6 @@ namespace StoryBranch
             }
             titleGradient.Apply(false, true);
             titleShade.texture = titleGradient;
-            if (Array.Exists(Font.GetOSInstalledFontNames(), name => name == "Georgia"))
-                titleFontAsset = TMP_FontAsset.CreateFontAsset("Georgia", "Regular");
             glassFrame = Panel(root, "Reading glass", PanelColor);
             glassFrame.GetComponent<Image>().raycastTarget = false;
             glassTrim = Panel(glassFrame, "Terracotta rule", new Color(.92f, .62f, .47f, .90f));
@@ -130,8 +128,8 @@ namespace StoryBranch
             titleShade.color = Color.white;
             glassFrame.gameObject.SetActive(cinematic || layout == ScreenLayout.Pause);
             headerText.gameObject.SetActive(!cinematic);
-            headerText.font = (titleScreen || layout == ScreenLayout.Pause) && titleFontAsset != null
-                ? titleFontAsset : TMP_Settings.defaultFontAsset;
+            headerText.font = titleScreen || layout == ScreenLayout.Pause ? titleFontAsset : bodyFont;
+            glassTrim.GetComponent<Image>().color = ColorUtility.TryParseHtmlString(Accent, out var accent) ? accent : Color.white;
             headerText.enableAutoSizing = titleScreen;
             headerText.fontSizeMin = 43;
             headerText.fontSizeMax = 82;
@@ -193,16 +191,17 @@ namespace StoryBranch
             }
 
             var state = session.Engine.State;
-            float top = question ? .53f : state == StoryStateId.Reading ? .36f : .53f;
+            bool rereading = state == StoryStateId.Reading && session.Engine.AttemptsOnCurrentQuestion > 0;
+            float top = question ? .62f : state == StoryStateId.Feedback ? .72f : state == StoryStateId.Reading && !rereading ? .40f : .56f;
             bool compactActions = state == StoryStateId.Reading || state == StoryStateId.Feedback;
-            float choiceTop = question ? .365f : compactActions ? 0 : Mathf.Min(.33f, (.065f * actions) + (decision ? .115f : .035f));
+            float choiceTop = question ? .45f : compactActions ? 0 : Mathf.Min(.33f, (.065f * actions) + (decision ? .115f : .035f));
             const float right = .58f;
             Stretch(glassFrame, Vector2.zero, new Vector2(right, top), new Vector2(44, 34), Vector2.zero);
             Stretch(storyBodyPanel, new Vector2(0, choiceTop), new Vector2(right, top), new Vector2(44, compactActions ? 66 + 67 * actions : 6), Vector2.zero);
             Stretch(bodyViewport, Vector2.zero, Vector2.one, new Vector2(30, 33), new Vector2(-29, -23));
 
             if (compactActions)
-                Stretch(choicesViewport, new Vector2(right, 0), new Vector2(right, 0), new Vector2(-350, 51), new Vector2(-29, 51 + 67 * actions));
+                Stretch(choicesViewport, new Vector2(right, 0), new Vector2(right, 0), new Vector2(-480, 51), new Vector2(-29, 51 + 67 * actions));
             else
                 Stretch(choicesViewport, Vector2.zero, new Vector2(right, choiceTop), new Vector2(73, question || decision ? 118 : 50), new Vector2(-29, 0));
 
@@ -250,9 +249,8 @@ namespace StoryBranch
 
         int DisplaySlotOf(QuestionData q, int optionIndex) => AnswerOrder(q).IndexOf(optionIndex);
 
-        string AnswerLabel(string option, int optionIndex, int displaySlot) =>
-            $"<color={Accent}><b>{(char)('A' + displaySlot)}</b></color>    {option}" +
-            (markedAnswer == optionIndex ? $"  <size=80%><color={Accent}>[Selected]</color></size>" : "");
+        string AnswerLabel(string option, int displaySlot) =>
+            $"<color={Accent}><b>{(char)('A' + displaySlot)}</b></color>    {option}";
 
         void MarkAnswer(int index)
         {
@@ -270,8 +268,8 @@ namespace StoryBranch
                 int optIndex = order[slot];
                 var choice = buttonColumn.GetChild(slot);
                 var text = choice.GetComponentInChildren<TextMeshProUGUI>();
-                text.text = AnswerLabel(q.options[optIndex], optIndex, slot);
-                choice.GetComponent<Image>().color = optIndex == markedAnswer ? new Color(1f, .94f, .79f) : Color.white;
+                text.text = AnswerLabel(q.options[optIndex], slot);
+                MarkChosen(choice, optIndex == markedAnswer);
                 choice.GetComponent<LayoutElement>().minHeight = Mathf.Max(60, text.GetPreferredValues(text.text, buttonColumn.rect.width - 46, 0).y + 20);
             }
             confirmAnswer.interactable = markedAnswer >= 0;
@@ -301,8 +299,7 @@ namespace StoryBranch
         void RefreshDecisionButtons()
         {
             for (int i = 0; i < buttonColumn.childCount; i++)
-                buttonColumn.GetChild(i).GetComponent<Image>().color =
-                    i == markedChoice ? new Color(1f, .76f, .90f) : Color.white;
+                MarkChosen(buttonColumn.GetChild(i), i == markedChoice);
 
             confirmAnswer.interactable = markedChoice >= 0 && markedChoice < buttonColumn.childCount;
             StylePrimary(confirmAnswer);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 using UnityEngine;
 
@@ -198,9 +199,29 @@ namespace StoryBranch
     {
         public List<DecisionEntry> Entries { get; set; } = new();
         readonly VariableStore vars;
-        readonly List<string> pendingChanges = new();
+        readonly Dictionary<string, float> pendingChanges = new(); // suma por variable
 
         public DecisionLog(VariableStore vars) => this.vars = vars;
+
+        string DescribeChanges() =>
+            string.Join(", ", pendingChanges.Select(c => $"{c.Key} {(c.Value > 0 ? "+" : "")}{c.Value:0.##}"));
+
+        /// <summary>Qué variables visibles decidieron un corte, con su valor y su límite. Si también intervino
+        /// una variable oculta que no se cumplía, esa puerta se omite para no dar una explicación falsa.</summary>
+        string DescribeCut(NodeData cut)
+        {
+            var reasons = new List<string>();
+            foreach (var gate in cut.gates)
+            {
+                bool opens = ConditionEvaluator.All(gate.conditions, vars);
+                var visible = gate.conditions.Where(c => vars.GetDef(c.variable) is { visible: true }).ToList();
+                if (ConditionEvaluator.All(gate.conditions.Except(visible), vars))
+                    reasons.AddRange(visible.Where(c => opens || !ConditionEvaluator.Evaluate(c, vars)).Select(c =>
+                        $"{vars.GetDef(c.variable).label} was {vars.Get(c.variable):0.##} (the limit was {c.value:0.##})"));
+                if (opens) break;
+            }
+            return string.Join(", ", reasons.Distinct());
+        }
 
         public void Bind(StoryEvents events)
         {
@@ -210,7 +231,7 @@ namespace StoryBranch
                 var def = vars.GetDef(name);
                 if (def != null && !def.visible) return; // la conformidad se revela al final, no en el registro
                 string label = def?.label ?? name;
-                pendingChanges.Add($"{label} {(after > before ? "+" : "")}{after - before:0.##}");
+                pendingChanges[label] = pendingChanges.GetValueOrDefault(label) + after - before;
             };
             events.ChoiceMade += (node, choice) =>
             {
@@ -219,7 +240,7 @@ namespace StoryBranch
                     nodeId = node.id,
                     heading = node.heading,
                     text = choice.text,
-                    detail = pendingChanges.Count > 0 ? string.Join(", ", pendingChanges) : "no visible changes"
+                    detail = pendingChanges.Count > 0 ? DescribeChanges() : "no visible changes"
                 });
                 pendingChanges.Clear();
             };
@@ -232,9 +253,19 @@ namespace StoryBranch
                         nodeId = node.id,
                         heading = node.heading,
                         text = "Without any decision from you",
-                        detail = string.Join(", ", pendingChanges)
+                        detail = DescribeChanges()
                     });
                 pendingChanges.Clear();
+
+                string reason = node.type == NodeTypes.Cut ? DescribeCut(node) : "";
+                if (reason.Length > 0)
+                    Entries.Add(new DecisionEntry
+                    {
+                        nodeId = node.id,
+                        heading = node.heading,
+                        text = "Your earlier choices decided what came next",
+                        detail = reason
+                    });
             };
             events.QuestionAnswered += r => Entries.Add(new DecisionEntry
             {
