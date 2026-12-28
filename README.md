@@ -91,7 +91,7 @@ $U -batchmode -projectPath . -executeMethod StoryBranch.EditorTools.RouteSimulat
 
 Equipo (según la memoria técnica):
 
-- Davis Yovanny Aarapa Chua
+- Davis Yovanny Arapa Chua
 - Angelica Valeria Castillo Tovar
 - Piero Fabricio Poblete Andia
 
